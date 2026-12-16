@@ -1,0 +1,7 @@
+payer,visits,visits_se,pct,pct_se
+Medicare,2317,158,12.25,0.67
+Medicaid,5340,405,28.23,1.33
+Private,9395,473,49.67,1.26
+Self-pay/no charge,1380,145,7.29,0.72
+Other,449,61,2.37,0.32
+Missing,,,,

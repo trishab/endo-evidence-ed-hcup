@@ -1,0 +1,353 @@
+ccsr_category,ccsr_description,icd10_code,icd10_description,is_target_code
+GEN019,Endometriosis,N800,Endometriosis of uterus,Y
+GEN019,Endometriosis,N8000,"Endometriosis of the uterus, unspecified",Y
+GEN019,Endometriosis,N8001,Superficial endometriosis of the uterus,Y
+GEN019,Endometriosis,N8002,Deep endometriosis of the uterus,Y
+GEN019,Endometriosis,N8003,Adenomyosis of the uterus,Y
+GEN019,Endometriosis,N801,Endometriosis of ovary,Y
+GEN019,Endometriosis,N80101,"Endometriosis of right ovary, unspecified depth",Y
+GEN019,Endometriosis,N80102,"Endometriosis of left ovary, unspecified depth",Y
+GEN019,Endometriosis,N80103,"Endometriosis of bilateral ovaries, unspecified depth",Y
+GEN019,Endometriosis,N80109,"Endometriosis of ovary, unspecified side, unspecified depth",Y
+GEN019,Endometriosis,N80111,Superficial endometriosis of right ovary,Y
+GEN019,Endometriosis,N80112,Superficial endometriosis of left ovary,Y
+GEN019,Endometriosis,N80113,Superficial endometriosis of bilateral ovaries,Y
+GEN019,Endometriosis,N80119,"Superficial endometriosis of ovary, unspecified ovary",Y
+GEN019,Endometriosis,N80121,Deep endometriosis of right ovary,Y
+GEN019,Endometriosis,N80122,Deep endometriosis of left ovary,Y
+GEN019,Endometriosis,N80123,Deep endometriosis of bilateral ovaries,Y
+GEN019,Endometriosis,N80129,"Deep endometriosis of ovary, unspecified ovary",Y
+GEN019,Endometriosis,N802,Endometriosis of fallopian tube,Y
+GEN019,Endometriosis,N80201,"Endometriosis of right fallopian tube, unspecified depth",Y
+GEN019,Endometriosis,N80202,"Endometriosis of left fallopian tube, unspecified depth",Y
+GEN019,Endometriosis,N80203,"Endometriosis of bilateral fallops, unspecified depth",Y
+GEN019,Endometriosis,N80209,"Endometriosis of unspecified fallop, unspecified depth",Y
+GEN019,Endometriosis,N80211,Superficial endometriosis of right fallopian tube,Y
+GEN019,Endometriosis,N80212,Superficial endometriosis of left fallopian tube,Y
+GEN019,Endometriosis,N80213,Superficial endometriosis of bilateral fallopian tubes,Y
+GEN019,Endometriosis,N80219,Superficial endometriosis of unspecified fallopian tube,Y
+GEN019,Endometriosis,N80221,Deep endometriosis of right fallopian tube,Y
+GEN019,Endometriosis,N80222,Deep endometriosis of left fallopian tube,Y
+GEN019,Endometriosis,N80223,Deep endometriosis of bilateral fallopian tubes,Y
+GEN019,Endometriosis,N80229,Deep endometriosis of unspecified fallopian tube,Y
+GEN019,Endometriosis,N803,Endometriosis of pelvic peritoneum,Y
+GEN019,Endometriosis,N8030,"Endometriosis of pelvic peritoneum, unspecified",Y
+GEN019,Endometriosis,N80311,Superficial endometriosis of the anterior cul-de-sac,Y
+GEN019,Endometriosis,N80312,Deep endometriosis of the anterior cul-de-sac,Y
+GEN019,Endometriosis,N80319,"Endometriosis of the anterior cul-de-sac, unspecified depth",Y
+GEN019,Endometriosis,N80321,Superficial endometriosis of the posterior cul-de-sac,Y
+GEN019,Endometriosis,N80322,Deep endometriosis of the posterior cul-de-sac,Y
+GEN019,Endometriosis,N80329,"Endometriosis of the posterior cul-de-sac, unspecified depth",Y
+GEN019,Endometriosis,N80331,Superficial endometriosis of the right pelvic sidewall,Y
+GEN019,Endometriosis,N80332,Superficial endometriosis of the left pelvic sidewall,Y
+GEN019,Endometriosis,N80333,Superficial endometriosis of bilateral pelvic sidewall,Y
+GEN019,Endometriosis,N80339,"Superfic endometriosis of pelvic sidewall, unspecified side",Y
+GEN019,Endometriosis,N80341,Deep endometriosis of the right pelvic sidewall,Y
+GEN019,Endometriosis,N80342,Deep endometriosis of the left pelvic sidewall,Y
+GEN019,Endometriosis,N80343,Deep endometriosis of the bilateral pelvic sidewall,Y
+GEN019,Endometriosis,N80349,"Deep endometriosis of the pelvic sidewall, unspecified side",Y
+GEN019,Endometriosis,N80351,"Endometriosis of the right pelvic sidewall, unspecified depth",Y
+GEN019,Endometriosis,N80352,"Endometriosis of the left pelvic sidewall, unspecified depth",Y
+GEN019,Endometriosis,N80353,"Endometriosis of bilateral pelvic sidewall, unspecified depth",Y
+GEN019,Endometriosis,N80359,"Endometriosis of pelvic sidewall, unspecified side, unspecified depth",Y
+GEN019,Endometriosis,N80361,Superficial endometriosis of the right pelvic brim,Y
+GEN019,Endometriosis,N80362,Superficial endometriosis of the left pelvic brim,Y
+GEN019,Endometriosis,N80363,Superficial endometriosis of bilateral pelvic brim,Y
+GEN019,Endometriosis,N80369,"Superfic endometriosis of the pelvic brim, unspecified side",Y
+GEN019,Endometriosis,N80371,Deep endometriosis of the right pelvic brim,Y
+GEN019,Endometriosis,N80372,Deep endometriosis of the left pelvic brim,Y
+GEN019,Endometriosis,N80373,Deep endometriosis of bilateral pelvic brim,Y
+GEN019,Endometriosis,N80379,"Deep endometriosis of the pelvic brim, unspecified side",Y
+GEN019,Endometriosis,N80381,"Endometriosis of the right pelvic brim, unspecified depth",Y
+GEN019,Endometriosis,N80382,"Endometriosis of the left pelvic brim, unspecified depth",Y
+GEN019,Endometriosis,N80383,"Endometriosis of bilateral pelvic brim, unspecified depth",Y
+GEN019,Endometriosis,N80389,"Endometriosis of the pelvic brim, unsp side, unsp depth",Y
+GEN019,Endometriosis,N80391,"Superficial endometriosis of the pelvic peritoneum, other specified sites",Y
+GEN019,Endometriosis,N80392,"Deep endometriosis of the pelvic peritoneum, other specified sites",Y
+GEN019,Endometriosis,N80399,"Endometriosis of the pelvic peritoneum, other specified sites, unspecified depth",Y
+GEN019,Endometriosis,N803A1,Superficial endometriosis of the right uterosacral ligament,Y
+GEN019,Endometriosis,N803A2,Superficial endometriosis of the left uterosacral ligament,Y
+GEN019,Endometriosis,N803A3,Superfic endometriosis of the bi uterosacral ligament(s),Y
+GEN019,Endometriosis,N803A9,"Superficial endometriosis of the uterosacral ligament(s), unspecified side",Y
+GEN019,Endometriosis,N803B1,Deep endometriosis of the right uterosacral ligament,Y
+GEN019,Endometriosis,N803B2,Deep endometriosis of the left uterosacral ligament,Y
+GEN019,Endometriosis,N803B3,Deep endometriosis of bilateral uterosacral ligament(s),Y
+GEN019,Endometriosis,N803B9,"Deep endometriosis of the uterosacral ligament(s), unspecified side",Y
+GEN019,Endometriosis,N803C1,"Endometriosis of the right uterosacral ligament, unspecified depth",Y
+GEN019,Endometriosis,N803C2,"Endometriosis of the left uterosacral ligament, unspecified depth",Y
+GEN019,Endometriosis,N803C3,"Endometriosis of bilateral uterosacral ligament(s), unspecified depth",Y
+GEN019,Endometriosis,N803C9,"Endometriosis of the uterosacral ligament(s), unspecified side, unspecified depth",Y
+GEN019,Endometriosis,N804,Endometriosis of rectovaginal septum and vagina,Y
+GEN019,Endometriosis,N8040,"Endometriosis of rectovaginal septum, unspecified involvement of vagina",Y
+GEN019,Endometriosis,N8041,Endometriosis of rectovaginal septum without involvement of vagina,Y
+GEN019,Endometriosis,N8042,Endometriosis of rectovaginal septum with involvement of vagina,Y
+GEN019,Endometriosis,N805,Endometriosis of intestine,Y
+GEN019,Endometriosis,N8050,"Endometriosis of intestine, unspecified",Y
+GEN019,Endometriosis,N80511,Superficial endometriosis of the rectum,Y
+GEN019,Endometriosis,N80512,Deep endometriosis of the rectum,Y
+GEN019,Endometriosis,N80519,"Endometriosis of the rectum, unspecified depth",Y
+GEN019,Endometriosis,N80521,Superficial endometriosis of the sigmoid colon,Y
+GEN019,Endometriosis,N80522,Deep endometriosis of the sigmoid colon,Y
+GEN019,Endometriosis,N80529,"Endometriosis of the sigmoid colon, unspecified depth",Y
+GEN019,Endometriosis,N80531,Superficial endometriosis of the cecum,Y
+GEN019,Endometriosis,N80532,Deep endometriosis of the cecum,Y
+GEN019,Endometriosis,N80539,"Endometriosis of the cecum, unspecified depth",Y
+GEN019,Endometriosis,N80541,Superficial endometriosis of the appendix,Y
+GEN019,Endometriosis,N80542,Deep endometriosis of the appendix,Y
+GEN019,Endometriosis,N80549,"Endometriosis of the appendix, unspecified depth",Y
+GEN019,Endometriosis,N80551,Superficial endometriosis of other parts of the colon,Y
+GEN019,Endometriosis,N80552,Deep endometriosis of other parts of the colon,Y
+GEN019,Endometriosis,N80559,"Endometriosis of other parts of the colon, unspecified depth",Y
+GEN019,Endometriosis,N80561,Superficial endometriosis of the small intestine,Y
+GEN019,Endometriosis,N80562,Deep endometriosis of the small intestine,Y
+GEN019,Endometriosis,N80569,"Endometriosis of the small intestine, unspecified depth",Y
+GEN019,Endometriosis,N806,Endometriosis in cutaneous scar,Y
+GEN019,Endometriosis,N808,Other endometriosis,Y
+GEN019,Endometriosis,N809,"Endometriosis, unspecified",Y
+GEN019,Endometriosis,N80A0,"Endometriosis of bladder, unspecified depth",Y
+GEN019,Endometriosis,N80A1,Superficial endometriosis of bladder,Y
+GEN019,Endometriosis,N80A2,Deep endometriosis of bladder,Y
+GEN019,Endometriosis,N80A41,Superficial endometriosis of right ureter,Y
+GEN019,Endometriosis,N80A42,Superficial endometriosis of left ureter,Y
+GEN019,Endometriosis,N80A43,Superficial endometriosis of bilateral ureters,Y
+GEN019,Endometriosis,N80A49,Superficial endometriosis of unspecified ureter,Y
+GEN019,Endometriosis,N80A51,Deep endometriosis of right ureter,Y
+GEN019,Endometriosis,N80A52,Deep endometriosis of left ureter,Y
+GEN019,Endometriosis,N80A53,Deep endometriosis of bilateral ureters,Y
+GEN019,Endometriosis,N80A59,Deep endometriosis of unspecified ureter,Y
+GEN019,Endometriosis,N80A61,"Endometriosis of right ureter, unspecified depth",Y
+GEN019,Endometriosis,N80A62,"Endometriosis of left ureter, unspecified depth",Y
+GEN019,Endometriosis,N80A63,"Endometriosis of bilateral ureters, unspecified depth",Y
+GEN019,Endometriosis,N80A69,"Endometriosis of unspecified ureter, unspecified depth",Y
+GEN019,Endometriosis,N80B1,Endometriosis of pleura,Y
+GEN019,Endometriosis,N80B2,Endometriosis of lung,Y
+GEN019,Endometriosis,N80B31,Superficial endometriosis of diaphragm,Y
+GEN019,Endometriosis,N80B32,Deep endometriosis of diaphragm,Y
+GEN019,Endometriosis,N80B39,"Endometriosis of diaphragm, unspecified depth",Y
+GEN019,Endometriosis,N80B4,Endometriosis of the pericardial space,Y
+GEN019,Endometriosis,N80B5,Endometriosis of the mediastinal space,Y
+GEN019,Endometriosis,N80B6,Endometriosis of cardiothoracic space,Y
+GEN019,Endometriosis,N80C0,"Endometriosis of the abdomen, unspecified",Y
+GEN019,Endometriosis,N80C10,"Endometriosis of the anterior abdominal wall, subcutaneous tissue",Y
+GEN019,Endometriosis,N80C11,"Endometriosis of the anterior abdominal wall, fascia and muscular layers",Y
+GEN019,Endometriosis,N80C19,"Endometriosis of the anterior abdominal wall, unspecified depth",Y
+GEN019,Endometriosis,N80C2,Endometriosis of the umbilicus,Y
+GEN019,Endometriosis,N80C3,Endometriosis of the inguinal canal,Y
+GEN019,Endometriosis,N80C4,Endometriosis of extra-pelvic abdominal peritoneum,Y
+GEN019,Endometriosis,N80C9,Endometriosis of other site of abdomen,Y
+GEN019,Endometriosis,N80D0,"Endometriosis of the pelvic nerves, unspecified",Y
+GEN019,Endometriosis,N80D1,Endometriosis of the sacral splanchnic nerves,Y
+GEN019,Endometriosis,N80D2,Endometriosis of the sacral nerve roots,Y
+GEN019,Endometriosis,N80D3,Endometriosis of the obturator nerve,Y
+GEN019,Endometriosis,N80D4,Endometriosis of the sciatic nerve,Y
+GEN019,Endometriosis,N80D5,Endometriosis of the pudendal nerve,Y
+GEN019,Endometriosis,N80D6,Endometriosis of the femoral nerve,Y
+GEN019,Endometriosis,N80D9,Endometriosis of other pelvic nerve,Y
+GEN021,Menstrual disorders,N897,Hematocolpos,
+GEN021,Menstrual disorders,N910,Primary amenorrhea,
+GEN021,Menstrual disorders,N911,Secondary amenorrhea,
+GEN021,Menstrual disorders,N912,"Amenorrhea, unspecified",
+GEN021,Menstrual disorders,N913,Primary oligomenorrhea,
+GEN021,Menstrual disorders,N914,Secondary oligomenorrhea,
+GEN021,Menstrual disorders,N915,"Oligomenorrhea, unspecified",
+GEN021,Menstrual disorders,N920,Excessive and frequent menstruation with regular cycle,
+GEN021,Menstrual disorders,N921,Excessive and frequent menstruation with irregular cycle,
+GEN021,Menstrual disorders,N922,Excessive menstruation at puberty,
+GEN021,Menstrual disorders,N923,Ovulation bleeding,
+GEN021,Menstrual disorders,N925,Other specified irregular menstruation,
+GEN021,Menstrual disorders,N926,"Irregular menstruation, unspecified",
+GEN021,Menstrual disorders,N944,Primary dysmenorrhea,Y
+GEN021,Menstrual disorders,N945,Secondary dysmenorrhea,Y
+GEN021,Menstrual disorders,N946,"Dysmenorrhea, unspecified",Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R100,Acute abdomen,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1010,"Upper abdominal pain, unspecified",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1011,Right upper quadrant pain,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1012,Left upper quadrant pain,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1013,Epigastric pain,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R102,Pelvic and perineal pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1020,Pelvic and perineal pain unspecified side,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1021,Pelvic and perineal pain right side,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1022,Pelvic and perineal pain left side,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1023,Pelvic and perineal pain bilateral,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1024,Suprapubic pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1030,"Lower abdominal pain, unspecified",Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1031,Right lower quadrant pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1032,Left lower quadrant pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1033,Periumbilical pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10811,Right upper quadrant abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10812,Left upper quadrant abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10813,Right lower quadrant abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10814,Left lower quadrant abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10815,Periumbilic abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10816,Epigastric abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10817,Generalized abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10819,"Abdominal tenderness, unspecified site",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10821,Right upper quadrant rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10822,Left upper quadrant rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10823,Right lower quadrant rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10824,Left lower quadrant rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10825,Periumbilic rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10826,Epigastric rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10827,Generalized rebound abdominal tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R10829,"Rebound abdominal tenderness, unspecified site",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1083,Colic,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1084,Generalized abdominal pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1085,Abdominal pain of multiple sites,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R108A3,Suprapubic tenderness,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R109,Unspecified abdominal pain,Y
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R12,Heartburn,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R130,Aphagia,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R140,Abdominal distension (gaseous),
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R141,Gas pain,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R142,Eructation,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R143,Flatulence,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R150,Incomplete defecation,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R151,Fecal smearing,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R152,Fecal urgency,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R159,Full incontinence of feces,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R160,"Hepatomegaly, not elsewhere classified",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R161,"Splenomegaly, not elsewhere classified",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R162,"Hepatomegaly with splenomegaly, not elsewhere classified",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R17,Unspecified jaundice,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R188,Other ascites,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1900,"Intra-abdominal and pelvic swelling, mass and lump, unspecified site",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1901,"Right upper quadrant abdominal swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1902,"Left upper quadrant abdominal swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1903,"Right lower quadrant abdominal swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1904,"Left lower quadrant abdominal swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1905,"Periumbilic swelling, mass or lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1906,"Epigastric swelling, mass or lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1907,"Generalized intra-abdominal and pelvic swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1909,"Other intra-abdominal and pelvic swelling, mass and lump",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1911,Absent bowel sounds,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1912,Hyperactive bowel sounds,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1915,Other abnormal bowel sounds,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R192,Visible peristalsis,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1930,"Abdominal rigidity, unspecified site",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1931,Right upper quadrant abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1932,Left upper quadrant abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1933,Right lower quadrant abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1934,Left lower quadrant abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1935,Periumbilic abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1936,Epigastric abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R1937,Generalized abdominal rigidity,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R194,Change in bowel habit,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R195,Other fecal abnormalities,
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R197,"Diarrhea, unspecified",
+SYM006,Abdominal pain and other digestive/abdomen signs and symptoms,R198,Other specified symptoms and signs involving the digestive system and abdomen,
+SYM019,Flank pain and tenderness,R108A1,Right flank tenderness,
+SYM019,Flank pain and tenderness,R108A2,Left flank tenderness,
+SYM019,Flank pain and tenderness,R108A9,"Flank tenderness, unspecified",
+SYM019,Flank pain and tenderness,R10A0,"Flank pain, unspecified side",Y
+SYM019,Flank pain and tenderness,R10A1,"Flank pain, right side",Y
+SYM019,Flank pain and tenderness,R10A2,"Flank pain, left side",Y
+SYM019,Flank pain and tenderness,R10A3,"Flank pain, bilateral",Y
+GEN025,Other specified female genital disorders,N820,Vesicovaginal fistula,
+GEN025,Other specified female genital disorders,N821,Other female urinary-genital tract fistulae,
+GEN025,Other specified female genital disorders,N822,Fistula of vagina to small intestine,
+GEN025,Other specified female genital disorders,N823,Fistula of vagina to large intestine,
+GEN025,Other specified female genital disorders,N824,Other female intestinal-genital tract fistulae,
+GEN025,Other specified female genital disorders,N825,Female genital tract-skin fistulae,
+GEN025,Other specified female genital disorders,N828,Other female genital tract fistulae,
+GEN025,Other specified female genital disorders,N829,"Female genital tract fistula, unspecified",
+GEN025,Other specified female genital disorders,N8331,Acquired atrophy of ovary,
+GEN025,Other specified female genital disorders,N83311,Acquired atrophy of right ovary,
+GEN025,Other specified female genital disorders,N83312,Acquired atrophy of left ovary,
+GEN025,Other specified female genital disorders,N83319,"Acquired atrophy of ovary, unspecified side",
+GEN025,Other specified female genital disorders,N8332,Acquired atrophy of fallopian tube,
+GEN025,Other specified female genital disorders,N83321,Acquired atrophy of right fallopian tube,
+GEN025,Other specified female genital disorders,N83322,Acquired atrophy of left fallopian tube,
+GEN025,Other specified female genital disorders,N83329,"Acquired atrophy of fallopian tube, unspecified side",
+GEN025,Other specified female genital disorders,N8333,Acquired atrophy of ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N83331,Acquired atrophy of right ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N83332,Acquired atrophy of left ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N83339,"Acquired atrophy of ovary and fallopian tube, unspecified side",
+GEN025,Other specified female genital disorders,N834,Prolapse and hernia of ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N8340,"Prolapse and hernia of ovary and fallopian tube, unspecified side",
+GEN025,Other specified female genital disorders,N8341,Prolapse and hernia of right ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N8342,Prolapse and hernia of left ovary and fallopian tube,
+GEN025,Other specified female genital disorders,N8351,Torsion of ovary and ovarian pedicle,
+GEN025,Other specified female genital disorders,N83511,Torsion of right ovary and ovarian pedicle,
+GEN025,Other specified female genital disorders,N83512,Torsion of left ovary and ovarian pedicle,
+GEN025,Other specified female genital disorders,N83519,"Torsion of ovary and ovarian pedicle, unspecified side",
+GEN025,Other specified female genital disorders,N8352,Torsion of fallopian tube,
+GEN025,Other specified female genital disorders,N83521,Torsion of right fallopian tube,
+GEN025,Other specified female genital disorders,N83522,Torsion of left fallopian tube,
+GEN025,Other specified female genital disorders,N83529,"Torsion of fallopian tube, unspecified side",
+GEN025,Other specified female genital disorders,N8353,"Torsion of ovary, ovarian pedicle and fallopian tube",
+GEN025,Other specified female genital disorders,N836,Hematosalpinx,
+GEN025,Other specified female genital disorders,N837,Hematoma of broad ligament,
+GEN025,Other specified female genital disorders,N838,"Other noninflammatory disorders of ovary, fallopian tube and broad ligament",
+GEN025,Other specified female genital disorders,N839,"Noninflammatory disorder of ovary, fallopian tube and broad ligament, unspecified",
+GEN025,Other specified female genital disorders,N840,Polyp of corpus uteri,
+GEN025,Other specified female genital disorders,N841,Polyp of cervix uteri,
+GEN025,Other specified female genital disorders,N842,Polyp of vagina,
+GEN025,Other specified female genital disorders,N843,Polyp of vulva,
+GEN025,Other specified female genital disorders,N848,Polyp of other parts of female genital tract,
+GEN025,Other specified female genital disorders,N849,"Polyp of female genital tract, unspecified",
+GEN025,Other specified female genital disorders,N8500,"Endometrial hyperplasia, unspecified",
+GEN025,Other specified female genital disorders,N8501,Benign endometrial hyperplasia,
+GEN025,Other specified female genital disorders,N8502,Endometrial intraepithelial neoplasia [EIN],
+GEN025,Other specified female genital disorders,N852,Hypertrophy of uterus,
+GEN025,Other specified female genital disorders,N853,Subinvolution of uterus,
+GEN025,Other specified female genital disorders,N854,Malposition of uterus,
+GEN025,Other specified female genital disorders,N855,Inversion of uterus,
+GEN025,Other specified female genital disorders,N856,Intrauterine synechiae,
+GEN025,Other specified female genital disorders,N857,Hematometra,
+GEN025,Other specified female genital disorders,N858,Other specified noninflammatory disorders of uterus,
+GEN025,Other specified female genital disorders,N859,"Noninflammatory disorder of uterus, unspecified",
+GEN025,Other specified female genital disorders,N85A,Isthmocele,
+GEN025,Other specified female genital disorders,N86,Erosion and ectropion of cervix uteri,
+GEN025,Other specified female genital disorders,N870,Mild cervical dysplasia,
+GEN025,Other specified female genital disorders,N871,Moderate cervical dysplasia,
+GEN025,Other specified female genital disorders,N879,"Dysplasia of cervix uteri, unspecified",
+GEN025,Other specified female genital disorders,N880,Leukoplakia of cervix uteri,
+GEN025,Other specified female genital disorders,N881,Old laceration of cervix uteri,
+GEN025,Other specified female genital disorders,N882,Stricture and stenosis of cervix uteri,
+GEN025,Other specified female genital disorders,N883,Incompetence of cervix uteri,
+GEN025,Other specified female genital disorders,N884,Hypertrophic elongation of cervix uteri,
+GEN025,Other specified female genital disorders,N888,Other specified noninflammatory disorders of cervix uteri,
+GEN025,Other specified female genital disorders,N889,"Noninflammatory disorder of cervix uteri, unspecified",
+GEN025,Other specified female genital disorders,N890,Mild vaginal dysplasia,
+GEN025,Other specified female genital disorders,N891,Moderate vaginal dysplasia,
+GEN025,Other specified female genital disorders,N893,"Dysplasia of vagina, unspecified",
+GEN025,Other specified female genital disorders,N894,Leukoplakia of vagina,
+GEN025,Other specified female genital disorders,N895,Stricture and atresia of vagina,
+GEN025,Other specified female genital disorders,N896,Tight hymenal ring,
+GEN025,Other specified female genital disorders,N898,Other specified noninflammatory disorders of vagina,
+GEN025,Other specified female genital disorders,N899,"Noninflammatory disorder of vagina, unspecified",
+GEN025,Other specified female genital disorders,N900,Mild vulvar dysplasia,
+GEN025,Other specified female genital disorders,N901,Moderate vulvar dysplasia,
+GEN025,Other specified female genital disorders,N903,"Dysplasia of vulva, unspecified",
+GEN025,Other specified female genital disorders,N904,Leukoplakia of vulva,
+GEN025,Other specified female genital disorders,N905,Atrophy of vulva,
+GEN025,Other specified female genital disorders,N906,Hypertrophy of vulva,
+GEN025,Other specified female genital disorders,N9060,Unspecified hypertrophy of vulva,
+GEN025,Other specified female genital disorders,N9061,Childhood asymmetric labium majus enlargement,
+GEN025,Other specified female genital disorders,N9069,Other specified hypertrophy of vulva,
+GEN025,Other specified female genital disorders,N907,Vulvar cyst,
+GEN025,Other specified female genital disorders,N90810,"Female genital mutilation status, unspecified",
+GEN025,Other specified female genital disorders,N90811,Female genital mutilation Type I status,
+GEN025,Other specified female genital disorders,N90812,Female genital mutilation Type II status,
+GEN025,Other specified female genital disorders,N90813,Female genital mutilation Type III status,
+GEN025,Other specified female genital disorders,N90818,Other female genital mutilation status,
+GEN025,Other specified female genital disorders,N9089,Other specified noninflammatory disorders of vulva and perineum,
+GEN025,Other specified female genital disorders,N909,"Noninflammatory disorder of vulva and perineum, unspecified",
+GEN025,Other specified female genital disorders,N930,Postcoital and contact bleeding,
+GEN025,Other specified female genital disorders,N931,Pre-pubertal vaginal bleeding,
+GEN025,Other specified female genital disorders,N938,Other specified abnormal uterine and vaginal bleeding,
+GEN025,Other specified female genital disorders,N939,"Abnormal uterine and vaginal bleeding, unspecified",
+GEN025,Other specified female genital disorders,N940,Mittelschmerz,Y
+GEN025,Other specified female genital disorders,N941,Dyspareunia,
+GEN025,Other specified female genital disorders,N9410,Unspecified dyspareunia,Y
+GEN025,Other specified female genital disorders,N9411,Superficial (introital) dyspareunia,Y
+GEN025,Other specified female genital disorders,N9412,Deep dyspareunia,Y
+GEN025,Other specified female genital disorders,N9419,Other specified dyspareunia,Y
+GEN025,Other specified female genital disorders,N942,Vaginismus,
+GEN025,Other specified female genital disorders,N943,Premenstrual tension syndrome,
+GEN025,Other specified female genital disorders,N94810,Vulvar vestibulitis,
+GEN025,Other specified female genital disorders,N94818,Other vulvodynia,
+GEN025,Other specified female genital disorders,N94819,"Vulvodynia, unspecified",
+GEN025,Other specified female genital disorders,N9489,Other specified conditions associated with female genital organs and menstrual cycle,Y
+GEN025,Other specified female genital disorders,N949,Unspecified condition associated with female genital organs and menstrual cycle,Y
+GEN025,Other specified female genital disorders,N96,Recurrent pregnancy loss,

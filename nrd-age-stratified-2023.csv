@@ -1,0 +1,13 @@
+ccsr,name,age_group,index_stays,readmits_30d_any,readmit_rate_30d_pct,avg_index_cost
+GEN019,Endometriosis,Age 18-44 years,6279.0,,,19331.0
+GEN019,Endometriosis,Age 45-64 years,1721.0,,,20707.0
+GEN019,Endometriosis,Age 65+ years,,,,
+GEN021,Menstrual disorders,Age 18-44 years,5902.0,,,12547.0
+GEN021,Menstrual disorders,Age 45-64 years,2473.0,,,13858.0
+GEN021,Menstrual disorders,Age 65+ years,,,,
+GEN025,Other female genital,Age 18-44 years,8663.0,669.0,7.72,14814.0
+GEN025,Other female genital,Age 45-64 years,7497.0,819.0,10.93,17802.0
+GEN025,Other female genital,Age 65+ years,5094.0,786.0,15.42,21513.0
+SYM006,Abdominal pain,Age 18-44 years,12386.0,2272.0,18.34,10582.0
+SYM006,Abdominal pain,Age 45-64 years,16175.0,3115.0,19.26,10875.0
+SYM006,Abdominal pain,Age 65+ years,18806.0,3497.0,18.59,10461.0

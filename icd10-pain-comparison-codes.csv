@@ -1,0 +1,38 @@
+tier,code,description,valid_from_fy,valid_to_fy,note
+1 core pelvic,R10.2,Pelvic and perineal pain,FY2016,FY2025,RETIRED as a billable code Oct 1 2025 — became a header; use R10.20-R10.24 from FY2026
+1 core pelvic,R10.20,"Pelvic and perineal pain, unspecified side",FY2026,current,new Oct 1 2025
+1 core pelvic,R10.21,"Pelvic and perineal pain, right side",FY2026,current,new Oct 1 2025
+1 core pelvic,R10.22,"Pelvic and perineal pain, left side",FY2026,current,new Oct 1 2025
+1 core pelvic,R10.23,"Pelvic and perineal pain, bilateral",FY2026,current,new Oct 1 2025
+1 core pelvic,R10.24,Suprapubic pain,FY2026,current,new Oct 1 2025
+1 core pelvic,N94.4,Primary dysmenorrhea,FY2016,current,stable
+1 core pelvic,N94.5,Secondary dysmenorrhea,FY2016,current,stable — the dysmenorrhea code endo most often sits behind
+1 core pelvic,N94.6,"Dysmenorrhea, unspecified",FY2016,current,stable
+2 lower abdominal,R10.30,"Lower abdominal pain, unspecified",FY2016,current,stable
+2 lower abdominal,R10.31,Right lower quadrant pain,FY2016,current,stable
+2 lower abdominal,R10.32,Left lower quadrant pain,FY2016,current,stable
+2 lower abdominal,R10.33,Periumbilical pain,FY2016,current,stable
+3 nonspecific abdominal,R10.0,Acute abdomen,FY2016,current,stable — include only if you want the acute-presentation tail
+3 nonspecific abdominal,R10.84,Generalized abdominal pain,FY2016,current,stable
+3 nonspecific abdominal,R10.85,Abdominal pain of multiple sites,FY2026,current,new Oct 1 2025
+3 nonspecific abdominal,R10.9,Unspecified abdominal pain,FY2016,current,"stable — very high volume, dilutes the series"
+4 endo-adjacent symptom,N94.1,Dyspareunia,FY2016,FY2016,"RETIRED Oct 1 2016 — single code, split into N94.10-N94.19"
+4 endo-adjacent symptom,N94.10,Unspecified dyspareunia,FY2017,current,new Oct 1 2016
+4 endo-adjacent symptom,N94.11,Superficial (introital) dyspareunia,FY2017,current,new Oct 1 2016
+4 endo-adjacent symptom,N94.12,Deep dyspareunia,FY2017,current,new Oct 1 2016 — cardinal endo symptom
+4 endo-adjacent symptom,N94.19,Other specified dyspareunia,FY2017,current,new Oct 1 2016
+4 endo-adjacent symptom,N94.0,Mittelschmerz,FY2016,current,stable — optional
+4 endo-adjacent symptom,N94.89,Other specified conditions assoc. w/ female genital organs and menstrual cycle,FY2016,current,stable
+4 endo-adjacent symptom,N94.9,Unspecified condition assoc. w/ female genital organs and menstrual cycle,FY2016,current,stable
+5 extrapelvic match (FY2026+),R10.A0,"Flank pain, unspecified side",FY2026,current,new Oct 1 2025 — pairs with ureteral endo N80.A
+5 extrapelvic match (FY2026+),R10.A1,"Flank pain, right side",FY2026,current,new Oct 1 2025
+5 extrapelvic match (FY2026+),R10.A2,"Flank pain, left side",FY2026,current,new Oct 1 2025
+5 extrapelvic match (FY2026+),R10.A3,"Flank pain, bilateral",FY2026,current,new Oct 1 2025
+EXCLUDE,R10.10-R10.13,Upper abdominal / epigastric pain,FY2016,current,wrong anatomy for this series
+EXCLUDE,R10.811-R10.819,Abdominal tenderness,FY2016,current,"clinician exam finding, not a presenting complaint"
+EXCLUDE,R10.821-R10.829,Rebound abdominal tenderness,FY2016,current,exam finding
+EXCLUDE,R10.83,Colic,FY2016,current,infant colic in practice
+EXCLUDE,R10.8A1-R10.8A9,Flank / suprapubic tenderness,FY2026,current,exam finding
+EXCLUDE,N94.2,Vaginismus,FY2016,current,different condition
+EXCLUDE,N94.3,Premenstrual tension syndrome,FY2016,current,different condition
+EXCLUDE,N94.810-N94.819,Vulvodynia,FY2016,current,different condition; often comorbid — count separately if of interest

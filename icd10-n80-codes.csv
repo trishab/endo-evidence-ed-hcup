@@ -1,0 +1,179 @@
+code,billable,description,site_group,extrapelvic,depth,laterality,existed_pre_fy2023,notes
+N80,header,Endometriosis,category root,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.0,header,Endometriosis of uterus,Uterus (incl. adenomyosis),,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.00,Y,"Endometriosis of the uterus, unspecified",Uterus (incl. adenomyosis),,,,N,new in FY2023
+N80.01,Y,Superficial endometriosis of the uterus,Uterus (incl. adenomyosis),,superficial,,N,new in FY2023
+N80.02,Y,Deep endometriosis of the uterus,Uterus (incl. adenomyosis),,deep,,N,new in FY2023
+N80.03,Y,Adenomyosis of the uterus,Uterus (incl. adenomyosis),,,,N,new in FY2023
+N80.1,header,Endometriosis of ovary,Ovary,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.10,header,"Endometriosis of ovary, unspecified depth",Ovary,,unspecified,,N,new in FY2023
+N80.101,Y,"Endometriosis of right ovary, unspecified depth",Ovary,,unspecified,right,N,new in FY2023
+N80.102,Y,"Endometriosis of left ovary, unspecified depth",Ovary,,unspecified,left,N,new in FY2023
+N80.103,Y,"Endometriosis of bilateral ovaries, unspecified depth",Ovary,,unspecified,bilateral,N,new in FY2023
+N80.109,Y,"Endometriosis of ovary, unspecified side, unspecified depth",Ovary,,unspecified,unspecified,N,new in FY2023
+N80.11,header,Superficial endometriosis of the ovary,Ovary,,superficial,,N,new in FY2023
+N80.111,Y,Superficial endometriosis of right ovary,Ovary,,superficial,right,N,new in FY2023
+N80.112,Y,Superficial endometriosis of left ovary,Ovary,,superficial,left,N,new in FY2023
+N80.113,Y,Superficial endometriosis of bilateral ovaries,Ovary,,superficial,bilateral,N,new in FY2023
+N80.119,Y,"Superficial endometriosis of ovary, unspecified ovary",Ovary,,superficial,unspecified,N,new in FY2023
+N80.12,header,Deep endometriosis of ovary,Ovary,,deep,,N,new in FY2023
+N80.121,Y,Deep endometriosis of right ovary,Ovary,,deep,right,N,new in FY2023
+N80.122,Y,Deep endometriosis of left ovary,Ovary,,deep,left,N,new in FY2023
+N80.123,Y,Deep endometriosis of bilateral ovaries,Ovary,,deep,bilateral,N,new in FY2023
+N80.129,Y,"Deep endometriosis of ovary, unspecified ovary",Ovary,,deep,unspecified,N,new in FY2023
+N80.2,header,Endometriosis of fallopian tube,Fallopian tube,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.20,header,"Endometriosis of fallopian tube, unspecified depth",Fallopian tube,,unspecified,,N,new in FY2023
+N80.201,Y,"Endometriosis of right fallopian tube, unspecified depth",Fallopian tube,,unspecified,right,N,new in FY2023
+N80.202,Y,"Endometriosis of left fallopian tube, unspecified depth",Fallopian tube,,unspecified,left,N,new in FY2023
+N80.203,Y,"Endometriosis of bilateral fallopian tubes, unspecified depth",Fallopian tube,,unspecified,bilateral,N,new in FY2023
+N80.209,Y,"Endometriosis of unspecified fallopian tube, unspecified depth",Fallopian tube,,unspecified,unspecified,N,new in FY2023
+N80.21,header,Superficial endometriosis of fallopian tube,Fallopian tube,,superficial,,N,new in FY2023
+N80.211,Y,Superficial endometriosis of right fallopian tube,Fallopian tube,,superficial,right,N,new in FY2023
+N80.212,Y,Superficial endometriosis of left fallopian tube,Fallopian tube,,superficial,left,N,new in FY2023
+N80.213,Y,Superficial endometriosis of bilateral fallopian tubes,Fallopian tube,,superficial,bilateral,N,new in FY2023
+N80.219,Y,Superficial endometriosis of unspecified fallopian tube,Fallopian tube,,superficial,unspecified,N,new in FY2023
+N80.22,header,Deep endometriosis of the fallopian tube,Fallopian tube,,deep,,N,new in FY2023
+N80.221,Y,Deep endometriosis of right fallopian tube,Fallopian tube,,deep,right,N,new in FY2023
+N80.222,Y,Deep endometriosis of left fallopian tube,Fallopian tube,,deep,left,N,new in FY2023
+N80.223,Y,Deep endometriosis of bilateral fallopian tubes,Fallopian tube,,deep,bilateral,N,new in FY2023
+N80.229,Y,Deep endometriosis of unspecified fallopian tube,Fallopian tube,,deep,unspecified,N,new in FY2023
+N80.3,header,Endometriosis of pelvic peritoneum,Pelvic peritoneum,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.30,Y,"Endometriosis of pelvic peritoneum, unspecified",Pelvic peritoneum,,,,N,new in FY2023
+N80.31,header,Endometriosis of the anterior cul-de-sac,Pelvic peritoneum,,,,N,new in FY2023
+N80.311,Y,Superficial endometriosis of the anterior cul-de-sac,Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.312,Y,Deep endometriosis of the anterior cul-de-sac,Pelvic peritoneum,,deep,,N,new in FY2023
+N80.319,Y,"Endometriosis of the anterior cul-de-sac, unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.32,header,Endometriosis of the posterior cul-de-sac,Pelvic peritoneum,,,,N,new in FY2023
+N80.321,Y,Superficial endometriosis of the posterior cul-de-sac,Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.322,Y,Deep endometriosis of the posterior cul-de-sac,Pelvic peritoneum,,deep,,N,new in FY2023
+N80.329,Y,"Endometriosis of the posterior cul-de-sac, unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.33,header,Superficial endometriosis of the pelvic sidewall,Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.331,Y,Superficial endometriosis of the right pelvic sidewall,Pelvic peritoneum,,superficial,right,N,new in FY2023
+N80.332,Y,Superficial endometriosis of the left pelvic sidewall,Pelvic peritoneum,,superficial,left,N,new in FY2023
+N80.333,Y,Superficial endometriosis of bilateral pelvic sidewall,Pelvic peritoneum,,superficial,bilateral,N,new in FY2023
+N80.339,Y,"Superficial endometriosis of pelvic sidewall, unspecified side",Pelvic peritoneum,,superficial,unspecified,N,new in FY2023
+N80.34,header,Deep endometriosis of the pelvic sidewall,Pelvic peritoneum,,deep,,N,new in FY2023
+N80.341,Y,Deep endometriosis of the right pelvic sidewall,Pelvic peritoneum,,deep,right,N,new in FY2023
+N80.342,Y,Deep endometriosis of the left pelvic sidewall,Pelvic peritoneum,,deep,left,N,new in FY2023
+N80.343,Y,Deep endometriosis of the bilateral pelvic sidewall,Pelvic peritoneum,,deep,bilateral,N,new in FY2023
+N80.349,Y,"Deep endometriosis of the pelvic sidewall, unspecified side",Pelvic peritoneum,,deep,unspecified,N,new in FY2023
+N80.35,header,"Endometriosis of the pelvic sidewall, unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.351,Y,"Endometriosis of the right pelvic sidewall, unspecified depth",Pelvic peritoneum,,unspecified,right,N,new in FY2023
+N80.352,Y,"Endometriosis of the left pelvic sidewall, unspecified depth",Pelvic peritoneum,,unspecified,left,N,new in FY2023
+N80.353,Y,"Endometriosis of bilateral pelvic sidewall, unspecified depth",Pelvic peritoneum,,unspecified,bilateral,N,new in FY2023
+N80.359,Y,"Endometriosis of pelvic sidewall, unspecified side, unspecified depth",Pelvic peritoneum,,unspecified,unspecified,N,new in FY2023
+N80.36,header,Superficial endometriosis of the pelvic brim,Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.361,Y,Superficial endometriosis of the right pelvic brim,Pelvic peritoneum,,superficial,right,N,new in FY2023
+N80.362,Y,Superficial endometriosis of the left pelvic brim,Pelvic peritoneum,,superficial,left,N,new in FY2023
+N80.363,Y,Superficial endometriosis of bilateral pelvic brim,Pelvic peritoneum,,superficial,bilateral,N,new in FY2023
+N80.369,Y,"Superficial endometriosis of the pelvic brim, unspecified side",Pelvic peritoneum,,superficial,unspecified,N,new in FY2023
+N80.37,header,Deep endometriosis of the pelvic brim,Pelvic peritoneum,,deep,,N,new in FY2023
+N80.371,Y,Deep endometriosis of the right pelvic brim,Pelvic peritoneum,,deep,right,N,new in FY2023
+N80.372,Y,Deep endometriosis of the left pelvic brim,Pelvic peritoneum,,deep,left,N,new in FY2023
+N80.373,Y,Deep endometriosis of bilateral pelvic brim,Pelvic peritoneum,,deep,bilateral,N,new in FY2023
+N80.379,Y,"Deep endometriosis of the pelvic brim, unspecified side",Pelvic peritoneum,,deep,unspecified,N,new in FY2023
+N80.38,header,"Endometriosis of the pelvic brim, unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.381,Y,"Endometriosis of the right pelvic brim, unspecified depth",Pelvic peritoneum,,unspecified,right,N,new in FY2023
+N80.382,Y,"Endometriosis of the left pelvic brim, unspecified depth",Pelvic peritoneum,,unspecified,left,N,new in FY2023
+N80.383,Y,"Endometriosis of bilateral pelvic brim, unspecified depth",Pelvic peritoneum,,unspecified,bilateral,N,new in FY2023
+N80.389,Y,"Endometriosis of the pelvic brim, unspecified side, unspecified depth",Pelvic peritoneum,,unspecified,unspecified,N,new in FY2023
+N80.3A,header,Superficial endometriosis of the uterosacral ligament(s),Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.3A1,Y,Superficial endometriosis of the right uterosacral ligament,Pelvic peritoneum,,superficial,right,N,new in FY2023
+N80.3A2,Y,Superficial endometriosis of the left uterosacral ligament,Pelvic peritoneum,,superficial,left,N,new in FY2023
+N80.3A3,Y,Superficial endometriosis of the bilateral uterosacral ligament(s),Pelvic peritoneum,,superficial,bilateral,N,new in FY2023
+N80.3A9,Y,"Superficial endometriosis of the uterosacral ligament(s), unspecified side",Pelvic peritoneum,,superficial,unspecified,N,new in FY2023
+N80.3B,header,Deep endometriosis of the uterosacral ligament(s),Pelvic peritoneum,,deep,,N,new in FY2023
+N80.3B1,Y,Deep endometriosis of the right uterosacral ligament,Pelvic peritoneum,,deep,right,N,new in FY2023
+N80.3B2,Y,Deep endometriosis of the left uterosacral ligament,Pelvic peritoneum,,deep,left,N,new in FY2023
+N80.3B3,Y,Deep endometriosis of bilateral uterosacral ligament(s),Pelvic peritoneum,,deep,bilateral,N,new in FY2023
+N80.3B9,Y,"Deep endometriosis of the uterosacral ligament(s), unspecified side",Pelvic peritoneum,,deep,unspecified,N,new in FY2023
+N80.3C,header,"Endometriosis of the uterosacral ligament(s), unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.3C1,Y,"Endometriosis of the right uterosacral ligament, unspecified depth",Pelvic peritoneum,,unspecified,right,N,new in FY2023
+N80.3C2,Y,"Endometriosis of the left uterosacral ligament, unspecified depth",Pelvic peritoneum,,unspecified,left,N,new in FY2023
+N80.3C3,Y,"Endometriosis of bilateral uterosacral ligament(s), unspecified depth",Pelvic peritoneum,,unspecified,bilateral,N,new in FY2023
+N80.3C9,Y,"Endometriosis of the uterosacral ligament(s), unspecified side, unspecified depth",Pelvic peritoneum,,unspecified,unspecified,N,new in FY2023
+N80.39,header,Endometriosis of other pelvic peritoneum,Pelvic peritoneum,,,,N,new in FY2023
+N80.391,Y,"Superficial endometriosis of the pelvic peritoneum, other specified sites",Pelvic peritoneum,,superficial,,N,new in FY2023
+N80.392,Y,"Deep endometriosis of the pelvic peritoneum, other specified sites",Pelvic peritoneum,,deep,,N,new in FY2023
+N80.399,Y,"Endometriosis of the pelvic peritoneum, other specified sites, unspecified depth",Pelvic peritoneum,,unspecified,,N,new in FY2023
+N80.4,header,Endometriosis of rectovaginal septum and vagina,Rectovaginal septum / vagina,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.40,Y,"Endometriosis of rectovaginal septum, unspecified involvement of vagina",Rectovaginal septum / vagina,,,,N,new in FY2023
+N80.41,Y,Endometriosis of rectovaginal septum without involvement of vagina,Rectovaginal septum / vagina,,,,N,new in FY2023
+N80.42,Y,Endometriosis of rectovaginal septum with involvement of vagina,Rectovaginal septum / vagina,,,,N,new in FY2023
+N80.5,header,Endometriosis of intestine,Intestine,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80.50,Y,"Endometriosis of intestine, unspecified",Intestine,,,,N,new in FY2023
+N80.51,header,Endometriosis of the rectum,Intestine,,,,N,new in FY2023
+N80.511,Y,Superficial endometriosis of the rectum,Intestine,,superficial,,N,new in FY2023
+N80.512,Y,Deep endometriosis of the rectum,Intestine,,deep,,N,new in FY2023
+N80.519,Y,"Endometriosis of the rectum, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.52,header,Endometriosis of the sigmoid colon,Intestine,,,,N,new in FY2023
+N80.521,Y,Superficial endometriosis of the sigmoid colon,Intestine,,superficial,,N,new in FY2023
+N80.522,Y,Deep endometriosis of the sigmoid colon,Intestine,,deep,,N,new in FY2023
+N80.529,Y,"Endometriosis of the sigmoid colon, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.53,header,Endometriosis of the cecum,Intestine,,,,N,new in FY2023
+N80.531,Y,Superficial endometriosis of the cecum,Intestine,,superficial,,N,new in FY2023
+N80.532,Y,Deep endometriosis of the cecum,Intestine,,deep,,N,new in FY2023
+N80.539,Y,"Endometriosis of the cecum, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.54,header,Endometriosis of the appendix,Intestine,,,,N,new in FY2023
+N80.541,Y,Superficial endometriosis of the appendix,Intestine,,superficial,,N,new in FY2023
+N80.542,Y,Deep endometriosis of the appendix,Intestine,,deep,,N,new in FY2023
+N80.549,Y,"Endometriosis of the appendix, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.55,header,Endometriosis of other parts of the colon,Intestine,,,,N,new in FY2023
+N80.551,Y,Superficial endometriosis of other parts of the colon,Intestine,,superficial,,N,new in FY2023
+N80.552,Y,Deep endometriosis of other parts of the colon,Intestine,,deep,,N,new in FY2023
+N80.559,Y,"Endometriosis of other parts of the colon, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.56,header,Endometriosis of the small intestine,Intestine,,,,N,new in FY2023
+N80.561,Y,Superficial endometriosis of the small intestine,Intestine,,superficial,,N,new in FY2023
+N80.562,Y,Deep endometriosis of the small intestine,Intestine,,deep,,N,new in FY2023
+N80.569,Y,"Endometriosis of the small intestine, unspecified depth",Intestine,,unspecified,,N,new in FY2023
+N80.6,Y,Endometriosis in cutaneous scar,Cutaneous scar,Y,,,Y,unchanged from FY2022
+N80.A,header,Endometriosis of bladder and ureters,Bladder & ureters,Y,,,N,new in FY2023
+N80.A0,Y,"Endometriosis of bladder, unspecified depth",Bladder & ureters,Y,unspecified,,N,new in FY2023
+N80.A1,Y,Superficial endometriosis of bladder,Bladder & ureters,Y,superficial,,N,new in FY2023
+N80.A2,Y,Deep endometriosis of bladder,Bladder & ureters,Y,deep,,N,new in FY2023
+N80.A4,header,Superficial endometriosis of ureter,Bladder & ureters,Y,superficial,,N,new in FY2023
+N80.A41,Y,Superficial endometriosis of right ureter,Bladder & ureters,Y,superficial,right,N,new in FY2023
+N80.A42,Y,Superficial endometriosis of left ureter,Bladder & ureters,Y,superficial,left,N,new in FY2023
+N80.A43,Y,Superficial endometriosis of bilateral ureters,Bladder & ureters,Y,superficial,bilateral,N,new in FY2023
+N80.A49,Y,Superficial endometriosis of unspecified ureter,Bladder & ureters,Y,superficial,unspecified,N,new in FY2023
+N80.A5,header,Deep endometriosis of ureter,Bladder & ureters,Y,deep,,N,new in FY2023
+N80.A51,Y,Deep endometriosis of right ureter,Bladder & ureters,Y,deep,right,N,new in FY2023
+N80.A52,Y,Deep endometriosis of left ureter,Bladder & ureters,Y,deep,left,N,new in FY2023
+N80.A53,Y,Deep endometriosis of bilateral ureters,Bladder & ureters,Y,deep,bilateral,N,new in FY2023
+N80.A59,Y,Deep endometriosis of unspecified ureter,Bladder & ureters,Y,deep,unspecified,N,new in FY2023
+N80.A6,header,"Endometriosis of ureter, unspecified depth",Bladder & ureters,Y,unspecified,,N,new in FY2023
+N80.A61,Y,"Endometriosis of right ureter, unspecified depth",Bladder & ureters,Y,unspecified,right,N,new in FY2023
+N80.A62,Y,"Endometriosis of left ureter, unspecified depth",Bladder & ureters,Y,unspecified,left,N,new in FY2023
+N80.A63,Y,"Endometriosis of bilateral ureters, unspecified depth",Bladder & ureters,Y,unspecified,bilateral,N,new in FY2023
+N80.A69,Y,"Endometriosis of unspecified ureter, unspecified depth",Bladder & ureters,Y,unspecified,unspecified,N,new in FY2023
+N80.B,header,Endometriosis of cardiothoracic space,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B1,Y,Endometriosis of pleura,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B2,Y,Endometriosis of lung,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B3,header,Endometriosis of diaphragm,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B31,Y,Superficial endometriosis of diaphragm,Cardiothoracic space,Y,superficial,,N,new in FY2023
+N80.B32,Y,Deep endometriosis of diaphragm,Cardiothoracic space,Y,deep,,N,new in FY2023
+N80.B39,Y,"Endometriosis of diaphragm, unspecified depth",Cardiothoracic space,Y,unspecified,,N,new in FY2023
+N80.B4,Y,Endometriosis of the pericardial space,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B5,Y,Endometriosis of the mediastinal space,Cardiothoracic space,Y,,,N,new in FY2023
+N80.B6,Y,Endometriosis of cardiothoracic space,Cardiothoracic space,Y,,,N,new in FY2023
+N80.C,header,Endometriosis of the abdomen,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C0,Y,"Endometriosis of the abdomen, unspecified",Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C1,header,Endometriosis of the anterior abdominal wall,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C10,Y,"Endometriosis of the anterior abdominal wall, subcutaneous tissue",Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C11,Y,"Endometriosis of the anterior abdominal wall, fascia and muscular layers",Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C19,Y,"Endometriosis of the anterior abdominal wall, unspecified depth",Abdomen (extrapelvic),Y,unspecified,,N,new in FY2023
+N80.C2,Y,Endometriosis of the umbilicus,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C3,Y,Endometriosis of the inguinal canal,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C4,Y,Endometriosis of extra-pelvic abdominal peritoneum,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.C9,Y,Endometriosis of other site of abdomen,Abdomen (extrapelvic),Y,,,N,new in FY2023
+N80.D,header,Endometriosis of the pelvic nerves,Pelvic nerves,,,,N,new in FY2023
+N80.D0,Y,"Endometriosis of the pelvic nerves, unspecified",Pelvic nerves,,,,N,new in FY2023
+N80.D1,Y,Endometriosis of the sacral splanchnic nerves,Pelvic nerves,,,,N,new in FY2023
+N80.D2,Y,Endometriosis of the sacral nerve roots,Pelvic nerves,,,,N,new in FY2023
+N80.D3,Y,Endometriosis of the obturator nerve,Pelvic nerves,,,,N,new in FY2023
+N80.D4,Y,Endometriosis of the sciatic nerve,Pelvic nerves,,,,N,new in FY2023
+N80.D5,Y,Endometriosis of the pudendal nerve,Pelvic nerves,,,,N,new in FY2023
+N80.D6,Y,Endometriosis of the femoral nerve,Pelvic nerves,,,,N,new in FY2023
+N80.D9,Y,Endometriosis of other pelvic nerve,Pelvic nerves,,,,N,new in FY2023
+N80.8,Y,Other endometriosis,Other specified site,,,,Y,unchanged from FY2022
+N80.9,Y,"Endometriosis, unspecified",Unspecified,,,,Y,unchanged from FY2022

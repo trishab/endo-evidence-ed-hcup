@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart 3 — Access gradient, endometriosis vs control categories, NEDS 2023</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; padding: 28px 24px 40px;
+    background: var(--page);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .viz-root {
+    color-scheme: light;
+    --page:           #f9f9f9;
+    --surface-1:      #ffffff;
+    --text-primary:   #191919;
+    --text-secondary: #666666;
+    --grid:           #e7e7e7;
+    --axis:           #c2c2c2;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #257de0;
+    --series-2:       #f47230;
+    --series-3:       #00b894;
+    --series-4:       #f2a600;
+    max-width: 960px; margin: 0 auto;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 26px 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) body { --page: #0b0b0b; }
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page:           #0b0b0b;
+      --surface-1:      #191919;
+      --text-primary:   #efefef;
+      --text-secondary: #9c9c9c;
+      --grid:           #303030;
+      --axis:           #474747;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #338ced;
+      --series-2:       #e76624;
+      --series-3:       #00a888;
+      --series-4:       #d28e05;
+    }
+  }
+  :root[data-theme="dark"] body { --page: #0b0b0b; }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page:           #0b0b0b;
+    --surface-1:      #191919;
+    --text-primary:   #efefef;
+    --text-secondary: #9c9c9c;
+    --grid:           #303030;
+    --axis:           #474747;
+    --border:         rgba(255,255,255,0.10);
+    --series-1:       #338ced;
+    --series-2:       #e76624;
+    --series-3:       #00a888;
+    --series-4:       #d28e05;
+  }
+  h1 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; color: var(--text-primary); font-weight: 600; }
+  .sub { font-size: 13px; line-height: 1.5; margin: 0 0 4px; color: var(--text-secondary); max-width: 68ch; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .chartwrap { position: relative; overflow-x: auto; }
+  svg { display: block; }
+  .tt {
+    position: absolute; pointer-events: none; opacity: 0;
+    transition: opacity .09s ease;
+    background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 7px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.14);
+    padding: 8px 10px; font-size: 12px; line-height: 1.45;
+    white-space: nowrap; z-index: 5;
+  }
+  .tt b { font-weight: 600; }
+  .tt .dim { color: var(--text-secondary); }
+  .tools { margin: 14px 0 0; }
+  button {
+    font: inherit; font-size: 12px; cursor: pointer;
+    background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 11px;
+  }
+  button:hover { color: var(--text-primary); }
+  table { border-collapse: collapse; margin-top: 14px; font-size: 12px; width: 100%; }
+  caption { text-align: left; font-size: 12px; color: var(--text-secondary); padding-bottom: 8px; }
+  th, td { padding: 5px 9px; border-bottom: 1px solid var(--grid); text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; font-variant-numeric: normal; }
+  thead th { color: var(--text-secondary); font-weight: 500; border-bottom: 1px solid var(--axis); }
+  tbody th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 11px;
+             letter-spacing: .04em; text-transform: uppercase; padding-top: 14px; border-bottom: none; }
+  footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--grid);
+           font-size: 11px; line-height: 1.6; color: var(--text-secondary); }
+  footer p { margin: 0 0 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>An access gradient — and the age difference that may explain all of it</h1>
+  <p class="sub">Share of each diagnosis category's 2023 treat-and-release emergency department visits,
+  by expected payer, community-level income, urban/rural residence — and, in the fourth block,
+  <b>patient age</b>. The first three blocks were read as an access gradient. The fourth shows that the
+  four categories have very different age profiles, and that the age difference points the
+  <b>same way</b> as the gradient. HCUPnet cannot cross two characteristics, so the gradient cannot be
+  age-standardised here and <b>should not be reported as an access finding</b> until it can.</p>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="chartwrap">
+    <svg id="chart" role="img" aria-labelledby="chart-title"></svg>
+    <div class="tt" id="tt"></div>
+  </div>
+  <p id="chart-title" hidden>Grouped horizontal bar chart of visit-share by payer, community income, urban/rural residence and patient age band, for four diagnosis categories. The age block shows endometriosis at 1.1 percent of visits in ages 1 to 17 against 14.2 percent for menstrual disorders, a twelvefold difference.</p>
+
+  <div class="tools"><button id="toggle" aria-expanded="false" aria-controls="tbl">Show data table</button>
+  <button id="theme" style="margin-left:8px">Dark mode</button></div>
+  <div id="tbl" hidden></div>
+
+  <footer>
+    <p><b>Source:</b> HCUP Nationwide Emergency Department Sample (NEDS) 2023, AHRQ, queried via HCUPnet
+    (<span>datatools.ahrq.gov/hcupnet</span> → Emergency Department Setting → Diagnoses, Cross-Sectional), pulled 13 Dec 2026.</p>
+    <p><b>Diagnosis-field logic:</b> <b>all-listed</b> — a visit counts if the category appears in <i>any</i> diagnosis
+    field, not the principal field only. <b>Code version:</b> CCSR v2027.1 — GEN019 Endometriosis (144 ICD-10-CM N80 codes),
+    GEN021 Menstrual disorders, GEN025 Other specified female genital, SYM006 Abdominal pain &amp; other digestive/abdomen signs.
+    A visit with two of these categories is counted in both, so shares are within-category and do not partition the ED population.</p>
+    <p><b>Denominator:</b> each category's own total 2023 treat-and-release visits (not a population denominator) —
+    endometriosis 54,987; menstrual disorders 263,032; other specified female genital 1,146,606; abdominal pain 12,485,000.
+    Percentages are HCUPnet's, read from the published table.</p>
+    <p><b>Unstandardized for age and sex.</b> Visits of all ages and both sexes. The payer measure in particular is
+    confounded by age composition — menstrual disorders skew younger and adolescents skew Medicaid/CHIP — so no effect
+    size is quoted and no causal claim is made. HCUPnet permits one characteristic per query and cannot cross age with payer.</p>
+    <p><b>Suppression:</b> the endometriosis and other-specified-female-genital "Missing payer" cells were suppressed by
+    HCUPnet (&lt;11 visits, &lt;2 hospitals, or RSE ≥ 0.30) and are omitted; they back-solve to roughly 0.2% and 0.15%.
+    HCUPnet publishes no missing/unreported row for urban/rural residence, so those two levels sum to 98.6–99.5%, not 100%.</p>
+  </footer>
+</div>
+
+<script>
+const SERIES = [
+  { key: 'endo',   label: 'Endometriosis',                 ccsr: 'GEN019', color: 'var(--series-1)' },
+  { key: 'menst',  label: 'Menstrual disorders',           ccsr: 'GEN021', color: 'var(--series-2)' },
+  { key: 'othfem', label: 'Other specified female genital',ccsr: 'GEN025', color: 'var(--series-3)' },
+  { key: 'abd',    label: 'Abdominal pain & oth digestive',ccsr: 'SYM006', color: 'var(--series-4)' }
+];
+
+const BLOCKS = [
+  { title: 'Expected payer', rows: [
+      { level: 'Private insurance',          v: [48.86, 35.39, 32.87, 34.65], n: [26864, 93075, 376933, 4326210] },
+      { level: 'Medicaid',                   v: [32.66, 45.27, 44.09, 34.27], n: [17960, 119062, 505546, 4279213] },
+      { level: 'Self-pay / no charge',       v: [ 8.41, 14.13, 12.18,  9.18], n: [4626, 37168, 139634, 1146498] },
+      { level: 'Medicare',                   v: [ 6.38,  2.24,  7.96, 18.52], n: [3509, 5897, 91291, 2312362] },
+      { level: 'Other',                      v: [ 3.47,  2.81,  2.74,  3.18], n: [1908, 7389, 31463, 397014] }
+  ]},
+  { title: 'Patient community-level income (ZIP median household income)', rows: [
+      { level: 'Low (≈Q1)',                  v: [28.91, 40.15, 38.77, 34.36], n: [15895, 105617, 444532, 4289226] },
+      { level: 'Middle (≈Q2–Q3)',            v: [50.02, 46.80, 46.86, 49.84], n: [27504, 123103, 537314, 6223023] },
+      { level: 'High (≈Q4)',                 v: [19.95, 11.94, 12.39, 14.62], n: [10971, 31410, 142064, 1825893] }
+  ]},
+  { title: 'Patient urban/rural residence', rows: [
+      { level: 'Metropolitan',               v: [86.78, 83.68, 85.40, 81.57], n: [47714, 220112, 979152, 10183575] },
+      { level: 'Micropolitan & noncore (rural)', v: [12.60, 15.76, 13.21, 17.91], n: [6927, 41460, 151479, 2236049] }
+  ]},
+  { title: 'Patient age band — the confounder, measured', rows: [
+      { level: 'Age 1–17',  v: [ 1.13, 14.18,  5.41, 13.59], n: [623, 37292, 61958, 1696088] },
+      { level: 'Age 18–44', v: [80.72, 76.26, 74.72, 46.76], n: [44387, 200586, 855929, 5837889] },
+      { level: 'Age 45–64', v: [16.37,  9.47, 14.42, 22.98], n: [9001, 24906, 165169, 2869103] },
+      { level: 'Age 65–84', v: [ 1.69,  0.07,  4.50, 13.48], n: [927, 195, 51582, 1682355] }
+  ]}
+];
+
+const W = 900, PL = 258, PR = 824, PW = PR - PL;
+const XMAX = 90, TICKS = [0, 20, 40, 60, 80];
+const BAR = 11, BGAP = 2, GROUP = SERIES.length * BAR + (SERIES.length - 1) * BGAP;
+const GPAD = 18, PITCH = GROUP + GPAD, HEAD = 34, BLOCKGAP = 14, TOP = 54;
+
+const x = p => PL + PW * p / XMAX;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fmt = n => n.toLocaleString('en-US');
+
+// ---- legend
+document.getElementById('legend').innerHTML = SERIES.map(s =>
+  `<span><i class="swatch" style="background:${s.color}"></i>${esc(s.label)} <span style="opacity:.7">(${s.ccsr})</span></span>`
+).join('');
+
+// ---- chart
+let y = TOP, parts = [], hits = [];
+
+// gridlines + top axis
+TICKS.forEach(t => {
+  parts.push(`<text x="${x(t)}" y="34" text-anchor="middle" font-size="11" fill="var(--text-secondary)" style="font-variant-numeric:tabular-nums">${t}%</text>`);
+});
+parts.push(`<text x="${PL}" y="16" font-size="11" fill="var(--text-secondary)">Share of the category's treat-and-release ED visits</text>`);
+parts.push(`<text x="${PR}" y="16" text-anchor="end" font-size="11" font-style="italic" fill="var(--text-secondary)">Unstandardized for age and sex</text>`);
+
+BLOCKS.forEach((b, bi) => {
+  if (bi) y += BLOCKGAP;
+  parts.push(`<text x="0" y="${y + 20}" font-size="11" font-weight="600" letter-spacing=".05em" fill="var(--text-secondary)">${esc(b.title.toUpperCase())}</text>`);
+  y += HEAD;
+  b.rows.forEach(r => {
+    parts.push(`<text x="${PL - 14}" y="${y + GROUP / 2 + 4}" text-anchor="end" font-size="12" fill="var(--text-primary)">${esc(r.level)}</text>`);
+    r.v.forEach((val, si) => {
+      const by = y + si * (BAR + BGAP), w = Math.max(2, x(val) - PL);
+      parts.push(`<rect x="${PL}" y="${by}" width="${w.toFixed(1)}" height="${BAR}" rx="4" fill="${SERIES[si].color}"/>`);
+      parts.push(`<rect x="${PL}" y="${by}" width="${Math.min(w, 4).toFixed(1)}" height="${BAR}" fill="${SERIES[si].color}"/>`);
+      if (si === 0) { // selective direct label: endometriosis only
+        parts.push(`<text x="${(x(val) + 9).toFixed(1)}" y="${by + BAR - 1}" font-size="11" font-weight="600" fill="var(--text-primary)" style="font-variant-numeric:tabular-nums">${val.toFixed(1)}%</text>`);
+      }
+      hits.push({ x: PL - 10, y: by - 1, w: PW + 14, h: BAR + 2, level: r.level, block: b.title, si, val, n: r.n[si] });
+    });
+    y += PITCH;
+  });
+});
+// repeat the scale at the foot of a tall plot
+TICKS.forEach(t => {
+  parts.push(`<text x="${x(t)}" y="${y + 6}" text-anchor="middle" font-size="11" fill="var(--text-secondary)" style="font-variant-numeric:tabular-nums">${t}%</text>`);
+});
+const H = y + 14;
+
+const grid = TICKS.map(t =>
+  `<line x1="${x(t)}" y1="${TOP - 14}" x2="${x(t)}" y2="${H - 24}" stroke="var(--${t === 0 ? 'axis' : 'grid'})" stroke-width="1"/>`
+).join('');
+
+const hitSvg = hits.map((h, i) =>
+  `<rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" fill="transparent" data-i="${i}" tabindex="0" style="outline:none"/>`
+).join('');
+
+const svg = document.getElementById('chart');
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.setAttribute('width', W);
+svg.setAttribute('height', H);
+svg.innerHTML = grid + parts.join('') + hitSvg;
+
+// ---- hover / focus tooltip
+const tt = document.getElementById('tt');
+function show(i, cx, cy) {
+  const h = hits[i], s = SERIES[h.si];
+  tt.innerHTML = `<b>${esc(s.label)}</b><br>`
+    + `<span class="dim">${esc(h.level)} · ${esc(h.block.split(' (')[0])}</span><br>`
+    + `<b>${h.val.toFixed(2)}%</b> <span class="dim">of category</span><br>`
+    + `<span class="dim">${fmt(h.n)} visits</span>`;
+  tt.style.opacity = 1;
+  const wrap = svg.parentElement.getBoundingClientRect();
+  tt.style.left = Math.min(cx - wrap.left + 14, wrap.width - tt.offsetWidth - 6) + 'px';
+  tt.style.top  = (cy - wrap.top - tt.offsetHeight - 10) + 'px';
+}
+svg.addEventListener('mousemove', e => {
+  const i = e.target.dataset && e.target.dataset.i;
+  if (i === undefined) { tt.style.opacity = 0; return; }
+  show(+i, e.clientX, e.clientY);
+});
+svg.addEventListener('mouseleave', () => tt.style.opacity = 0);
+svg.addEventListener('focusin', e => {
+  const i = e.target.dataset && e.target.dataset.i;
+  if (i === undefined) return;
+  const r = e.target.getBoundingClientRect();
+  show(+i, r.left + 60, r.top + r.height);
+});
+svg.addEventListener('focusout', () => tt.style.opacity = 0);
+
+// ---- table view
+let rows = '';
+BLOCKS.forEach(b => {
+  rows += `<tr><th colspan="${1 + SERIES.length * 2}">${esc(b.title)}</th></tr>`;
+  b.rows.forEach(r => {
+    rows += `<tr><td>${esc(r.level)}</td>`
+      + r.v.map((v, i) => `<td>${v.toFixed(2)}%</td><td style="color:var(--text-secondary)">${fmt(r.n[i])}</td>`).join('')
+      + `</tr>`;
+  });
+});
+document.getElementById('tbl').innerHTML =
+  `<table><caption>Every plotted value, as percent of category and as weighted visits. Suppressed cells (endometriosis and other-specified-female-genital "Missing payer") are omitted.</caption>`
+  + `<thead><tr><th></th>${SERIES.map(s => `<th colspan="2">${esc(s.label)}</th>`).join('')}</tr>`
+  + `<tr><th></th>${SERIES.map(() => '<th>%</th><th>visits</th>').join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+
+const btn = document.getElementById('toggle'), tbl = document.getElementById('tbl');
+btn.addEventListener('click', () => {
+  const open = tbl.hasAttribute('hidden');
+  if (open) tbl.removeAttribute('hidden'); else tbl.setAttribute('hidden', '');
+  btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = open ? 'Hide data table' : 'Show data table';
+});
+
+const themeBtn = document.getElementById('theme');
+themeBtn.addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') !== 'dark';
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+});
+</script>
+</body>
+</html>

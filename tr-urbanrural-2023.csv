@@ -1,0 +1,15 @@
+# HCUPnet NEDS 2023, treat-and-release ED visits, all-listed diagnoses, ALL AGES / BOTH SEXES
+# Source: datatools.ahrq.gov/hcupnet, ED Setting > Diagnoses (dash=44), Cross-Sectional,
+#   Year=2023, All-Listed, Type of ED Visit=Treat-and-release,
+#   Characteristic=Patient Urban/Rural Residence. Pulled 2026-12-13.
+# HCUPnet shows only two levels here and displays no missing/unreported row, so the two
+# percentages do not sum to 100. The residual is shown as pct_unreported.
+ccsr,category,level,visits,pct
+GEN019,Endometriosis,Micropolitan and noncore (rural),6927,12.60
+GEN019,Endometriosis,Metropolitan,47714,86.78
+GEN021,Menstrual disorders,Micropolitan and noncore (rural),41460,15.76
+GEN021,Menstrual disorders,Metropolitan,220112,83.68
+GEN025,Other specified female genital,Micropolitan and noncore (rural),151479,13.21
+GEN025,Other specified female genital,Metropolitan,979152,85.40
+SYM006,Abdominal pain & oth digestive/abdomen signs,Micropolitan and noncore (rural),2236049,17.91
+SYM006,Abdominal pain & oth digestive/abdomen signs,Metropolitan,10183575,81.57

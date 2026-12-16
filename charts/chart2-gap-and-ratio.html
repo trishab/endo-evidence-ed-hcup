@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart 2 — The pool and the ratio, women 18–44, 2016–2023</title>
+<style>:root { color-scheme: light; }
+body { margin:0; padding:28px 24px 40px; background:var(--page);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+.viz-root {
+  color-scheme: light;
+  --page:#f9f9f9; --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600;
+  --ord-light:#84b9f3; --ord-dark:#1757ac; --annot:#666666;
+  max-width:960px; margin:0 auto; background:var(--surface-1);
+  border:1px solid var(--border); border-radius:10px; padding:24px 26px 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) body { --page:#0b0b0b; }
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page:#0b0b0b; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05;
+    --ord-light:#84b9f3; --ord-dark:#1757ac; --annot:#9c9c9c;
+  }
+}
+:root[data-theme="dark"] body { --page:#0b0b0b; }
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page:#0b0b0b; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05;
+  --ord-light:#84b9f3; --ord-dark:#1757ac; --annot:#9c9c9c;
+}
+h1 { font-size:17px; line-height:1.35; margin:0 0 6px; color:var(--text-primary); font-weight:600; }
+.sub { font-size:13px; line-height:1.5; margin:0 0 4px; color:var(--text-secondary); max-width:70ch; }
+.chartwrap { position:relative; overflow-x:auto; }
+svg { display:block; }
+.tt { position:absolute; pointer-events:none; opacity:0; transition:opacity .09s ease;
+  background:var(--surface-1); color:var(--text-primary); border:1px solid var(--border);
+  border-radius:7px; box-shadow:0 3px 12px rgba(0,0,0,.14); padding:8px 10px;
+  font-size:12px; line-height:1.5; white-space:nowrap; z-index:5; }
+.tt b { font-weight:600; } .tt .dim { color:var(--text-secondary); }
+.tools { margin:14px 0 0; }
+button { font:inherit; font-size:12px; cursor:pointer; background:transparent;
+  color:var(--text-secondary); border:1px solid var(--border); border-radius:6px; padding:5px 11px; }
+button:hover { color:var(--text-primary); }
+table { border-collapse:collapse; margin-top:14px; font-size:12px; width:100%; }
+caption { text-align:left; font-size:12px; color:var(--text-secondary); padding-bottom:8px; }
+th,td { padding:5px 9px; border-bottom:1px solid var(--grid); text-align:right;
+  color:var(--text-primary); font-variant-numeric:tabular-nums; }
+th:first-child,td:first-child { text-align:left; font-variant-numeric:normal; }
+thead th { color:var(--text-secondary); font-weight:500; border-bottom:1px solid var(--axis); }
+footer { margin-top:20px; padding-top:14px; border-top:1px solid var(--grid);
+  font-size:11px; line-height:1.6; color:var(--text-secondary); }
+footer p { margin:0 0 6px; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>Expanding the endometriosis code set did not expand diagnosis</h1>
+  <p class="sub">Treat-and-release ED visits per 100,000 women aged 18–44. <b>Top:</b> the endometriosis-coded
+  series against the much larger menstrual-disorder series it sits inside — the gap is the pool of women
+  presenting with the symptoms but not carrying the diagnosis. <b>Bottom:</b> the ratio between them.
+  On 1 Oct 2022 the N80 code set went from 9 billable codes to 138. The ratio did not move.</p>
+
+  <div class="chartwrap">
+    <svg id="chart" role="img" aria-labelledby="cd"></svg>
+    <div class="tt" id="tt"></div>
+  </div>
+  <p id="cd" hidden>Two stacked panels over 2016 to 2023: visit rates for endometriosis and menstrual disorders, and the ratio between them.</p>
+
+  <div class="tools">
+    <button id="toggle" aria-expanded="false" aria-controls="tbl">Show data table</button>
+    <button id="theme" style="margin-left:8px">Dark mode</button>
+  </div>
+  <div id="tbl" hidden></div>
+
+  <footer>
+    <p><b>Read this before quoting the ratio.</b> This is a <b>CCSR-level proxy, not the diagnostic-delay
+    measure.</b> The intended comparison (spec §4) is endometriosis-coded visits against <i>pelvic pain and
+    dysmenorrhea</i> visits at the ICD-10-CM code level. HCUPnet cannot query individual ICD codes — it says so
+    on the page — so that analysis requires purchased NEDS year-files. The nearest free substitute is CCSR
+    category GEN021 Menstrual disorders, which is only about <b>19% dysmenorrhea</b>; the rest is menorrhagia,
+    amenorrhea and other cycle disorders. The series is therefore heavily diluted and the ratio is an
+    <b>order-of-magnitude bound, not an estimate of undiagnosed endometriosis</b>.</p>
+    <p><b>Source:</b> HCUP Nationwide Emergency Department Sample (NEDS) 2016–2023, AHRQ, via HCUPnet
+    (Emergency Department Setting → Diagnoses, Cross-Sectional), treat-and-release visits only.
+    Raw values in <code>tr-women-18-44-series.csv</code>.</p>
+    <p><b>Diagnosis-field logic:</b> all-listed — any diagnosis field, not principal only. <b>Code version:</b>
+    CCSR v2027.1, GEN019 Endometriosis and GEN021 Menstrual disorders. A visit coded with both is counted in
+    both, so the two series overlap and the ratio is not a ratio of disjoint groups.
+    <b>Denominator:</b> US Census PEP women aged 18–44, matched by year.</p>
+    <p><b>Why abdominal pain is not on this chart.</b> CCSR SYM006 is the other half of the intended pain
+    comparison, but HCUPnet reports it for both sexes (64.7–66.6% female across these years), so it cannot be
+    put on a per-100,000-women axis without a sex split HCUPnet will not provide. Its counts are in
+    <code>tr-women-18-44-series.csv</code>; it is excluded here rather than silently mis-scaled.</p>
+    <p><b>Breaks and outliers:</b> the 1 Oct 2022 N80 expansion is marked. The 1 Oct 2015 ICD-9 → ICD-10
+    transition precedes this window; 2015 is excluded by AHRQ and pre-2016 data is a separate series.
+    GEN021 has its own code churn on the comparison side (dyspareunia split Oct 2016; R10.2 split Oct 2025) —
+    handled in the code list, not here. 2020–21 ED volumes collapsed across all causes.
+    <b>Weighted survey estimates</b>, relative standard error roughly 6–7%; <b>visits, not people</b>.</p>
+  </footer>
+</div>
+
+<script>
+const YEARS=[2016,2017,2018,2019,2020,2021,2022,2023];
+const RAW={
+  endo:  [50485,48483,51748,50337,44687,41274,42144,44387],
+  endo_se:[3240,3321,3118,2849,2145,1956,2090,2279],
+  menst: [245788,241299,235785,231612,191205,187564,190546,200586],
+  menst_se:[8338,8279,8228,7027,6013,5176,5519,5740],
+  othf:  [932298,926718,937145,939977,779736,777878,802901,855929],
+  denom: [57434921,57684778,57990475,58266188,58954915,59146587,59679709,60368909]
+};
+// HCUPnet's own standard errors (age-composition-2016-2023.xlsx). Rate SE = count SE /
+// Census denominator, the denominator treated as known.
+const rate=a=>a.map((n,i)=>n/RAW.denom[i]*1e5);
+const cis =a=>a.map((se,i)=>1.96*se/RAW.denom[i]*1e5);
+const ENDO=rate(RAW.endo), MENST=rate(RAW.menst);
+const ENDO_CI=cis(RAW.endo_se), MENST_CI=cis(RAW.menst_se);
+const RATIO=RAW.menst.map((n,i)=>n/RAW.endo[i]);
+// Ratio CI by the delta method, assuming independence. The two counts come from the same
+// sample and are positively correlated, so this is conservative — the true band is tighter.
+const RATIO_CI=RATIO.map((R,i)=>1.96*R*Math.sqrt(
+  Math.pow(RAW.menst_se[i]/RAW.menst[i],2)+Math.pow(RAW.endo_se[i]/RAW.endo[i],2)));
+const RATIO_O=RAW.othf.map((n,i)=>n/RAW.endo[i]);
+const S=[{label:'Menstrual disorders (GEN021)',color:'var(--series-2)',v:MENST,c:MENST_CI,n:RAW.menst,se:RAW.menst_se},
+         {label:'Endometriosis (GEN019)',color:'var(--series-1)',v:ENDO,c:ENDO_CI,n:RAW.endo,se:RAW.endo_se}];
+
+const W=900,PL=74,PR=718;
+const A={top:110,h:212,max:450,ticks:[0,100,200,300,400]};
+const B={top:416,h:142,max:6,ticks:[0,2,4,6]};
+const H=646;
+const X=i=>PL+(PR-PL)*i/(YEARS.length-1);
+const yA=v=>A.top+A.h-A.h*v/A.max;
+const yB=v=>B.top+B.h-B.h*v/B.max;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const f1=v=>v.toFixed(1);
+let p=[];
+const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||11}" fill="${o.f||'var(--text-secondary)'}"`
+ +`${o.a?` text-anchor="${o.a}"`:''}${o.w?` font-weight="${o.w}"`:''}${o.i?' font-style="italic"':''}`
+ +` style="font-variant-numeric:tabular-nums">${esc(t)}</text>`;
+const line=(v,y,c)=>`<path d="M${YEARS.map((_,i)=>`${X(i)},${y(v[i])}`).join('L')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+const dots=(v,y,c)=>YEARS.map((_,i)=>`<circle cx="${X(i)}" cy="${y(v[i])}" r="4" fill="${c}" stroke="var(--surface-1)" stroke-width="2"/>`).join('');
+const ribbon=(v,c,yf,col)=>`<path d="M`+YEARS.map((_,i)=>`${X(i)},${yf(v[i]+c[i])}`).join('L')
+  +'L'+YEARS.map((_,i)=>{const j=YEARS.length-1-i;return `${X(j)},${yf(v[j]-c[j])}`;}).join('L')
+  +`Z" fill="${col}" fill-opacity=".16"/>`;
+
+// proxy warning, inside the plot
+p.push(txt(PL, 22, 'PROXY SERIES — NOT THE DIAGNOSTIC-DELAY MEASURE', {w:600, f:'var(--annot)'}));
+p.push(txt(PL, 36, 'GEN021 is ~19% dysmenorrhea; the true comparison needs ICD-code-level data HCUPnet cannot serve', {f:'var(--annot)', i:true}));
+
+// panel A
+p.push(txt(PL, A.top-26, 'Treat-and-release ED visits per 100,000 women aged 18–44', {f:'var(--text-primary)', w:600}));
+p.push(txt(PL, A.top-12, 'The vertical distance between the lines is the gap. Ribbons are 95% confidence intervals'));
+A.ticks.forEach(t=>{p.push(`<line x1="${PL}" y1="${yA(t)}" x2="${PR}" y2="${yA(t)}" stroke="var(--${t?'grid':'axis'})" stroke-width="1"/>`);
+  p.push(txt(PL-10,yA(t)+4,t,{a:'end'}));});
+S.forEach(s=>{p.push(ribbon(s.v,s.c,yA,s.color));});
+S.forEach(s=>{p.push(line(s.v,yA,s.color)); p.push(dots(s.v,yA,s.color));
+  p.push(txt(PR+10,yA(s.v[7])+4,`${f1(s.v[7])}`,{f:'var(--text-primary)',w:600}));
+  p.push(txt(PR+10,yA(s.v[7])+17,s.label,{f:'var(--text-secondary)'}));
+  p.push(txt(X(0)+9,yA(s.v[0])-9,`${f1(s.v[0])} in 2016`,{f:'var(--text-primary)'}));});
+
+// panel B
+p.push(txt(PL, B.top-26, 'Menstrual-disorder visits per endometriosis visit', {f:'var(--text-primary)', w:600}));
+p.push(txt(PL, B.top-12, 'Plotted from zero, because the claim is that it is flat. Every year\u2019s 95% interval contains 4.5\u00d7'));
+B.ticks.forEach(t=>{p.push(`<line x1="${PL}" y1="${yB(t)}" x2="${PR}" y2="${yB(t)}" stroke="var(--${t?'grid':'axis'})" stroke-width="1"/>`);
+  p.push(txt(PL-10,yB(t)+4,`${t}×`,{a:'end'}));});
+p.push(ribbon(RATIO,RATIO_CI,yB,'var(--series-2)'));
+p.push(line(RATIO,yB,'var(--series-2)')); p.push(dots(RATIO,yB,'var(--series-2)'));
+p.push(txt(X(0)+9,yB(RATIO[0])-9,`${RATIO[0].toFixed(2)}× in 2016`,{f:'var(--text-primary)',w:600}));
+p.push(txt(PR+10,yB(RATIO[7])+4,`${RATIO[7].toFixed(2)}×`,{f:'var(--text-primary)',w:600}));
+
+// Oct 2022 marker — three quarters through calendar 2022
+const XB=X(6)+(X(7)-X(6))*0.75;
+p.push(`<line x1="${XB}" y1="${A.top-6}" x2="${XB}" y2="${B.top+B.h}" stroke="var(--annot)" stroke-width="1" stroke-opacity=".45"/>`);
+p.push(txt(XB-6, A.top-52, '← Oct 2022', {w:600, f:'var(--annot)', a:'end'}));
+p.push(txt(XB-6, A.top-40, 'N80: 9 → 138 billable codes', {f:'var(--annot)', a:'end'}));
+p.push(txt(XB-6, yB(5.3), 'ratio unchanged across the break', {f:'var(--annot)', a:'end', i:true}));
+
+// COVID band
+p.push(`<rect x="${X(4)-13}" y="${A.top-6}" width="${X(5)-X(4)+26}" height="${B.top+B.h-A.top+6}" fill="var(--annot)" fill-opacity=".06"/>`);
+p.push(txt((X(4)+X(5))/2, B.top+B.h+32, '2020–21 COVID', {a:'middle', f:'var(--annot)', i:true}));
+
+YEARS.forEach((yr,i)=>p.push(txt(X(i),B.top+B.h+16,yr,{a:'middle'})));
+p.push(`<line x1="${PL}" y1="${B.top+B.h}" x2="${PR}" y2="${B.top+B.h}" stroke="var(--axis)" stroke-width="1"/>`);
+
+const hw=(PR-PL)/(YEARS.length-1);
+const hits=YEARS.map((_,i)=>`<rect x="${X(i)-hw/2}" y="${A.top-6}" width="${hw}" height="${B.top+B.h-A.top+6}" fill="transparent" data-i="${i}" tabindex="0" style="outline:none"/>`).join('');
+const svg=document.getElementById('chart');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
+svg.innerHTML=p.join('')+hits;
+
+const tt=document.getElementById('tt');
+function show(i,cx,cy){
+  tt.innerHTML=`<b>${YEARS[i]}</b>${YEARS[i]===2020||YEARS[i]===2021?' <span class="dim">· COVID</span>':''}<br>`
+   +S.map(s=>`<span style="color:${s.color}">■</span> ${esc(s.label)} <b>${f1(s.v[i])}</b> <span class="dim">/100k (95% CI ${f1(s.v[i]-s.c[i])}–${f1(s.v[i]+s.c[i])}) · ${s.n[i].toLocaleString('en-US')} ± ${s.se[i].toLocaleString('en-US')} visits</span>`).join('<br>')
+   +`<br><b>${RATIO[i].toFixed(2)}×</b> <span class="dim">menstrual per endometriosis visit (95% CI ${(RATIO[i]-RATIO_CI[i]).toFixed(2)}–${(RATIO[i]+RATIO_CI[i]).toFixed(2)})</span>`
+   +`<br><span class="dim">(other specified female genital: ${RATIO_O[i].toFixed(1)}×)</span>`;
+  tt.style.opacity=1;
+  const w=svg.parentElement.getBoundingClientRect();
+  tt.style.left=Math.max(4,Math.min(cx-w.left+14,w.width-tt.offsetWidth-6))+'px';
+  tt.style.top=Math.max(4,cy-w.top-tt.offsetHeight-10)+'px';
+}
+svg.addEventListener('mousemove',e=>{const i=e.target.dataset&&e.target.dataset.i;
+  if(i===undefined){tt.style.opacity=0;return;} show(+i,e.clientX,e.clientY);});
+svg.addEventListener('mouseleave',()=>tt.style.opacity=0);
+svg.addEventListener('focusin',e=>{const i=e.target.dataset&&e.target.dataset.i; if(i===undefined)return;
+  const r=e.target.getBoundingClientRect(); show(+i,r.left+r.width/2,r.top+150);});
+svg.addEventListener('focusout',()=>tt.style.opacity=0);
+
+document.getElementById('tbl').innerHTML=
+ `<table><caption>Every plotted value, plus the other-specified-female-genital ratio, which is held out of the plot because its level (≈18–19×) would compress the menstrual ratio to a flat line.</caption>`
+ +`<thead><tr><th>Year</th><th>Endo visits ± SE</th><th>rate /100k (95% CI)</th><th>Menstrual visits ± SE</th><th>rate /100k (95% CI)</th>`
+ +`<th>Menstrual ÷ endo (95% CI)</th><th>Oth fem gen ÷ endo</th><th>Women 18–44</th></tr></thead><tbody>`
+ +YEARS.map((yr,i)=>`<tr><td>${yr}${yr===2020||yr===2021?' *':''}</td>`
+   +`<td>${RAW.endo[i].toLocaleString('en-US')} ± ${RAW.endo_se[i].toLocaleString('en-US')}</td><td>${f1(ENDO[i])} (${f1(ENDO[i]-ENDO_CI[i])}–${f1(ENDO[i]+ENDO_CI[i])})</td>`
+   +`<td>${RAW.menst[i].toLocaleString('en-US')} ± ${RAW.menst_se[i].toLocaleString('en-US')}</td><td>${f1(MENST[i])} (${f1(MENST[i]-MENST_CI[i])}–${f1(MENST[i]+MENST_CI[i])})</td>`
+   +`<td>${RATIO[i].toFixed(2)}× (${(RATIO[i]-RATIO_CI[i]).toFixed(2)}–${(RATIO[i]+RATIO_CI[i]).toFixed(2)})</td><td>${RATIO_O[i].toFixed(1)}×</td>`
+   +`<td>${RAW.denom[i].toLocaleString('en-US')}</td></tr>`).join('')
+ +`</tbody></table><p style="font-size:11px;color:var(--text-secondary);margin-top:8px">* COVID-affected year.</p>`;
+
+const btn=document.getElementById('toggle'),tbl=document.getElementById('tbl');
+btn.addEventListener('click',()=>{const o=tbl.hasAttribute('hidden');
+ o?tbl.removeAttribute('hidden'):tbl.setAttribute('hidden','');
+ btn.setAttribute('aria-expanded',String(o)); btn.textContent=o?'Hide data table':'Show data table';});
+const th=document.getElementById('theme');
+th.addEventListener('click',()=>{const root=document.documentElement;
+ const d=root.getAttribute('data-theme')!=='dark';
+ root.setAttribute('data-theme',d?'dark':'light'); th.textContent=d?'Light mode':'Dark mode';});
+</script>
+</body>
+</html>

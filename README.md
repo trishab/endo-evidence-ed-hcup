@@ -1,0 +1,132 @@
+# Endometriosis in the US emergency department, 2016–2023
+
+An open reanalysis of emergency department utilisation for endometriosis and related
+gynecologic conditions, built entirely from the **free** public HCUPnet tool — no data
+purchase, no restricted-use agreement, fully reproducible from the exports in this repo.
+
+It is also, deliberately, a record of **what did not hold up**. Two findings that looked
+strong were withdrawn after further testing. Both withdrawals are documented below and in
+the spec, with the evidence that killed them. If you only want the headline, skip to
+[What holds](#what-holds).
+
+---
+
+## What holds
+
+Women aged 18–44, all-listed diagnoses, CCSR v2027.1, weighted national estimates.
+
+| Finding | Evidence |
+|---|---|
+| **The treat-and-release ED rate for endometriosis fell**, ~88 → ~74 per 100,000 women 18–44 | Weighted least-squares trend **−2.87 per 100,000 per year, _p_ = 0.0001**; −2.69, _p_ = 0.0002 excluding 2020–21 |
+| **The admitted rate did _not_ change** | **+0.27 per year, _p_ = 0.11** — not significant |
+| **The share of visits ending in hospital admission rose, 18.0% → 23.2%** | **+0.81 points per year, _p_ < 0.0001**; +0.76, _p_ = 0.0002 excluding 2020–21 |
+| **Expanding the endometriosis code set did not expand diagnosis** | On 1 Oct 2022 ICD-10-CM N80 went from **9 billable codes to 138**. Menstrual-disorder visits per endometriosis visit: 4.87× (2016) → 4.52× (2023). No step at the boundary; every year's 95% interval contains 4.5× |
+| **The admissions pattern is gynecologic-specific** | The same rise appears across gynecologic categories but **not** in general abdominal pain, where admission rates were flat |
+
+Read together: fewer women present to the ED with endometriosis, the number admitted is
+unchanged, so the milder end of the distribution has left the ED. And fifteen times more
+vocabulary for the disease produced no detectable change in how often it is recorded.
+
+## What was withdrawn
+
+**1. "Admissions rose ~15%."** An endpoint-to-endpoint reading of the admitted rate
+(19.3 → 22.1 per 100,000). When HCUPnet's own standard errors were attached, every year's
+confidence interval overlapped every other, and the weighted trend gave _p_ = 0.11. The
+*share* rose; the *rate* did not. Withdrawn 16 Dec 2026.
+
+**2. The access gradient.** Endometriosis ED visits skew toward private coverage
+(1.38× vs menstrual disorders), higher-income ZIPs (0.72× in the lowest income band) and
+metropolitan residence. Three measures, same direction — it looked robust. Then the age
+composition was measured:
+
+| Age band | Endometriosis | Menstrual disorders |
+|---|---|---|
+| 1–17 | **1.13%** | **14.18%** |
+| 18–44 | 80.72% | 76.26% |
+| 45–64 | 16.37% | 9.47% |
+| 65–84 | 1.69% | 0.07% |
+
+A **twelvefold difference in adolescent share**. Adolescents skew Medicaid/CHIP; older
+adults carry employer-private and Medicare. An entirely innocent age story reproduces the
+*sign* of the whole gradient. HCUPnet permits only one characteristic per query and cannot
+cross age with payer, so it cannot be standardised away here. The finding is **not
+retracted — it is unresolved**, and resolving it needs the purchased NEDS year-files.
+
+The decision rule for this was written into the spec (§12) *before* the age data was seen.
+
+---
+
+## Reproducing it
+
+Everything needed is here. No account, no purchase.
+
+```bash
+python3 -c "import openpyxl" || pip3 install openpyxl
+```
+
+- `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
+- `age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
+- `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
+
+The merge is validated three ways, all of which you can re-run: percent shares sum to 100
+within every year × visit-type × category group; 2023 band sums reconcile to published
+totals with gaps equal to the suppressed cells; and an independently downloaded export
+reproduces every cell.
+
+## Charts
+
+Self-contained HTML — no build step, no network. Open in a browser. Each has a hover layer,
+a full data table, light and dark modes, and its caveats printed inside the plot area so a
+screenshot cannot shed them.
+
+| | |
+|---|---|
+| `charts/chart1-ed-rate-trend.html` | The rate, with 95% confidence ribbons, and the admitted share |
+| `charts/chart2-gap-and-ratio.html` | The pain pool and the flat ratio across the Oct 2022 code expansion |
+| `charts/chart3-access-gradient.html` | The access gradient and the age block that undermines it |
+
+## Repository layout
+
+```
+hcup-ed-query-spec.md              method, traps, decisions, limitations
+final-analysis.md                  headline series and rates
+age-composition-2016-2023.{xlsx,csv}   merged age data with standard errors
+sources/hcupnet-exports/           the 16 raw exports (provenance)
+charts/                            three self-contained HTML charts
+*.csv / *.md                       intermediate results, one topic per file
+```
+
+---
+
+## Data source and required citation
+
+> **Suggested Citation:** HCUPnet, Healthcare Cost and Utilization Project. Agency for
+> Healthcare Research and Quality, Rockville, MD. https://datatools.ahrq.gov/hcupnet.
+>
+> **Source:** Weighted national estimates from HCUP Nationwide Emergency Department Sample
+> (NEDS), Agency for Healthcare Research and Quality (AHRQ), based on data collected by
+> individual State Partners and provided to AHRQ.
+
+Population denominators are from the US Census Bureau Population Estimates Program
+(Vintage 2020 for 2016–2019, Vintage 2025 for 2020–2023).
+
+## Limitations — read before quoting anything
+
+- **These are visits, not people.** NEDS has no patient linkage. A woman with six visits is six visits.
+- **Every count is a floor.** Only women already carrying the diagnosis are counted. The undiagnosed are, by construction, invisible.
+- **Nothing is age-standardised.** HCUPnet allows one characteristic per query. This is a structural limit of the free tool, not an oversight.
+- **2020–21 is not trend.** ED volumes collapsed across all causes.
+- **Two coding breaks matter.** ICD-9 → ICD-10 (Oct 2015, before this window — pre-2016 counts use `617.x` and must never be spliced on) and the FY2023 N80 expansion (Oct 2022).
+- **`GEN023` is excluded.** The menopausal-disorders series is defective: 97,268 → 360,753 → 490,541 → 31,240 across 2018–2021.
+- **`SYM006` covers both sexes** (~65% female) and cannot go on a per-100,000-women axis.
+- **This is not medical advice**, and nothing here describes any individual patient.
+
+## Contributing
+
+Corrections are more welcome than agreement. If a number here is wrong, open an issue with
+the file and line — the raw exports are in the repo, so any claim can be checked against
+its source. Replication attempts, alternative specifications and methodological objections
+are all in scope.
+
+Particularly wanted: anyone with access to purchased NEDS year-files who can cross age with
+payer and settle whether the access gradient is real.

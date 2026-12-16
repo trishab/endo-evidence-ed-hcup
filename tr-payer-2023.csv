@@ -1,0 +1,30 @@
+# HCUPnet NEDS 2023, treat-and-release ED visits, all-listed diagnoses, ALL AGES / BOTH SEXES
+# Source: datatools.ahrq.gov/hcupnet, Emergency Department Setting > Diagnoses (dash=44),
+#   Cross-Sectional, Year=2023, All-Listed, Type of ED Visit=Treat-and-release,
+#   Characteristic=Expected Payer. Pulled 2026-12-13.
+# "*" = suppressed by HCUPnet (cell drawn from <2 hospitals, <11 discharges, or RSE >= 0.30).
+ccsr,category,payer,visits,pct
+GEN019,Endometriosis,Medicare,3509,6.38
+GEN019,Endometriosis,Medicaid,17960,32.66
+GEN019,Endometriosis,Private,26864,48.86
+GEN019,Endometriosis,Self-pay/no charge,4626,8.41
+GEN019,Endometriosis,Other,1908,3.47
+GEN019,Endometriosis,Missing,,
+GEN021,Menstrual disorders,Medicare,5897,2.24
+GEN021,Menstrual disorders,Medicaid,119062,45.27
+GEN021,Menstrual disorders,Private,93075,35.39
+GEN021,Menstrual disorders,Self-pay/no charge,37168,14.13
+GEN021,Menstrual disorders,Other,7389,2.81
+GEN021,Menstrual disorders,Missing,441,0.17
+GEN025,Other specified female genital,Medicare,91291,7.96
+GEN025,Other specified female genital,Medicaid,505546,44.09
+GEN025,Other specified female genital,Private,376933,32.87
+GEN025,Other specified female genital,Self-pay/no charge,139634,12.18
+GEN025,Other specified female genital,Other,31463,2.74
+GEN025,Other specified female genital,Missing,,
+SYM006,Abdominal pain & oth digestive/abdomen signs,Medicare,2312362,18.52
+SYM006,Abdominal pain & oth digestive/abdomen signs,Medicaid,4279213,34.27
+SYM006,Abdominal pain & oth digestive/abdomen signs,Private,4326210,34.65
+SYM006,Abdominal pain & oth digestive/abdomen signs,Self-pay/no charge,1146498,9.18
+SYM006,Abdominal pain & oth digestive/abdomen signs,Other,397014,3.18
+SYM006,Abdominal pain & oth digestive/abdomen signs,Missing,23702,0.19

@@ -1,0 +1,5 @@
+ccsr,name,female_visits,female_se,female_rate_per_100k,male_visits,female_share_pct
+GEN019,Endometriosis,18916.0,893.0,11.1,,100.0
+GEN021,Menstrual disorders,56812.0,2905.0,33.4,,100.0
+GEN025,Other female genital,152150.0,5842.0,89.4,,100.0
+SYM006,Abdominal pain,680640.0,22333.0,400.1,603202.0,53.0158695540417

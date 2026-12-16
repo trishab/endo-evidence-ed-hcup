@@ -1,0 +1,19 @@
+ccsr,ccsr_name,payer,visits,visits_se,pct,pct_se
+GEN019,Endometriosis,Private,9395,473,49.67,1.26
+GEN019,Endometriosis,Medicaid,5340,405,28.23,1.33
+GEN019,Endometriosis,Medicare,2317,158,12.25,0.67
+GEN019,Endometriosis,Self-pay/no charge,1380,145,7.29,0.72
+GEN019,Endometriosis,Other,449,61,2.37,0.32
+GEN019,Endometriosis,Missing,,,,
+SYM006,Abdominal pain & oth dig/abd,Private,293562,12095,22.86,0.56
+SYM006,Abdominal pain & oth dig/abd,Medicaid,227033,10816,17.68,0.58
+SYM006,Abdominal pain & oth dig/abd,Medicare,668314,22986,52.05,0.53
+SYM006,Abdominal pain & oth dig/abd,Self-pay/no charge,57064,3914,4.44,0.28
+SYM006,Abdominal pain & oth dig/abd,Other,35073,2263,2.73,0.17
+SYM006,Abdominal pain & oth dig/abd,Missing,,,,
+GEN025,Other spec female genital dis,Private,43678,1993,28.7,0.74
+GEN025,Other spec female genital dis,Medicaid,39860,2307,26.19,0.9
+GEN025,Other spec female genital dis,Medicare,56256,2207,36.96,0.71
+GEN025,Other spec female genital dis,Self-pay/no charge,9266,804,6.09,0.48
+GEN025,Other spec female genital dis,Other,2904,323,1.91,0.22
+GEN025,Other spec female genital dis,Missing,,,,

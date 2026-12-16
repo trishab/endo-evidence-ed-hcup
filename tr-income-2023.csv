@@ -1,0 +1,23 @@
+# HCUPnet NEDS 2023, treat-and-release ED visits, all-listed diagnoses, ALL AGES / BOTH SEXES
+# Source: datatools.ahrq.gov/hcupnet, ED Setting > Diagnoses (dash=44), Cross-Sectional,
+#   Year=2023, All-Listed, Type of ED Visit=Treat-and-release,
+#   Characteristic=Patient Community-level Income. Pulled 2026-12-13.
+# HCUPnet collapses the ZIP-code median-household-income quartiles into three levels:
+#   Low (~Q1), Middle (~Q2+Q3), High (~Q4). Structural expectation is roughly 25/50/25.
+ccsr,category,income_level,visits,pct
+GEN019,Endometriosis,Low income,15895,28.91
+GEN019,Endometriosis,Middle income,27504,50.02
+GEN019,Endometriosis,High income,10971,19.95
+GEN019,Endometriosis,Missing,617,1.12
+GEN021,Menstrual disorders,Low income,105617,40.15
+GEN021,Menstrual disorders,Middle income,123103,46.80
+GEN021,Menstrual disorders,High income,31410,11.94
+GEN021,Menstrual disorders,Missing,2902,1.10
+GEN025,Other specified female genital,Low income,444532,38.77
+GEN025,Other specified female genital,Middle income,537314,46.86
+GEN025,Other specified female genital,High income,142064,12.39
+GEN025,Other specified female genital,Missing,22696,1.98
+SYM006,Abdominal pain & oth digestive/abdomen signs,Low income,4289226,34.36
+SYM006,Abdominal pain & oth digestive/abdomen signs,Middle income,6223023,49.84
+SYM006,Abdominal pain & oth digestive/abdomen signs,High income,1825893,14.62
+SYM006,Abdominal pain & oth digestive/abdomen signs,Missing,146858,1.18
