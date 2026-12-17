@@ -4,6 +4,23 @@ Source: HCUPnet, Emergency Department Setting. Weighted national estimates from 
 HCUP Nationwide Emergency Department Sample (NEDS), AHRQ. Pulled 2026-11-18.
 Raw extract: `hcupnet-query-a-results.csv`.
 
+> **Status: partly superseded — read with care. Flagged 16 Dec 2026.**
+>
+> This file is the 18 Nov 2026 first-pass snapshot. Two things in it do not meet the
+> standard the rest of the repository was later held to:
+>
+> 1. **The "+22% admitted" figure below is an endpoint-to-endpoint reading of raw counts
+>    with no standard errors attached.** When HCUPnet's standard errors were applied to
+>    the comparable women-18–44 series, an equivalent claim did not survive — see
+>    §10.1 of `hcup-ed-query-spec.md` and the "What was withdrawn" section of `README.md`.
+>    This cut is all-ages and both sexes, so it is not the same series and is not
+>    retracted; it has simply never been tested the same way. Do not cite it as a trend.
+> 2. **"No visible FY2023 coding-expansion effect" is a null that was never powered.**
+>    Read it as *no detectable change*, not as evidence of no change.
+>
+> The method of record is `hcup-ed-query-spec.md`. Where this file and the spec disagree,
+> the spec wins.
+
 **Data availability confirmed: 2016–2023.** 2023 is the newest NEDS year in HCUPnet.
 CCSR series begin in 2016 (ICD-10 era); 2015 counts are suppressed by AHRQ because of the
 ICD-9→ICD-10 transition. That resolves §9.0 step 7 and removes the Oct-2015 trend break
