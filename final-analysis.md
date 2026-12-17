@@ -50,15 +50,22 @@ Ages 18–44, 2016–2023, weighted trends:
 | **Endometriosis** | −16.4% | not significant (_p_ = 0.11) | 18.0% → 23.1% (_p_ < 0.0001) |
 | Menstrual disorders | −22.4% | not significant (_p_ = 0.28) | 11.3% → 15.9% (_p_ < 0.0001) |
 | Other female genital | −12.7% | not significant (_p_ = 0.37) | 5.0% → 6.3% (_p_ = 0.0001) |
-| Abdominal pain* | −16.5% | slight fall (_p_ = 0.044) | 3.2% → 3.7% (_p_ = 0.002) |
+| Abdominal pain* | −16.5% | borderline fall (_p_ = 0.044; 0.056†) | 3.2% → 3.7%, not established (_p_ = 0.002; 0.065†) |
 
 \* both sexes; 64.7–66.6% female across all years. Its treat-and-release change is per
 100,000 women; its trends use HCUPnet's both-sex rates.
 
-**The pattern is not specific to endometriosis, nor to gynecology.** Treat-and-release fell
-and the admitted share rose in all four categories.
+† Under the alternative, residual-scaled test. Shown where the two tests disagree at 0.05,
+except for the endometriosis admitted rate (0.044 under the alternative), which is covered in
+the README's "Statistical method" section.
 
-**Abdominal pain differs on one measure only.** Its admitted-rate trend is lower than
+**The pattern is not specific to endometriosis, and has not been shown to be specific to
+gynecology.** Treat-and-release fell in all four categories. The admitted share rose in all
+three gynecologic categories under both tests. For abdominal pain the evidence of a rise is
+weaker: its yearly points scatter more than their survey errors (χ²/df = 1.88), and the result
+does not hold at 0.05 under the alternative test.
+
+**Abdominal pain differs significantly from endometriosis on one measure only.** Its admitted-rate trend is lower than
 endometriosis's (_p_ = 0.013), but its own fall is borderline (_p_ = 0.056 under the
 alternative test), it includes men, and the difference in admitted-_share_ trend is not
 significant (_p_ = 0.16). Treat it as a lead, not a result.
@@ -71,13 +78,14 @@ significant (_p_ = 0.16). Treat it as a lead, not a result.
 > averaged 86.9 per 100,000 in 2016–19 and 72.2 in 2020–23, with no recovery by 2023. No
 > significant change was detected in the rate of visits ending in hospital admission, so
 > the share admitted rose from 18.7% to 22.6%. The admitted share also rose for other
-> gynecologic conditions and for abdominal pain.
+> gynecologic conditions; for abdominal pain, the evidence of a rise was weaker.
 
 Every endometriosis number is age-restricted, sex-correct and denominator-matched.
 
 **Not defensible:** that the admitted rate rose ~15%; that it is proven unchanged (the 95%
 interval runs from −0.06 to +0.60 per 100,000 per year); that endometriosis is worsening;
-that this is unique to endometriosis or to gynecology; that it demonstrates failures of outpatient endometriosis care
+that this is unique to endometriosis or to gynecology; that the abdominal pain share is
+established to have risen; that it demonstrates failures of outpatient endometriosis care
 specifically.
 
 **Three live explanations**, none excluded by this data:
