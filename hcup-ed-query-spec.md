@@ -776,7 +776,7 @@ One table and two charts:
   menstrual disorders, treat-and-release, per 100,000 women 18–44, with the ratio below it
   plotted **from zero** — because the claim being made is that the ratio is flat, and a
   zoomed axis would turn survey noise into a trend. The Oct 2022 expansion is marked and
-  the ratio does not step across it: 4.87× in 2016, 4.52× in 2023.
+  the ratio shows no detectable step across it: 4.87× in 2016, 4.52× in 2023.
 
   The chart carries **PROXY SERIES — NOT THE DIAGNOSTIC-DELAY MEASURE** inside the plot
   area, for the same reason Chart 3 carries its age/sex warning there: a cropped screenshot
@@ -930,9 +930,11 @@ evidence that this is **not** specific to endometriosis: the admitted share rose
 them, abdominal pain included (§10.1).
 
 **5. The code-expansion null is the second strongest thing here and is undersold.** A
-pre-specified comparison, a predicted effect, and a clean null: the FY2023 expansion from
+pre-specified comparison, a predicted effect, and a null: the FY2023 expansion from
 9 billable `N80` codes to 138 produced no detectable change in the
-menstrual-to-endometriosis ratio (4.87× → 4.52×, no step across the break). Nulls are
+menstrual-to-endometriosis ratio (4.87× → 4.52×, no step across the break). Report it with its
+interval: 2022 → 2023 is −0.00 (95% CI −0.73 to +0.73), so say *no detectable change*, never
+*did not expand diagnosis*. A shift of up to about 16% could have been missed. Nulls are
 hard to publish alone and easy to publish as a second result. Keep it in.
 
 **6. Make reproducibility the selling point.** Every number came from free public

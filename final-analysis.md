@@ -99,8 +99,12 @@ Menstrual-disorder to endometriosis ED visits, women 18–44: **4.87 : 1 (2016) 
 4.52 : 1 (2023)**. Essentially flat, with the FY2023 code expansion — 9 billable `N80`
 codes to 138, effective October 2022 — producing no detectable change (4.52 → 4.52).
 
-This is the cleanest result in the project: a predicted effect, a pre-specified
-comparison, and a null. **Expanding the code set did not expand diagnosis.**
+A predicted effect, a pre-specified comparison, and a null. **Expanding the code set produced
+no detectable change in how often endometriosis is recorded relative to menstrual disorders.**
+
+That is not proof of no effect. The 2022 → 2023 change is −0.00 with a 95% interval of −0.73
+to +0.73, so a shift of up to about 16% in either direction could go undetected. 2023 is also
+the only full year after the expansion, and 2022 already contains one quarter of it.
 
 ## Scope and limits
 

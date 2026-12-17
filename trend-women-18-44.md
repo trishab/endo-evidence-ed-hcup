@@ -60,15 +60,16 @@ expansion of endometriosis coding in ICD-10 history — 9 billable codes to 138 
 share of gynecologic ED visits resolving to an endometriosis diagnosis barely moved.**
 
 The counterfactual matters: if the FY2023 code expansion had improved diagnostic capture,
-the ratio should have fallen noticeably after October 2022. It went 4.52 → 4.52. More
-codes did not produce more diagnosis.
+the ratio should have fallen after October 2022. It went 4.52 → 4.52, so no change was
+detected. The 95% interval on that difference is ±0.73, so a shift of up to about 16% could
+have been missed.
 
 ## How to state the trend
 
 **Correct:** "Emergency department use for endometriosis among reproductive-age women
 fell 16% between 2016 and 2023 — in line with a broad decline in lower-acuity ED use
 across all gynecologic conditions over the same period. The proportion of gynecologic ED
-visits carrying an endometriosis diagnosis did not improve."
+visits carrying an endometriosis diagnosis showed no detectable change."
 
 **Wrong:** "Endometriosis ED visits are declining." True but misleading without the
 control, and the first analyst who indexes the comparison categories will say so.
