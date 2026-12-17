@@ -2,7 +2,8 @@
 
 An open reanalysis of emergency department utilisation for endometriosis and related
 gynecologic conditions, built entirely from the **free** public HCUPnet tool — no data
-purchase, no restricted-use agreement, fully reproducible from the exports in this repo.
+purchase, no restricted-use agreement, reproducible from the exports and
+the [analysis script](analysis/trends.py) in this repo.
 
 It is also, deliberately, a record of **what did not hold up**. Two findings that looked
 strong were withdrawn after further testing. Both withdrawals are documented below and in
@@ -17,22 +18,31 @@ Women aged 18–44, all-listed diagnoses, CCSR v2027.1, weighted national estima
 
 | Finding | Evidence |
 |---|---|
-| **The treat-and-release ED rate for endometriosis fell**, ~88 → ~74 per 100,000 women 18–44 | Weighted least-squares trend **−2.87 per 100,000 per year, _p_ = 0.0001**; −2.69, _p_ = 0.0002 excluding 2020–21 |
-| **The admitted rate did _not_ change** | **+0.27 per year, _p_ = 0.11** — not significant |
-| **The share of visits ending in hospital admission rose, 18.0% → 23.2%** | **+0.81 points per year, _p_ < 0.0001**; +0.76, _p_ = 0.0002 excluding 2020–21 |
+| **The treat-and-release ED rate for endometriosis dropped around 2020 and has not recovered** | Mean **86.9 per 100,000 women 18–44 in 2016–19, 72.2 in 2020–23**: −14.7 (95% CI −21.0 to −8.4), _p_ < 0.0001. No trend detected within either period (_p_ = 0.99, 0.72) |
+| **The share of visits ending in hospital admission rose with it** | Mean **18.7% → 22.6%**: +3.9 points (95% CI 2.1 to 5.6), _p_ < 0.0001. No trend detected within either period (_p_ = 0.58, 0.65) |
+| **No significant change was detected in the admitted rate** | +0.27 per 100,000 per year (95% CI −0.06 to +0.60), _p_ = 0.11. The interval does not rule out a modest rise, and the result depends on the test ([below](#statistical-method)) |
 | **Expanding the endometriosis code set did not expand diagnosis** | On 1 Oct 2022 ICD-10-CM N80 went from **9 billable codes to 138**. Menstrual-disorder visits per endometriosis visit: 4.87× (2016) → 4.52× (2023). No step at the boundary; every year's 95% interval contains 4.5× |
-| **The admissions pattern is gynecologic-specific** | The same rise appears across gynecologic categories but **not** in general abdominal pain, where admission rates were flat |
+| **The rising admitted share is _not_ specific to endometriosis, or to gynecology** | It rose in all four categories, abdominal pain included (3.2% → 3.7%, _p_ = 0.002). The admitted _rate_ shows no significant rise in any gynecologic category. Endometriosis and abdominal pain do differ on the admitted-rate trend (_p_ = 0.013), but abdominal pain covers both sexes |
 
-Read together: fewer women present to the ED with endometriosis, the number admitted is
-unchanged, so the milder end of the distribution has left the ED. And fifteen times more
-vocabulary for the disease produced no detectable change in how often it is recorded.
+Read together: treat-and-release visits dropped around 2020, admissions did not drop with
+them, and so admitted visits became a larger share of what remains. That is consistent with
+milder cases leaving the ED, but these data cannot show it directly. The admitted _count_ did
+rise, 11,078 → 13,370 (+21%, _p_ = 0.011), while the population of women 18–44 grew 5%. And
+fifteen times more vocabulary for the disease produced no detectable change in how often it
+is recorded.
+
+The 2016–19 / 2020–23 split was chosen after seeing the data, so read it as a description of
+the shape, not a pre-specified test. A straight line through all eight years also gives a
+significant decline (−2.87 per 100,000 per year, _p_ = 0.0001; −2.69, _p_ = 0.0002 excluding
+2020–21), but it implies a steady fall that neither period shows. The change of Census vintage
+between 2019 and 2020 lowers rates by about 1%, a small part of the 17% drop.
 
 ## What was withdrawn
 
 **1. "Admissions rose ~15%."** An endpoint-to-endpoint reading of the admitted rate
 (19.3 → 22.1 per 100,000). When HCUPnet's own standard errors were attached, every year's
 confidence interval overlapped every other, and the weighted trend gave _p_ = 0.11. The
-*share* rose; the *rate* did not. Withdrawn 16 Dec 2026.
+*share* rose; a rise in the *rate* was not established. Withdrawn 16 Dec 2026.
 
 **2. The access gradient.** Endometriosis ED visits skew toward private coverage
 (1.38× vs menstrual disorders), higher-income ZIPs (0.72× in the lowest income band) and
@@ -66,12 +76,35 @@ python3 -c "import openpyxl" || pip3 install openpyxl
 
 - `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
 - `age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
+- `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `census-denominators-women.csv`. Standard library only.
 - `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
 
 The merge is validated three ways, all of which you can re-run: percent shares sum to 100
 within every year × visit-type × category group; 2023 band sums reconcile to published
 totals with gaps equal to the suppressed cells; and an independently downloaded export
 reproduces every cell.
+
+```bash
+python3 analysis/trends.py            # print
+python3 analysis/trends.py --write    # also regenerate trend-results.csv
+```
+
+### Statistical method
+
+Trends are weighted least squares on year, weighted by 1/SE². The quoted _p_-values treat
+HCUPnet's published standard errors as the known sampling error. Most regression software
+instead rescales by the residual scatter by default, which here gives:
+
+| Endometriosis, 2016–2023 | Known SE (quoted) | Residual-scaled |
+|---|---|---|
+| Treat-and-release rate | 0.0001 | 0.0095 |
+| Admitted rate | **0.11** | **0.044** |
+| Admitted share | < 0.0001 | 0.0011 |
+
+The admitted rate is the one conclusion that changes. The known-SE test is preferred because
+the yearly points scatter _less_ than their own survey errors (χ²/df = 0.40), so rescaling
+shrinks the standard error below what the survey supports. Both are reported so a reader can
+disagree.
 
 ## Charts
 
@@ -90,6 +123,8 @@ screenshot cannot shed them.
 ```
 hcup-ed-query-spec.md              method, traps, decisions, limitations
 final-analysis.md                  headline series and rates
+analysis/trends.py                 recomputes every trend statistic
+trend-results.csv                  its output
 age-composition-2016-2023.{xlsx,csv}   merged age data with standard errors
 sources/hcupnet-exports/           the 16 raw exports (provenance)
 charts/                            three self-contained HTML charts

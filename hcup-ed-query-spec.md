@@ -4,13 +4,14 @@
 and adenomyosis, and the trend over time, for EndEndo market sizing, payer ROI
 arguments, and the diagnostic-delay narrative.
 
-**Status:** Method **plus results**, last updated **2026-12-13**. Code lists are verified
+**Status:** Method **plus results**, last updated **2026-12-16**. Code lists are verified
 against CMS primary sources (§5.1, §5.2) — the three named draft errors are fixed.
 Query A is complete. Query B is permanently blocked on purchased NEDS (§5.3).
 
 **Results now live in this document and may be cited**, with the §8 limitations attached:
-§7.1 holds the 2023 access-gradient findings. Everything in §7.1 is **unstandardized for
-age and sex** — read §8 before quoting any of it.
+§10.1 holds the trend results. **§7.1, the 2023 access gradient, is unresolved and is not to
+be cited as a finding**: it is unstandardized for age and sex, and §8.2 shows age alone could
+produce it.
 
 ### Companion files
 
@@ -21,6 +22,7 @@ age and sex** — read §8 before quoting any of it.
 | `ccsr-categories-of-interest.csv` | Per-code CCSR mapping for the five candidate categories |
 | `census-denominators-women.csv` | Women 18–44, 45–64, 15–49 by year, 2016–2023 |
 | `endo-women-18-44-full-series.csv` · `final-analysis.md` | The headline series and rates |
+| `analysis/trends.py` · `trend-results.csv` | Recomputes every trend statistic in §10.1 |
 | `tr-payer-2023.{md,csv}` | Treat-and-release payer mix (§7.1) |
 | `tr-income-2023.{md,csv}` | Community-level income (§7.1) |
 | `tr-urbanrural-2023.{md,csv}` | Urban/rural residence (§7.1) |
@@ -461,6 +463,10 @@ essentially unchanged (0.72× vs 0.75×). This was the stress test the finding n
 
 ### What is and is not defensible
 
+> **Superseded by §8.2 (16 Dec 2026).** The gradient is unresolved and is out of the lead
+> paper. The three measures share one confounder, so their agreement is not independent
+> support. The text below is kept as a record.
+
 **Defensible:** *endometriosis ED visits are distributed toward higher-income communities
 and private coverage, relative to other gynecologic presentations seen in the same
 setting.* Three measures, three failure modes, same direction.
@@ -812,14 +818,34 @@ Weighted least-squares trends on the 2016–2023 series, women 18–44:
 
 **The claim that the admitted rate rose ~15% does not survive its own error bars and is
 withdrawn.** It was an endpoint-to-endpoint reading (19.3 → 22.1) of a series whose yearly
-intervals all overlap. What survives — and is in fact stronger than it was stated — is that
-the treat-and-release rate fell while the admitted rate held flat, so the **share** admitted
-rose from 18.0% to 23.2%.
+intervals all overlap. What survives is that the treat-and-release rate fell, no significant change was detected in
+the admitted rate, and the **share** admitted rose from 18.0% to 23.1%.
 
-This is a better finding than the one it replaces. A rising admitted *rate* would mean more
-women being hospitalised. A flat admitted rate with a falling total means the **milder end of
-the distribution has left the ED**, which is a statement about who stops coming, not about
-who gets sicker.
+**Not significant is not the same as unchanged.** The admitted-rate interval is −0.06 to +0.60
+per 100,000 per year, and the admitted *count* rose 21% (11,078 → 13,370, _p_ = 0.011). The
+pattern is consistent with the milder end of the distribution leaving the ED, but these data
+cannot show that directly.
+
+**The result depends on the test, and the paper must say so.** The _p_-values above treat
+HCUPnet's standard errors as known. Rescaling by residual scatter, the default in most
+software, gives 0.0095, **0.044** and 0.0011 for the three rows. Known-SE is preferred because
+the admitted points scatter less than their own survey errors (χ²/df = 0.40), so rescaling
+understates the uncertainty.
+
+**The decline is a step, not a slope.** Split at 2020, neither period shows a trend:
+
+| Series | 2016–19 mean | 2020–23 mean | Change (95% CI) | Slope _p_ within each |
+|---|---|---|---|---|
+| Treat-and-release rate | 86.9 | 72.2 | −14.7 (−21.0 to −8.4) | 0.99, 0.72 |
+| Admitted rate | 20.0 | 21.1 | +1.0 (−0.5 to +2.6) | 0.41, 0.64 |
+| Admitted share | 18.7% | 22.6% | +3.9 pp (+2.1 to +5.6) | 0.58, 0.65 |
+
+Excluding 2020–21 does not address this, because 2022–23 stay at the lower level. The split
+was chosen after seeing the data: describe it, do not present it as pre-specified.
+
+**The comparison categories do not make this gynecologic.** The admitted share rose in all
+four, abdominal pain included (_p_ = 0.002), and the admitted rate did not rise significantly
+in any gynecologic category. Every figure here is recomputed by `analysis/trends.py`.
 
 Consequences applied the same day: Chart 1's second panel was changed from "indexed to
 2016 = 100" (which implied both series moved) to the admitted share; Chart 1's first panel
@@ -841,12 +867,10 @@ They come from the same sample and are positively correlated, so the ribbon is c
   (episodes of care, potentially avoidable complications, cost variation) is the
   vocabulary to use when presenting it.
 - **Advocacy / content** — the diagnostic-delay gap is a citable, original stat
-- **Equity framing (§7.1)** — the strongest result in the project is that endometriosis
-  ED visits skew private-insured and higher-income relative to other gynecologic
-  presentations in the same setting, on three independent measures. Say *diagnosis is
-  distributed along insurance and income lines*. Do **not** say *N women are
-  misdiagnosed*, do not claim causation, and do not quote an effect size — none of it is
-  age-standardized and HCUPnet cannot make it so (§8)
+- **Equity framing (§7.1)** — **on hold.** Endometriosis ED visits do skew private-insured and
+  higher-income relative to other gynecologic presentations, but age composition alone could
+  produce that (§8.2). Do not use it as a finding until age and payer can be crossed (§9.2).
+  Do **not** say *N women are misdiagnosed*, claim causation, or quote an effect size
 
 ---
 
@@ -872,7 +896,8 @@ Four HCUPnet queries — `Patient Age Group`, treat-and-release, 2023, one per c
 (§8.1). If the age compositions of endometriosis and the controls are close, the payer
 gradient is far more defensible and can go into the paper as a secondary finding. If
 they diverge sharply, it stays out until Track B. **Do not decide this by argument when
-it can be measured in one session.**
+it can be measured in one session.** *Done 16 Dec 2026: they diverge sharply, so it is out
+(§8.2).*
 
 **2. Preprint to medRxiv.** Free, timestamped, citable immediately, and every journal
 named below accepts prior medRxiv posting. It establishes priority while the paper is
@@ -896,12 +921,13 @@ Targets, ordered by fit rather than prestige:
 | *Journal of Women's Health* | Original article | More attainable, and receptive to the equity framing if §7.1 is included |
 | *AJOG Global Reports* / *F&S Reports* | Original article | Open access, attainable, fast |
 
-**4. Lead with the divergence, not the gradient.** The headline that survives scrutiny:
-ED visits for endometriosis among women 18–44 fell ~11% from 2016 to 2023 while the rate
-ending in admission rose ~15%, and nearly one in four now ends in admission. The control
-series carries the paper — the same signature appears across gynecologic categories but
-**not** for abdominal pain, where admission rates were flat. That contrast is what makes
-it a finding rather than a description.
+**4. Lead with the 2020 step, not the gradient.** *(Rewritten 16 Dec 2026; the earlier text
+led with the withdrawn ~15% rise.)* The headline that survives scrutiny: among women 18–44,
+treat-and-release ED visits for endometriosis averaged 86.9 per 100,000 in 2016–19 and 72.2
+in 2020–23, with no recovery by 2023, while no significant change was detected in the admitted
+rate, so the share admitted rose from 18.7% to 22.6%. Present the comparison categories as
+evidence that this is **not** specific to endometriosis: the admitted share rose in all of
+them, abdominal pain included (§10.1).
 
 **5. The code-expansion null is the second strongest thing here and is undersold.** A
 pre-specified comparison, a predicted effect, and a clean null: the FY2023 expansion from

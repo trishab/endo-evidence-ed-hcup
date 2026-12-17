@@ -1,5 +1,9 @@
 # Census denominators and provisional rates
 
+> **The denominators are current; the rates below are superseded.** They use an all-ages
+> numerator, and their rising admitted rate (+16.5%) is an endpoint reading of the kind since
+> withdrawn. Use `final-analysis.md`.
+
 Pulled 2026-11-18 from the Census Bureau Population Estimates Program (PEP), national
 resident population by single year of age and sex:
 

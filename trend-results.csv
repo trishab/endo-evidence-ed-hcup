@@ -1,0 +1,35 @@
+section,series,unit,estimate,ci_low,ci_high,p_known_se,p_residual_scaled
+trend 2016-2023,Endometriosis: treat-and-release rate,per 100k/yr,-2.8725,-4.2718,-1.4732,0.000057,0.009504
+trend 2016-2023,Endometriosis: admitted rate,per 100k/yr,0.2687,-0.0595,0.5969,0.108538,0.043680
+trend 2016-2023,Endometriosis: admitted share,points/yr,0.8101,0.4265,1.1937,0.000035,0.001079
+trend 2016-2023,Menstrual disorders: treat-and-release rate,per 100k/yr,-17.0616,-20.6390,-13.4842,0.000000,0.005991
+trend 2016-2023,Menstrual disorders: admitted rate,per 100k/yr,0.4649,-0.3865,1.3163,0.284483,0.358502
+trend 2016-2023,Menstrual disorders: admitted share,points/yr,0.7032,0.4986,0.9078,0.000000,0.002423
+trend 2016-2023,Other female genital: treat-and-release rate,per 100k/yr,-44.9852,-63.0688,-26.9016,0.000001,0.044912
+trend 2016-2023,Other female genital: admitted rate,per 100k/yr,0.6455,-0.7728,2.0639,0.372366,0.330328
+trend 2016-2023,Other female genital: admitted share,points/yr,0.2109,0.1043,0.3176,0.000106,0.017355
+trend 2016-2023,Abdominal pain (both sexes): treat-and-release rate,per 100k/yr,-165.1277,-213.1523,-117.1032,0.000000,0.022773
+trend 2016-2023,Abdominal pain (both sexes): admitted rate,per 100k/yr,-2.2426,-4.4297,-0.0555,0.044454,0.056442
+trend 2016-2023,Abdominal pain (both sexes): admitted share,points/yr,0.0792,0.0290,0.1293,0.001966,0.064677
+trend excluding 2020-21,Endometriosis: treat-and-release rate,per 100k/yr,-2.6862,-4.1063,-1.2660,0.000209,0.014717
+trend excluding 2020-21,Endometriosis: admitted rate,per 100k/yr,0.2869,-0.0526,0.6265,0.097677,0.043444
+trend excluding 2020-21,Endometriosis: admitted share,points/yr,0.7558,0.3577,1.1538,0.000198,0.003146
+step,treat-and-release rate: change in mean,per 100k,-14.6889,-21.0048,-8.3731,0.000005,
+step,treat-and-release rate: slope within 2016-19,per 100k/yr,0.0211,-4.6154,4.6575,0.992896,0.987096
+step,treat-and-release rate: slope within 2020-23,per 100k/yr,-0.5980,-3.8178,2.6218,0.715848,0.731623
+step,admitted rate: change in mean,per 100k,1.0454,-0.4911,2.5820,0.182364,
+step,admitted rate: slope within 2016-19,per 100k/yr,0.4149,-0.5821,1.4119,0.414674,0.130229
+step,admitted rate: slope within 2020-23,per 100k/yr,0.2439,-0.7646,1.2523,0.635537,0.687488
+step,admitted share: change in mean,points,3.8794,2.1280,5.6307,0.000014,
+step,admitted share: slope within 2016-19,points/yr,0.3143,-0.7947,1.4232,0.578612,0.438802
+step,admitted share: slope within 2020-23,points/yr,0.2586,-0.8605,1.3777,0.650628,0.154710
+contrast,admitted rate: vs Menstrual disorders,log-% per year,0.5363,-1.6346,2.7072,0.628262,
+contrast,admitted rate: vs Other female genital,log-% per year,0.7303,-1.4854,2.9460,0.518255,
+contrast,admitted rate: vs Abdominal pain (both sexes),log-% per year,2.5304,0.5424,4.5184,0.012602,
+contrast,admitted share: vs Menstrual disorders,log-% per year,-1.0932,-3.5090,1.3227,0.375141,
+contrast,admitted share: vs Other female genital,log-% per year,0.4303,-2.1949,3.0554,0.748018,
+contrast,admitted share: vs Abdominal pain (both sexes),log-% per year,1.7018,-0.6721,4.0757,0.159994,
+endpoint,admitted count,visits,2292.0000,530.3917,4053.6083,0.010768,
+endpoint,admitted rate,per 100k,2.8592,-0.1328,5.8513,0.061064,
+ratio,trend 2016-2023,ratio/yr,-0.0496,-0.1426,0.0434,0.296121,0.138651
+ratio,2023 minus 2022,ratio,-0.0023,-0.7303,0.7258,0.995098,

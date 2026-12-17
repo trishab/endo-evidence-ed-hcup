@@ -61,18 +61,18 @@ footer p { margin:0 0 6px; }
 </head>
 <body>
 <div class="viz-root">
-  <h1>Endometriosis ED visits are falling. The share ending in hospital admission is rising.</h1>
+  <h1>Endometriosis ED visits dropped around 2020 and have not recovered. A larger share now ends in admission.</h1>
   <p class="sub">Emergency department visits with endometriosis in any diagnosis field, women aged 18–44,
   per 100,000 women 18–44. Shaded ribbons are 95% confidence intervals from HCUPnet standard errors.
-  <b>Top:</b> the two rates. The treat-and-release decline is significant (weighted trend <i>p</i> = 0.0001);
-  the admitted rate is <b>flat</b> (<i>p</i> = 0.11) — it only looks like a rise.
-  <b>Bottom:</b> the admitted share, which is the finding that survives (<i>p</i> &lt; 0.0001).</p>
+  <b>Top:</b> the two rates. Treat-and-release averaged 86.9 in 2016–19 and 72.2 in 2020–23
+  (<i>p</i> &lt; 0.0001); <b>no significant trend</b> was detected in the admitted rate (<i>p</i> = 0.11).
+  <b>Bottom:</b> the admitted share, averaging 18.7% then 22.6% (<i>p</i> &lt; 0.0001).</p>
 
   <div class="chartwrap">
     <svg id="chart" role="img" aria-labelledby="cd"></svg>
     <div class="tt" id="tt"></div>
   </div>
-  <p id="cd" hidden>Two stacked panels over the years 2016 to 2023. Top: treat-and-release and admitted ED visit rates per 100,000 women aged 18 to 44, each with a 95 percent confidence ribbon; the treat-and-release rate falls from about 88 to about 74 while the admitted rate stays near 20. Bottom: the share of visits ending in admission, rising from 18.0 percent to 23.2 percent with a confidence ribbon.</p>
+  <p id="cd" hidden>Two stacked panels over the years 2016 to 2023. Top: treat-and-release and admitted ED visit rates per 100,000 women aged 18 to 44, each with a 95 percent confidence ribbon; the treat-and-release rate falls from about 88 to about 74 while the admitted rate stays near 20. Bottom: the share of visits ending in admission, rising from 18.0 percent to 23.1 percent with a confidence ribbon.</p>
 
   <div class="tools">
     <button id="toggle" aria-expanded="false" aria-controls="tbl">Show data table</button>
@@ -102,7 +102,12 @@ footer p { margin:0 0 6px; }
     admitted rate <b>+0.27 per year, p = 0.11</b> — <b>not significant</b>; admitted share
     <b>+0.81 points per year, p &lt; 0.0001</b> (+0.76, p = 0.0002 excluding 2020–21). The earlier reading that the
     admitted <i>rate</i> rose about 15% does not survive its own error bars and has been withdrawn. What survives is
-    that fewer women present and a larger share of those who do are admitted.</p>
+    that there are fewer visits per 100,000 women and a larger share of them end in admission.</p>
+    <p><b>A step, not a slope.</b> Neither 2016–19 nor 2020–23 shows a trend of its own in either panel, so the
+    per-year figures above should not be read as a steady change. The split at 2020 was chosen after seeing the data.
+    These <i>p</i>-values treat HCUPnet's standard errors as known; rescaling by residual scatter instead gives
+    0.0095, 0.044 and 0.0011 in the same order, so the admitted-rate result depends on the test. All figures are
+    recomputed by <code>analysis/trends.py</code>.</p>
     <p><b>Weighted survey estimates.</b> Relative standard error on the treat-and-release series runs roughly 5–6%;
     differences of a few percent between adjacent years are not distinguishable from noise. <b>Visits, not people</b> —
     NEDS has no patient linkage, so a woman with six visits is six visits. Counts are a floor: they capture only women
@@ -181,7 +186,7 @@ p.push(txt(PL-62, yA(ADM[0])+4, `${f1(ADM[0])}`, {f:'var(--text-primary)', w:600
 
 // ---------- panel B: indexed lines ----------
 p.push(txt(PL, B.top-30, 'Share of endometriosis ED visits ending in hospital admission', {f:'var(--text-primary)', w:600}));
-p.push(txt(PL, B.top-14, 'Plotted from zero. +0.81 points a year, p < 0.0001 — the finding that survives the bands'));
+p.push(txt(PL, B.top-14, 'Plotted from zero. Mean 18.7% in 2016–19, 22.6% in 2020–23 (p < 0.0001); no trend within either period'));
 B.ticks.forEach(t => {
   p.push(`<line x1="${PL}" y1="${yB(t)}" x2="${PR}" y2="${yB(t)}" stroke="var(--${t?'grid':'axis'})" stroke-width="1"/>`);
   p.push(txt(PL-10, yB(t)+4, t+'%', {a:'end'}));

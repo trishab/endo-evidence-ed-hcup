@@ -3,6 +3,11 @@
 Thirty HCUPnet cross-sectional exports, fully age- and sex-resolved, both dispositions,
 all eight years. Rates use Census PEP women 18–44.
 Data: `endo-women-18-44-full-series.csv`, `tr-women-18-44-series.csv`.
+Trend statistics: `analysis/trends.py`, output in `trend-results.csv`.
+
+> **Corrected 16 Dec 2026.** Earlier versions of this file claimed the admitted rate rose
+> ~15% and called it defensible. That was an endpoint-to-endpoint reading that does not
+> survive its confidence intervals, and it is withdrawn (spec §10.1).
 
 ## The complete series
 
@@ -21,50 +26,59 @@ Data: `endo-women-18-44-full-series.csv`, `tr-women-18-44-series.csv`.
 |---|---|
 | Total ED rate | **−10.7%** (107.2 → 95.7) |
 | Treat-and-release rate | **−16.4%** |
-| **Admitted rate** | **+14.8%** (19.3 → 22.1) |
+| Admitted rate | 19.3 → 22.1; **trend not significant** (_p_ = 0.11) |
 | Admitted share | **+5.1 pp** (18.0% → 23.1%) |
 
-The two dispositions move in opposite directions. Treat-and-release falls; admissions
-rise. That divergence is the structure of the whole result.
+These are endpoint comparisons. The shape between them matters more:
+
+| | 2016–19 mean | 2020–23 mean | Change (95% CI) | Trend within each period |
+|---|---|---|---|---|
+| Treat-and-release / 100k | 86.9 | 72.2 | −14.7 (−21.0 to −8.4) | none detected (_p_ = 0.99, 0.72) |
+| Admitted / 100k | 20.0 | 21.1 | +1.0 (−0.5 to +2.6) | none detected (_p_ = 0.41, 0.64) |
+| Admitted share | 18.7% | 22.6% | +3.9 pp (+2.1 to +5.6) | none detected (_p_ = 0.58, 0.65) |
+
+**Treat-and-release dropped around 2020 and has not recovered; admissions did not drop with
+it.** That is a step, not a steady decline. The split was chosen after seeing the data, so it
+describes the shape rather than testing a prior hypothesis.
 
 ## Control: is any of this specific to endometriosis?
 
-Rate change per 100,000 women 18–44, 2016 → 2023:
+Ages 18–44, 2016–2023, weighted trends:
 
-| Category | Treat-and-release | Admitted |
-|---|---|---|
-| **Endometriosis** | **−16.4%** | **+14.8%** |
-| Menstrual disorders | −22.4% | +14.5% |
-| Other female genital | −12.7% | +11.3% |
-| Abdominal pain* | −16.5% | −2.7% |
+| Category | Treat-and-release rate, 2016 → 2023 | Admitted rate trend | Admitted share |
+|---|---|---|---|
+| **Endometriosis** | −16.4% | not significant (_p_ = 0.11) | 18.0% → 23.1% (_p_ < 0.0001) |
+| Menstrual disorders | −22.4% | not significant (_p_ = 0.28) | 11.3% → 15.9% (_p_ < 0.0001) |
+| Other female genital | −12.7% | not significant (_p_ = 0.37) | 5.0% → 6.3% (_p_ = 0.0001) |
+| Abdominal pain* | −16.5% | slight fall (_p_ = 0.044) | 3.2% → 3.7% (_p_ = 0.002) |
 
-\* both sexes; 64.7–66.6% female across all years.
+\* both sexes; 64.7–66.6% female across all years. Its treat-and-release change is per
+100,000 women; its trends use HCUPnet's both-sex rates.
 
-**The pattern is not specific to endometriosis.** All three gynecologic categories show
-the same signature — treat-and-release down double digits, admissions up 11–15%.
-Endometriosis is the largest of the three on both measures but not by much, and
-menstrual disorders is within half a percentage point on the admitted side.
+**The pattern is not specific to endometriosis, nor to gynecology.** Treat-and-release fell
+and the admitted share rose in all four categories.
 
-**Abdominal pain is the informative exception.** Its treat-and-release rate fell as much
-as endometriosis (−16.5%) but its admitted rate **fell** (−2.7%). So this is not a blanket
-rise in ED admissions. Something distinguishes gynecologic presentations from general
-abdominal pain over this period.
+**Abdominal pain differs on one measure only.** Its admitted-rate trend is lower than
+endometriosis's (_p_ = 0.013), but its own fall is borderline (_p_ = 0.056 under the
+alternative test), it includes men, and the difference in admitted-_share_ trend is not
+significant (_p_ = 0.16). Treat it as a lead, not a result.
 
 ## What can be claimed
 
 **Defensible:**
 
-> Between 2016 and 2023, emergency department use for endometriosis among women aged
-> 18–44 fell 11% overall, but the rate of ED visits ending in hospital admission rose
-> 15%. Nearly one in four endometriosis ED visits now results in admission, up from
-> roughly one in six. The same divergence appears across gynecologic conditions
-> generally, but not for abdominal pain, where admission rates were flat.
+> Among women aged 18–44, treat-and-release emergency department visits for endometriosis
+> averaged 86.9 per 100,000 in 2016–19 and 72.2 in 2020–23, with no recovery by 2023. No
+> significant change was detected in the rate of visits ending in hospital admission, so
+> the share admitted rose from 18.7% to 22.6%. The admitted share also rose for other
+> gynecologic conditions and for abdominal pain.
 
-Every number is age-restricted, sex-correct, denominator-matched and controlled.
+Every endometriosis number is age-restricted, sex-correct and denominator-matched.
 
-**Not defensible:** that endometriosis is worsening; that this is unique to
-endometriosis; that it demonstrates failures of outpatient endometriosis care
-specifically. The controls rule out the first two and do not support the third.
+**Not defensible:** that the admitted rate rose ~15%; that it is proven unchanged (the 95%
+interval runs from −0.06 to +0.60 per 100,000 per year); that endometriosis is worsening;
+that this is unique to endometriosis or to gynecology; that it demonstrates failures of outpatient endometriosis care
+specifically.
 
 **Three live explanations**, none excluded by this data:
 1. **Outpatient substitution.** Lower-acuity visits moved to telehealth and urgent care
@@ -73,7 +87,7 @@ specifically. The controls rule out the first two and do not support the third.
 2. **Admission-threshold change.** EDs became more willing to admit gynecologic cases, or
    boarding and triage practices changed post-COVID.
 3. **Coding intensity.** All-listed capture means admitted patients generate more
-   diagnosis fields; some of the admitted-side rise may be better recording rather than
+   diagnosis fields; some of the rise in admitted share may be better recording rather than
    more admissions.
 
 Explanation 3 cannot be separated from 1 and 2 in this data. State the finding; name the
@@ -97,15 +111,16 @@ comparison, and a null. **Expanding the code set did not expand diagnosis.**
 - **`GEN023` excluded** — classification artifact, see `findings-2026-11-18.md` §4.
 - **Weighted estimates.** Standard errors are in the source CSVs; relative SE on the
   treat-and-release series runs ~6–7%. Report intervals, not point estimates alone.
-- **Payer data is 2023 and admitted-only.** The treat-and-release payer mix — 74% of
-  visits — was never pulled and the insurance-gradient finding in
-  `findings-2026-11-18.md` §1 rests on admitted visits alone.
+- **The insurance gradient is unresolved.** Treat-and-release payer data was pulled later
+  (`tr-payer-2023.md`), but the gradient is confounded by age and is not a finding here
+  (spec §8.2).
 
 ## Deliverables
 
 | File | Contents |
 |---|---|
 | `endo-women-18-44-full-series.csv` | The headline series |
+| `trend-results.csv` | Every trend statistic, from `analysis/trends.py` |
 | `tr-women-18-44-series.csv` | Treat-and-release, all 4 categories |
 | `ed-2023-age18-44-complete.csv` | 2023 cross-section |
 | `census-denominators-women.csv` | Denominators, PEP vintages noted |
