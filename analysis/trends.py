@@ -2,10 +2,10 @@
 """Recompute every trend statistic quoted in this repository. Standard library only.
 
     python3 analysis/trends.py            # print the results
-    python3 analysis/trends.py --write    # also write trend-results.csv
+    python3 analysis/trends.py --write    # also write data/processed/trend-results.csv
 
-Inputs:  age-composition-2016-2023.csv (counts and HCUPnet's own standard errors)
-         census-denominators-women.csv (women 18-44, Census PEP)
+Inputs:  data/processed/age-composition-2016-2023.csv (counts and HCUPnet's own standard errors)
+         data/reference/census-denominators-women.csv (women 18-44, Census PEP)
 
 Method
 ------
@@ -42,9 +42,9 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-WOMEN = {int(r["year"]): int(r["women_18_44"]) for r in rows("census-denominators-women.csv")}
+WOMEN = {int(r["year"]): int(r["women_18_44"]) for r in rows("data/reference/census-denominators-women.csv")}
 CELLS = {(r["ccsr"][:6], int(r["year"]), r["visit_type"]): r
-         for r in rows("age-composition-2016-2023.csv") if r["age_band"] == "Age 18-44 years"}
+         for r in rows("data/processed/age-composition-2016-2023.csv") if r["age_band"] == "Age 18-44 years"}
 
 
 # ---------- distributions ----------
@@ -170,12 +170,12 @@ def main():
     emit("ratio", "2023 minus 2022", difference(ratio(2022), ratio(2023)), "ratio")
 
     if "--write" in sys.argv[1:]:
-        with open(ROOT / "trend-results.csv", "w", newline="") as f:
+        with open(ROOT / "data/processed/trend-results.csv", "w", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["section", "series", "unit", "estimate", "ci_low", "ci_high",
                         "p_known_se", "p_residual_scaled"])
             w.writerows(OUT)
-        print("\nwrote trend-results.csv")
+        print("\nwrote data/processed/trend-results.csv")
 
 
 if __name__ == "__main__":

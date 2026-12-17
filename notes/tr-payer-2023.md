@@ -1,5 +1,12 @@
 # Treat-and-release payer mix, 2023 — does the insurance gradient hold?
 
+> **Status: the access gradient this supports was pulled from the lead paper.**
+>
+> Not retracted — unresolved. Endometriosis and menstrual-disorder ED visits differ
+> twelvefold in adolescent share (§8.2 of `hcup-ed-query-spec.md`), and that age difference
+> points the same direction as the gradient, so an innocent age story reproduces the whole
+> finding. Separating them needs NEDS year-files, not HCUPnet. See §7.1.
+
 Pulled 2026-12-13 from HCUPnet (NEDS 2023, Diagnoses dashboard, Cross-Sectional,
 All-Listed, Treat-and-release, Characteristic = Expected Payer).
 **All ages, both sexes** — see the confounder section, which matters.

@@ -2,8 +2,8 @@
 
 Thirty HCUPnet cross-sectional exports, fully age- and sex-resolved, both dispositions,
 all eight years. Rates use Census PEP women 18–44.
-Data: `endo-women-18-44-full-series.csv`, `tr-women-18-44-series.csv`.
-Trend statistics: `analysis/trends.py`, output in `trend-results.csv`.
+Data: `data/processed/endo-women-18-44-full-series.csv`, `data/processed/tr-women-18-44-series.csv`.
+Trend statistics: `analysis/trends.py`, output in `data/processed/trend-results.csv`.
 
 > **Corrected 16 Dec 2026.** Earlier versions of this file claimed the admitted rate rose
 > ~15% and called it defensible. That was an endpoint-to-endpoint reading that does not
@@ -112,22 +112,22 @@ the only full year after the expansion, and 2022 already contains one quarter of
   visits. The per-person question needs SEDD plus revisit variables (spec §1).
 - **Diagnosed population only.** Every count is a floor.
 - **2015 excluded** by AHRQ (ICD-9→ICD-10 transition); series begins 2016.
-- **`GEN023` excluded** — classification artifact, see `findings-2026-11-18.md` §4.
+- **`GEN023` excluded** — classification artifact, see `notes/findings-2026-11-18.md` §4.
 - **Weighted estimates.** Standard errors are in the source CSVs; relative SE on the
   treat-and-release series runs ~6–7%. Report intervals, not point estimates alone.
 - **The insurance gradient is unresolved.** Treat-and-release payer data was pulled later
-  (`tr-payer-2023.md`), but the gradient is confounded by age and is not a finding here
+  (`notes/tr-payer-2023.md`), but the gradient is confounded by age and is not a finding here
   (spec §8.2).
 
 ## Deliverables
 
 | File | Contents |
 |---|---|
-| `endo-women-18-44-full-series.csv` | The headline series |
-| `trend-results.csv` | Every trend statistic, from `analysis/trends.py` |
-| `tr-women-18-44-series.csv` | Treat-and-release, all 4 categories |
-| `ed-2023-age18-44-complete.csv` | 2023 cross-section |
-| `census-denominators-women.csv` | Denominators, PEP vintages noted |
-| `icd10-n80-codes.csv` | All 178 N80 codes, verified |
-| `icd10-pain-comparison-codes.csv` | Comparison codes with validity windows |
-| `ccsr-categories-of-interest.csv` | CCSR mapping |
+| `data/processed/endo-women-18-44-full-series.csv` | The headline series |
+| `data/processed/trend-results.csv` | Every trend statistic, from `analysis/trends.py` |
+| `data/processed/tr-women-18-44-series.csv` | Treat-and-release, all 4 categories |
+| `data/processed/ed-2023-age18-44-complete.csv` | 2023 cross-section |
+| `data/reference/census-denominators-women.csv` | Denominators, PEP vintages noted |
+| `data/reference/icd10-n80-codes.csv` | All 178 N80 codes, verified |
+| `data/reference/icd10-pain-comparison-codes.csv` | Comparison codes with validity windows |
+| `data/reference/ccsr-categories-of-interest.csv` | CCSR mapping |

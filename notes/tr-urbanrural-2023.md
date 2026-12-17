@@ -1,5 +1,10 @@
 # Urban/rural residence, treat-and-release, 2023
 
+> **Status: the access gradient this supports was pulled from the lead paper.**
+>
+> Not retracted — unresolved, for the reason in §7.1 and §8.2 of `hcup-ed-query-spec.md`.
+> All ages, both sexes, and not age-standardised; HCUPnet cannot cross two characteristics.
+
 Pulled 2026-12-13 from HCUPnet (NEDS 2023, Diagnoses dashboard, Cross-Sectional,
 All-Listed, Treat-and-release, Characteristic = Patient Urban/Rural Residence).
 All ages, both sexes.

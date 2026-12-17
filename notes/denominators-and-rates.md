@@ -12,7 +12,7 @@ resident population by single year of age and sex:
 
 <https://www.census.gov/programs-surveys/popest.html>
 
-Files: `census-denominators-women.csv` (denominators), `endo-ed-rates.csv` (rates).
+Files: `data/reference/census-denominators-women.csv` (denominators), `data/processed/endo-ed-rates.csv` (rates).
 
 ## Denominators — US women
 
@@ -72,7 +72,7 @@ visits are rising." It is:
 That is a more specific and more defensible claim than a raw count trend, and it is only
 visible once the denominator is applied.
 
-**The competing explanations from `query-a-results.md` still apply** and are not resolved
+**The competing explanations from `notes/query-a-results.md` still apply** and are not resolved
 by this: worse disease, better inpatient coding, or outpatient substitution. The rate
 data is consistent with all three. Outpatient substitution in particular would produce
 exactly this pattern — milder cases moving to urgent care and telehealth, leaving a

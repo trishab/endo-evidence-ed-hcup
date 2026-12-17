@@ -2,7 +2,7 @@
 
 Source: HCUPnet, Emergency Department Setting. Weighted national estimates from the
 HCUP Nationwide Emergency Department Sample (NEDS), AHRQ. Pulled 2026-11-18.
-Raw extract: `hcupnet-query-a-results.csv`.
+Raw extract: `sources/hcupnet-query-a-results.csv`.
 
 > **Status: partly superseded — read with care. Flagged 16 Dec 2026.**
 >

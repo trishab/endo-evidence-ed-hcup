@@ -1,10 +1,16 @@
 # 2023 cross-section — complete
 
+> **Status: current as a 2023 cross-section. Not a trend source.**
+>
+> The counts and rates here are a single-year snapshot and still stand. Any year-over-year
+> reading belongs to `final-analysis.md` and §10.1 of `hcup-ed-query-spec.md`, which apply
+> HCUPnet's standard errors; this file does not.
+
 Both visit types, both stratifications, age- and sex-resolved. Women 18–44 unless noted.
-Sources: HCUPnet/NEDS exports (8)–(13). Data: `ed-2023-age18-44-complete.csv`.
+Sources: HCUPnet/NEDS exports (8)–(13). Data: `data/processed/ed-2023-age18-44-complete.csv`.
 
 Rates use Census PEP women 18–44 (60,368,909 in 2023), **not** HCUPnet's rate column,
-which divides by both sexes (see `findings-2026-11-18.md` §7).
+which divides by both sexes (see `notes/findings-2026-11-18.md` §7).
 
 ## Headline
 

@@ -1,7 +1,12 @@
 # Three-category payer comparison, 2023 — one win and one trap
 
+> **Status: current. This is a caveat document, not a findings document.**
+>
+> It records what the three-category payer comparison can and cannot support. Nothing here
+> was withdrawn; it is the warning that stopped a stronger claim being made.
+
 Source: HCUPnet / NEDS, all-listed, 2023, **ED visits resulting in hospital admission**.
-Data: `payer-mix-3categories-2023.csv`.
+Data: `data/cross-sections-2023/payer-mix-3categories-2023.csv`.
 
 ## The win: Query B is runnable for free
 
@@ -36,7 +41,7 @@ obstruction, diverticulitis, biliary disease. `GEN019` is 12% Medicare because
 endometriosis is a reproductive-age condition. **The payer differences across these
 columns are almost entirely an age artifact, not a coverage or access finding.**
 
-This is precisely the unanchored-comparison problem flagged in `payer-mix-2023.md`. The
+This is precisely the unanchored-comparison problem flagged in `notes/payer-mix-2023.md`. The
 comparison categories do not fix it — they make it worse, because they differ from
 endometriosis on the one variable that drives payer mix most strongly.
 

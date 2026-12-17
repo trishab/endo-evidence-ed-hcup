@@ -1,8 +1,15 @@
 # The age-restricted trend, 2016–2023 — and the control that reframes it
 
+> **Status: superseded for inference, kept for the series and the method.**
+>
+> The year-by-year counts, the Census denominators, and the numerator correction below are
+> current. The trend *conclusions* are not: they predate the weighted least-squares fit in
+> §10.1 of `hcup-ed-query-spec.md`, which withdrew the rising-admitted-rate claim. Read
+> `final-analysis.md` for what survives.
+
 Sixteen HCUPnet cross-sectional exports, one per year per stratification, consolidated.
 Treat-and-release ED visits, women 18–44, all-listed. Rates use Census PEP women 18–44.
-Data: `tr-women-18-44-series.csv`.
+Data: `data/processed/tr-women-18-44-series.csv`.
 
 ## The series
 
@@ -91,6 +98,6 @@ That ratio can be applied with confidence as an all-ages adjustment, though the 
 
 The **admitted** series is age-stratified for 2023 alone. The admitted-share trend
 (20.9% → 25.6%) therefore rests on unstratified data, and the sharpest finding in
-`headline-2023.md` — the 23.1% admitted share for endometriosis at 18–44 — is a
+`notes/headline-2023.md` — the 23.1% admitted share for endometriosis at 18–44 — is a
 single-year figure. Eight more exports would make it a trend. Given that treat-and-release
 is 74% of visits and is now fully resolved, that is a nice-to-have rather than a gap.

@@ -90,7 +90,7 @@ footer p { margin:0 0 6px; }
     <b>order-of-magnitude bound, not an estimate of undiagnosed endometriosis</b>.</p>
     <p><b>Source:</b> HCUP Nationwide Emergency Department Sample (NEDS) 2016–2023, AHRQ, via HCUPnet
     (Emergency Department Setting → Diagnoses, Cross-Sectional), treat-and-release visits only.
-    Raw values in <code>tr-women-18-44-series.csv</code>.</p>
+    Raw values in <code>data/processed/tr-women-18-44-series.csv</code>.</p>
     <p><b>Diagnosis-field logic:</b> all-listed — any diagnosis field, not principal only. <b>Code version:</b>
     CCSR v2027.1, GEN019 Endometriosis and GEN021 Menstrual disorders. A visit coded with both is counted in
     both, so the two series overlap and the ratio is not a ratio of disjoint groups.
@@ -98,7 +98,7 @@ footer p { margin:0 0 6px; }
     <p><b>Why abdominal pain is not on this chart.</b> CCSR SYM006 is the other half of the intended pain
     comparison, but HCUPnet reports it for both sexes (64.7–66.6% female across these years), so it cannot be
     put on a per-100,000-women axis without a sex split HCUPnet will not provide. Its counts are in
-    <code>tr-women-18-44-series.csv</code>; it is excluded here rather than silently mis-scaled.</p>
+    <code>data/processed/tr-women-18-44-series.csv</code>; it is excluded here rather than silently mis-scaled.</p>
     <p><b>Breaks and outliers:</b> the 1 Oct 2022 N80 expansion is marked. The 1 Oct 2015 ICD-9 → ICD-10
     transition precedes this window; 2015 is excluded by AHRQ and pre-2016 data is a separate series.
     GEN021 has its own code churn on the comparison side (dyspareunia split Oct 2016; R10.2 split Oct 2025) —
@@ -117,7 +117,7 @@ const RAW={
   othf:  [932298,926718,937145,939977,779736,777878,802901,855929],
   denom: [57434921,57684778,57990475,58266188,58954915,59146587,59679709,60368909]
 };
-// HCUPnet's own standard errors (age-composition-2016-2023.xlsx). Rate SE = count SE /
+// HCUPnet's own standard errors (data/processed/age-composition-2016-2023.xlsx). Rate SE = count SE /
 // Census denominator, the denominator treated as known.
 const rate=a=>a.map((n,i)=>n/RAW.denom[i]*1e5);
 const cis =a=>a.map((se,i)=>1.96*se/RAW.denom[i]*1e5);

@@ -1,5 +1,12 @@
 # Community-level income, treat-and-release, 2023
 
+> **Status: the access gradient this supports was pulled from the lead paper.**
+>
+> Not retracted — unresolved, for the reason in §7.1 and §8.2 of `hcup-ed-query-spec.md`.
+> Note the dated correction in §7.1: community-level income was once described here as
+> largely immune to the age mechanism. **It is not** — adolescents live in their parents'
+> ZIP codes, so the same confounder applies.
+
 Pulled 2026-12-13 from HCUPnet (NEDS 2023, Diagnoses dashboard, Cross-Sectional,
 All-Listed, Treat-and-release, Characteristic = Patient Community-level Income).
 All ages, both sexes.

@@ -1,7 +1,13 @@
 # Payer mix — endometriosis ED visits, 2023
 
+> **Status: current, with a confounder that is not controlled here.**
+>
+> These are all-ages, both-sexes figures. The age composition measured in §8.2 of
+> `hcup-ed-query-spec.md` can reproduce a payer gradient on its own, so do not read this
+> as evidence of an access difference. See `notes/tr-payer-2023.md`.
+
 Source: HCUPnet / NEDS, CCSR `GEN019`, **all-listed** diagnosis, 2023.
-Data: `endo-payer-2023.csv`.
+Data: `data/cross-sections-2023/endo-payer-2023.csv`.
 
 ## The numbers
 

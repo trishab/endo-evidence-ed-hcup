@@ -1,5 +1,11 @@
 # The readmissions pull — what it is, and the door it opens
 
+> **Status: current, and out of scope for the main analysis.**
+>
+> This pull is from the Nationwide Readmissions Database (NRD), a different database from
+> NEDS with a different unit of analysis. It is not comparable with anything else in this
+> repository and is kept as a scoping note for possible future work.
+
 Source: HCUPnet, **Readmissions** setting. This is the **Nationwide Readmissions Database
 (NRD)**, not NEDS. Different database, different unit, different limits.
 Pulled 2026-11-18. 2023, adults 18+, **principal diagnosis** CCSR `GEN019`.

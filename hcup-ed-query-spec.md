@@ -17,17 +17,17 @@ produce it.
 
 | File | What it holds |
 |---|---|
-| `icd10-n80-codes.csv` | All 178 FY2023 N80 codes with site, depth, laterality, pre-FY2023 flag |
-| `icd10-pain-comparison-codes.csv` | 37 comparison pain codes with validity windows |
-| `ccsr-categories-of-interest.csv` | Per-code CCSR mapping for the five candidate categories |
-| `census-denominators-women.csv` | Women 18–44, 45–64, 15–49 by year, 2016–2023 |
-| `endo-women-18-44-full-series.csv` · `final-analysis.md` | The headline series and rates |
-| `analysis/trends.py` · `trend-results.csv` | Recomputes every trend statistic in §10.1 |
+| `data/reference/icd10-n80-codes.csv` | All 178 FY2023 N80 codes with site, depth, laterality, pre-FY2023 flag |
+| `data/reference/icd10-pain-comparison-codes.csv` | 37 comparison pain codes with validity windows |
+| `data/reference/ccsr-categories-of-interest.csv` | Per-code CCSR mapping for the five candidate categories |
+| `data/reference/census-denominators-women.csv` | Women 18–44, 45–64, 15–49 by year, 2016–2023 |
+| `data/processed/endo-women-18-44-full-series.csv` · `final-analysis.md` | The headline series and rates |
+| `analysis/trends.py` · `data/processed/trend-results.csv` | Recomputes every trend statistic in §10.1 |
 | `tr-payer-2023.{md,csv}` | Treat-and-release payer mix (§7.1) |
 | `tr-income-2023.{md,csv}` | Community-level income (§7.1) |
 | `tr-urbanrural-2023.{md,csv}` | Urban/rural residence (§7.1) |
-| `age-composition-2016-2023.{xlsx,csv}` | **Age composition of all four CCSR categories, 2016–2023**, both visit types, with standard errors and rates per 100,000 (§8.2) |
-| `payer-comparison-warning.md` | Why the admitted-only payer cut must not be read alone |
+| `data/processed/age-composition-2016-2023.{xlsx,csv}` | **Age composition of all four CCSR categories, 2016–2023**, both visit types, with standard errors and rates per 100,000 (§8.2) |
+| `notes/payer-comparison-warning.md` | Why the admitted-only payer cut must not be read alone |
 | `charts/chart1-ed-rate-trend.html` | **Chart 1**, built — ED rate 2016–2023, treat-and-release vs admitted, breaks marked |
 | `charts/chart2-gap-and-ratio.html` | **Chart 2**, built — the pain-pool gap and the flat ratio across the Oct 2022 code expansion |
 | `charts/chart3-access-gradient.html` | **Chart 3**, built — the §7.1 access gradient, all three measures in one panel |
@@ -126,7 +126,7 @@ tool says so on the page (§5.3). Query B at the code level requires purchased N
 **A CCSR-level approximation is free and has been run**, but it is a different and much
 weaker thing: `GEN021` is only 19% dysmenorrhea and `SYM006` only 18% pelvic pain (§5.3),
 so the "pain series" is heavily diluted by unrelated conditions. Results are in
-`tr-women-18-44-series.csv` and `trend-women-18-44.md`. Treat those ratios as an
+`data/processed/tr-women-18-44-series.csv` and `notes/trend-women-18-44.md`. Treat those ratios as an
 order-of-magnitude bound, not as the diagnostic-delay measure.
 
 Run a second series in parallel:
@@ -163,10 +163,10 @@ will get the stat torn apart by the first clinician who reads it.
 
 **§5.1 (endometriosis / adenomyosis) is verified** — generated directly from the CMS
 ICD-10-CM tabular order files for FY2022, FY2023 and FY2026, not transcribed by hand.
-The machine-readable output is `icd10-n80-codes.csv` in this folder.
+The machine-readable output is `data/reference/icd10-n80-codes.csv` in this folder.
 
 **§5.2 (the pain comparison series) is also verified** — same method, against FY2016,
-FY2017, FY2019–FY2026. Output: `icd10-pain-comparison-codes.csv`.
+FY2017, FY2019–FY2026. Output: `data/reference/icd10-pain-comparison-codes.csv`.
 
 Both lists were generated from the files, not transcribed. Aggregator code-lookup sites
 disagreed with each other and with CMS during this check; prefer the CMS files.
@@ -185,7 +185,7 @@ unspecified), and **laterality** (right / left / bilateral / unspecified). Every
 code except `N80.6`, `N80.8` and `N80.9` became a non-billable header with children
 underneath it.
 
-**Full machine-readable list: `icd10-n80-codes.csv`** in this folder — all 178 codes with
+**Full machine-readable list: `data/reference/icd10-n80-codes.csv`** in this folder — all 178 codes with
 billable flag, official description, organ group, depth, laterality, and whether the code
 existed before FY2023. Use that file to build the query, not a hand-typed list.
 
@@ -259,7 +259,7 @@ Checked against the CMS tabular order files for FY2016, FY2017, FY2019–FY2026.
 version of this section had three errors; they are corrected below and flagged so they
 don't get reintroduced.
 
-**Full list with validity windows: `icd10-pain-comparison-codes.csv`** in this folder,
+**Full list with validity windows: `data/reference/icd10-pain-comparison-codes.csv`** in this folder,
 including the codes to deliberately exclude and why.
 
 **Tier 1 — core pelvic** (the defensible narrow definition)
@@ -319,7 +319,7 @@ after seeing results is not.
 ### 5.3 CCSR — *verified, and it splits the project in two*
 
 Checked against **CCSR for ICD-10-CM Diagnoses v2027.1** (FY2027, released Nov 2026),
-downloaded from HCUP. Per-code mapping saved as `ccsr-categories-of-interest.csv`.
+downloaded from HCUP. Per-code mapping saved as `data/reference/ccsr-categories-of-interest.csv`.
 
 | CCSR | Category | Codes in it | How many are ours | Usable? |
 |---|---|---|---|---|
@@ -414,8 +414,8 @@ practical reproductive-age proxy even though clinically you might prefer 15–49
 ## 7.1 Access gradient — three independent measures *(results, 2023)*
 
 Pulled 2026-12-13 from HCUPnet, treat-and-release ED visits, 2023, all-listed, **all ages
-and both sexes**. Full tables in `tr-payer-2023.md`, `tr-income-2023.md`,
-`tr-urbanrural-2023.md`; raw values in the matching `.csv` files.
+and both sexes**. Full tables in `notes/tr-payer-2023.md`, `notes/tr-income-2023.md`,
+`notes/tr-urbanrural-2023.md`; raw values in the matching `.csv` files.
 
 The question each answers: *is endometriosis distributed differently from other
 gynecologic presentations seen in the same setting?*
@@ -596,7 +596,7 @@ it. It is now measured, and it is material.
 No new HCUPnet queries were needed. Sixteen exports already on disk from the 18 Nov
 session carry **all four CCSR categories crossed with Patient Age Group**, for both
 treat-and-release and admitted visits, across **2016–2023** — eight years, not the single
-year originally planned. They are merged into `age-composition-2016-2023.xlsx` (357 rows,
+year originally planned. They are merged into `data/processed/age-composition-2016-2023.xlsx` (357 rows,
 tidy, one sheet plus a readme) and the matching CSV.
 
 Three independent checks, all passed:
@@ -664,7 +664,7 @@ is yours. Everything mechanical is mine.
 | 1 | Open HCUPnet, read and **accept the Data Use Agreement** | [datatools.ahrq.gov/hcupnet](https://datatools.ahrq.gov/hcupnet) | **You** — accepting an agreement is yours, not mine. *(2026-12-13: you explicitly authorised me to accept it in the in-app browser, a separate session from your Chrome. Recorded here because that authorisation was per-session and does not carry forward.)* |
 | 2 | Go straight to the Diagnoses dashboard | [`?tab=emergency-department-setting&dash=44`](https://datatools.ahrq.gov/hcupnet?tab=emergency-department-setting&dash=44) | Either — this URL skips the setting picker |
 | 3 | Run each year × series × filter combination | same | **Me**, driving the dashboard directly. See the §9.1 automation warning first |
-| 4 | Build the code lists | — | **Done** — `icd10-n80-codes.csv`, `icd10-pain-comparison-codes.csv` |
+| 4 | Build the code lists | — | **Done** — `data/reference/icd10-n80-codes.csv`, `data/reference/icd10-pain-comparison-codes.csv` |
 | 5 | Verify codes against primary source | [CMS ICD-10-CM files](https://www.cms.gov/medicare/coding-billing/icd-10-codes) | **Done** — FY2016, FY2017, FY2019–FY2026 |
 | 6 | Look up the CCSR category id for endometriosis | [HCUP CCSR for diagnoses](https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp) | **Me** |
 | 7 | Confirm the newest NEDS data year released | [NEDS overview](https://hcup-us.ahrq.gov/nedsoverview.jsp) | **Me** |

@@ -75,8 +75,8 @@ python3 -c "import openpyxl" || pip3 install openpyxl
 ```
 
 - `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
-- `age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
-- `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `census-denominators-women.csv`. Standard library only.
+- `data/processed/age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
+- `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `data/reference/census-denominators-women.csv`. Standard library only.
 - `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
 
 The merge is validated three ways, all of which you can re-run: percent shares sum to 100
@@ -86,7 +86,7 @@ reproduces every cell.
 
 ```bash
 python3 analysis/trends.py            # print
-python3 analysis/trends.py --write    # also regenerate trend-results.csv
+python3 analysis/trends.py --write    # also regenerate data/processed/trend-results.csv
 ```
 
 ### Statistical method
@@ -121,15 +121,29 @@ screenshot cannot shed them.
 ## Repository layout
 
 ```
-hcup-ed-query-spec.md              method, traps, decisions, limitations
-final-analysis.md                  headline series and rates
-analysis/trends.py                 recomputes every trend statistic
-trend-results.csv                  its output
-age-composition-2016-2023.{xlsx,csv}   merged age data with standard errors
-sources/hcupnet-exports/           the 16 raw exports (provenance)
-charts/                            three self-contained HTML charts
-*.csv / *.md                       intermediate results, one topic per file
+README.md                     you are here
+hcup-ed-query-spec.md         METHOD OF RECORD — query design, traps, decisions, limitations
+final-analysis.md             RESULTS OF RECORD — what holds and what was withdrawn
+
+analysis/trends.py            recomputes every trend statistic (standard library only)
+charts/                       three self-contained HTML charts
+
+data/processed/               analysis-ready tables
+  age-composition-2016-2023.{xlsx,csv}   the 16 exports merged, 357 rows, with SEs
+  trend-results.csv                      output of analysis/trends.py
+  *-series.csv                           the headline year-by-year series
+data/cross-sections-2023/     single-year cuts: payer, income, urban/rural, age, sex
+data/reference/               lookup tables: CCSR, ICD-10 N80, Census denominators
+
+notes/                        dated working notes — see notes/README.md for the status of each
+sources/                      raw HCUPnet exports, unmodified (provenance)
 ```
+
+**Precedence.** Where anything disagrees, `hcup-ed-query-spec.md` wins on method and
+`final-analysis.md` wins on results. Everything in `notes/` is a dated working document
+and carries a status header saying whether it still stands — read that header first. The
+notes are kept rather than deleted so the reasoning, including the reasoning that turned
+out to be wrong, stays auditable.
 
 ---
 
