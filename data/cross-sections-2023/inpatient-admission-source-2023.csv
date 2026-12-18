@@ -1,0 +1,3 @@
+ccsr,name,admission_source,discharges,discharges_se,pct_of_discharges,pct_se,avg_cost,avg_cost_se,avg_charges,avg_charges_se,avg_los_days,avg_los_se,aggregate_cost,aggregate_cost_se,aggregate_charges,aggregate_charges_se
+GEN019,Endometriosis,Admitted from the ED,1705,103,20.42,1.49,15341,651,75887,4016,3.8,0.19,26156097,1904184,129387790,10500092
+GEN019,Endometriosis,Not admitted from the ED,6645,502,79.58,1.49,19786,539,83424,3675,2.3,0.112,131481149,10528568,554373443,41324959

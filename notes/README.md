@@ -10,6 +10,7 @@ record is [`hcup-ed-query-spec.md`](../hcup-ed-query-spec.md); the results of re
 | [`denominators-and-rates.md`](denominators-and-rates.md) | Census denominators and provisional rates | The denominators are current; the rates below are superseded. |
 | [`findings-2026-11-18.md`](findings-2026-11-18.md) | Findings from the second HCUPnet round | Dated working notes, kept as a record. Do not quote §1. |
 | [`headline-2023.md`](headline-2023.md) | 2023 cross-section — complete | current as a 2023 cross-section. Not a trend source. |
+| [`inpatient-admission-source-2023.md`](inpatient-admission-source-2023.md) | Inpatient stays for endometriosis by admission source, 2023 | current, and out of scope for the main analysis. |
 | [`payer-comparison-warning.md`](payer-comparison-warning.md) | Three-category payer comparison, 2023 — one win and one trap | current. This is a caveat document, not a findings document. |
 | [`payer-mix-2023.md`](payer-mix-2023.md) | Payer mix — endometriosis ED visits, 2023 | current, with a confounder that is not controlled here. |
 | [`query-a-results.md`](query-a-results.md) | Query A — Results (HCUPnet / NEDS, CCSR GEN019, 2016–2023) | partly superseded — read with care. Flagged 16 Dec 2026. |
