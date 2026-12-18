@@ -22,7 +22,7 @@ Women aged 18–44, all-listed diagnoses, CCSR v2027.1, weighted national estima
 | **The share of visits ending in hospital admission rose with it** | Mean **18.7% → 22.6%**: +3.9 points (95% CI 2.1 to 5.6), _p_ < 0.0001. No trend detected within either period (_p_ = 0.58, 0.65) |
 | **No significant change was detected in the admitted rate** | +0.27 per 100,000 per year (95% CI −0.06 to +0.60), _p_ = 0.11. The interval does not rule out a modest rise, and the result depends on the test ([below](#statistical-method)) |
 | **Expanding the endometriosis code set produced no detectable change in how often it is recorded** | On 1 Oct 2022 ICD-10-CM N80 went from **9 billable codes to 138**. Menstrual-disorder visits per endometriosis visit: 4.87× (2016) → 4.52× (2023). 2022 to 2023, across the boundary: −0.00 (95% CI −0.73 to +0.73). That rules out a large shift, not one of up to about 16%, and 2023 is the only full year after the change |
-| **The rising admitted share is _not_ specific to endometriosis, or to gynecology** | It rose in all four categories, abdominal pain included (3.2% → 3.7%, _p_ = 0.002). The admitted _rate_ shows no significant rise in any gynecologic category. Endometriosis and abdominal pain do differ on the admitted-rate trend (_p_ = 0.013), but abdominal pain covers both sexes |
+| **The rising admitted share is _not_ specific to endometriosis, and has not been shown to be specific to gynecology** | It rose in all three gynecologic categories, whichever test is used. For abdominal pain (3.2% → 3.7%) the evidence is weaker and [depends on the test](#statistical-method) (_p_ = 0.002 or 0.065), but its trend does not differ significantly from endometriosis's (_p_ = 0.16). The admitted _rate_ shows no significant rise in any gynecologic category. Endometriosis and abdominal pain do differ on the admitted-rate trend (_p_ = 0.013), but abdominal pain covers both sexes |
 
 Read together: treat-and-release visits dropped around 2020, admissions did not drop with
 them, and so admitted visits became a larger share of what remains. That is consistent with
@@ -101,10 +101,15 @@ instead rescales by the residual scatter by default, which here gives:
 | Admitted rate | **0.11** | **0.044** |
 | Admitted share | < 0.0001 | 0.0011 |
 
-The admitted rate is the one conclusion that changes. The known-SE test is preferred because
+Of these three, only the admitted rate changes conclusion. The known-SE test is preferred because
 the yearly points scatter _less_ than their own survey errors (χ²/df = 0.40), so rescaling
 shrinks the standard error below what the survey supports. Both are reported so a reader can
 disagree.
+
+Among the comparison categories, the abdominal pain results also depend on the test: the
+admitted share (_p_ = 0.002 known-SE, 0.065 rescaled) and the admitted rate (0.044, 0.056).
+For the share, the yearly points scatter _more_ than their survey errors (χ²/df = 1.88), so
+the known-SE test may overstate the evidence. Do not cite it as an established rise.
 
 ## Charts
 

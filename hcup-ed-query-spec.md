@@ -843,9 +843,12 @@ understates the uncertainty.
 Excluding 2020–21 does not address this, because 2022–23 stay at the lower level. The split
 was chosen after seeing the data: describe it, do not present it as pre-specified.
 
-**The comparison categories do not make this gynecologic.** The admitted share rose in all
-four, abdominal pain included (_p_ = 0.002), and the admitted rate did not rise significantly
-in any gynecologic category. Every figure here is recomputed by `analysis/trends.py`.
+**The comparison categories do not show this to be specific to gynecology.** The admitted
+share rose in all three gynecologic categories under both tests. For abdominal pain the
+evidence is weaker and depends on the test (_p_ = 0.002 known-SE, 0.065 rescaled; χ²/df = 1.88,
+so the known-SE test may overstate it), but its trend does not differ significantly from
+endometriosis's (_p_ = 0.16). The admitted rate did not rise significantly in any gynecologic
+category under the known-SE test. Every figure here is recomputed by `analysis/trends.py`.
 
 Consequences applied the same day: Chart 1's second panel was changed from "indexed to
 2016 = 100" (which implied both series moved) to the admitted share; Chart 1's first panel
@@ -926,8 +929,9 @@ led with the withdrawn ~15% rise.)* The headline that survives scrutiny: among w
 treat-and-release ED visits for endometriosis averaged 86.9 per 100,000 in 2016–19 and 72.2
 in 2020–23, with no recovery by 2023, while no significant change was detected in the admitted
 rate, so the share admitted rose from 18.7% to 22.6%. Present the comparison categories as
-evidence that this is **not** specific to endometriosis: the admitted share rose in all of
-them, abdominal pain included (§10.1).
+evidence that this is **not** specific to endometriosis: the admitted share rose in all
+three gynecologic categories. Do not claim an established rise for abdominal pain, where the
+result depends on the test (§10.1).
 
 **5. The code-expansion null is the second strongest thing here and is undersold.** A
 pre-specified comparison, a predicted effect, and a null: the FY2023 expansion from
