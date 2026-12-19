@@ -14,6 +14,25 @@ there is no age or sex restriction). Read from the screen on 2026-12-18, with st
 errors; the tool's own export was not downloaded. Data:
 `data/cross-sections-2023/inpatient-admission-source-2023.csv`.
 
+## What "admitted from the ED" means
+
+HCUPnet's glossary defines it as whether the patient "was admitted to the hospital through
+the ED". Its methodology page describes these as ED visits "with admission to the same
+hospital", identified by any one of: a positive charge for emergency department services,
+CPT codes 99281–99285, revenue codes 450–459, or an admission source or point of origin
+indicating ED services. (Looked up 2026-12-18:
+[glossary](https://datatools.ahrq.gov/hcupnet/glossary/),
+[methodology](https://datatools.ahrq.gov/hcupnet/methodology),
+[`HCUP_ED` data element](https://hcup-us.ahrq.gov/db/vars/hcup_ed/nisnote.jsp).)
+
+"Not admitted from the ED" is every other stay. It is a residual group: scheduled
+admissions, direct admissions, and transfers from another hospital. A patient seen in one
+hospital's ED and transferred counts there as a treat-and-release ED visit, and the
+receiving hospital's stay falls in "not admitted from the ED" unless its own record shows
+ED services. That last step is inferred from the same-hospital rule; HCUP's pages do not
+address transfers directly for inpatient data. The tool does not split the group, so
+**do not call it "planned admissions"**.
+
 ## What it says
 
 Estimate (95% CI, as estimate ± 1.96 × SE).
@@ -39,8 +58,8 @@ Differences, ED route minus non-ED route, treating the two estimates as independ
 
 **1. Most stays for endometriosis are not ED admissions.** Four in five do not come
 through the ED. The $19,331 average cost in `findings-2026-11-18.md` (NRD, 18–44) is
-therefore mostly the cost of stays that did not start in the ED (planned admissions and
-transfers; the tool does not separate them). Do not attach it to ED admissions.
+therefore mostly the cost of stays that did not start in the ED (scheduled and direct
+admissions and transfers; the tool does not separate them). Do not attach it to ED admissions.
 
 **2. ED-route stays cost less per stay and last longer.** That is consistent with pain
 or complication management more than elective surgery, but this tool does not report
@@ -60,4 +79,12 @@ other ten in eleven, and cannot say whether endometriosis contributed to them.
 - "Cost" is the hospital's estimated cost (charges × cost-to-charge ratio). It is not
   what an insurer pays and excludes physician fees.
 - One year. No trend.
+- **ED admissions are probably undercounted.** HCUP's documentation says some records
+  without ED evidence "did in fact have ED services" that the coding did not capture. The
+  1,705 stays and the 20.4% share are therefore likely a slight undercount, by an unknown
+  amount.
+- **The cost gap may be partly an artefact of the costing method.** HCUPnet's methodology
+  says costs for stays with a high proportion of ancillary charges, such as major surgery,
+  "will tend to be overestimated". That applies most to the non-ED group, so part of the
+  $4,445 difference may not be real. The length-of-stay difference is not affected.
 - Never multiply these costs by NEDS visit counts.
