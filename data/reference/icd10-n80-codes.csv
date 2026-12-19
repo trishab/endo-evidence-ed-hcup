@@ -1,5 +1,5 @@
 code,billable,description,site_group,extrapelvic,depth,laterality,existed_pre_fy2023,notes
-N80,header,Endometriosis,category root,,,,Y,was billable through FY2022; became a non-billable header in FY2023
+N80,header,Endometriosis,category root,,,,Y,category header; never billable
 N80.0,header,Endometriosis of uterus,Uterus (incl. adenomyosis),,,,Y,was billable through FY2022; became a non-billable header in FY2023
 N80.00,Y,"Endometriosis of the uterus, unspecified",Uterus (incl. adenomyosis),,,,N,new in FY2023
 N80.01,Y,Superficial endometriosis of the uterus,Uterus (incl. adenomyosis),,superficial,,N,new in FY2023

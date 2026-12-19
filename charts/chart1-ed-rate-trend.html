@@ -82,8 +82,8 @@ footer p { margin:0 0 6px; }
 
   <footer>
     <p><b>Source:</b> HCUP Nationwide Emergency Department Sample (NEDS) 2016–2023, AHRQ, queried via HCUPnet
-    (datatools.ahrq.gov/hcupnet → Emergency Department Setting → Diagnoses, Cross-Sectional). Thirty cross-sectional
-    exports, age- and sex-resolved, both dispositions. Raw values in <code>data/processed/endo-women-18-44-full-series.csv</code>.</p>
+    (datatools.ahrq.gov/hcupnet → Emergency Department Setting → Diagnoses, Cross-Sectional). Sixteen cross-sectional
+    exports by patient age group, both dispositions. Raw values in <code>data/processed/endo-women-18-44-full-series.csv</code>.</p>
     <p><b>Diagnosis-field logic:</b> <b>all-listed</b> — a visit counts if endometriosis appears in <i>any</i> diagnosis
     field, not the principal field only. <b>Code version:</b> CCSR v2027.1 category GEN019 Endometriosis
     (144 ICD-10-CM N80 codes; the category is clean — every code in it is an N80 code).</p>
@@ -94,8 +94,8 @@ footer p { margin:0 0 6px; }
     this window — AHRQ excludes 2015 and pre-2016 counts use <code>617.x</code>, which must <i>not</i> be spliced onto
     this line. The FY2023 ICD-10-CM expansion of 1 Oct 2022 took N80 from 9 billable codes to 138; a 178-code structure
     invites more specific coding, so part of any post-2022 movement may be coding behaviour rather than incidence.
-    2020–2021 ED volumes collapsed across all causes for reasons unrelated to endometriosis — do not fit a trend line
-    through those points.</p>
+    2020–2021 ED volumes collapsed across all causes for reasons unrelated to endometriosis, so the trends
+    below are reported both with and without those two years.</p>
     <p><b>What the confidence intervals changed.</b> Standard errors were added on 16 Dec 2026 from HCUPnet's own
     Excel exports. They overturned one claim this chart previously made. A weighted least-squares trend gives:
     treat-and-release rate <b>−2.87 per 100,000 per year, p = 0.0001</b> (−2.69, p = 0.0002 excluding 2020–21);
@@ -108,7 +108,7 @@ footer p { margin:0 0 6px; }
     These <i>p</i>-values treat HCUPnet's standard errors as known; rescaling by residual scatter instead gives
     0.0095, 0.044 and 0.0011 in the same order, so the admitted-rate result depends on the test. All figures are
     recomputed by <code>analysis/trends.py</code>.</p>
-    <p><b>Weighted survey estimates.</b> Relative standard error on the treat-and-release series runs roughly 5–6%;
+    <p><b>Weighted survey estimates.</b> Relative standard error on the treat-and-release series runs roughly 5–7%;
     differences of a few percent between adjacent years are not distinguishable from noise. <b>Visits, not people</b> —
     NEDS has no patient linkage, so a woman with six visits is six visits. Counts are a floor: they capture only women
     already diagnosed.</p>
@@ -208,7 +208,7 @@ const annot = (x, label, sub) => {
 // 1 Oct 2022 falls three quarters of the way through calendar year 2022
 annot(X(6) + (X(7)-X(6))*0.75, '← Oct 2022', 'N80: 9 → 138 billable codes');
 p.push(`<rect x="${X(4)-13}" y="${A.top-6}" width="${X(5)-X(4)+26}" height="${B.top+B.h-A.top+6}" fill="var(--annot)" fill-opacity=".06"/>`);
-p.push(txt((X(4)+X(5))/2, B.top+B.h+32, '2020–21 COVID — do not fit a trend through these points', {a:'middle', f:'var(--annot)', i:true}));
+p.push(txt((X(4)+X(5))/2, B.top+B.h+32, '2020–21 COVID — ED volumes fell across all causes', {a:'middle', f:'var(--annot)', i:true}));
 // left-edge break marker
 p.push(`<line x1="${PL-4}" y1="${A.top-6}" x2="${PL-4}" y2="${B.top+B.h}" stroke="var(--annot)" stroke-width="2" stroke-dasharray="3 3" stroke-opacity=".5"/>`);
 p.push(txt(PL-4, B.top+B.h+46, 'Series starts 2016. AHRQ excludes 2015 (ICD-9 → ICD-10, Oct 2015); pre-2016 is 617.x and is a separate series — never spliced onto this line.', {f:'var(--annot)'}));

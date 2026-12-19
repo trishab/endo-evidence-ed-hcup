@@ -1,3 +1,6 @@
+# SUPERSEDED. Do not use for rates. The numerator is ALL AGES; the denominator is women 18-44.
+# Kept as the record behind notes/denominators-and-rates.md.
+# Use data/processed/endo-women-18-44-full-series.csv instead.
 year,total_ed_visits,admitted_via_ed,women_18_44,visits_per_100k,admitted_per_100k,admitted_share_pct
 2016,73862,15447,57434921,128.6,26.9,20.9
 2017,73125,16194,57684778,126.8,28.1,22.1
