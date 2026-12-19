@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: >-
+  If you use this analysis, its data files or its code, please cite it as below.
+  Please also cite HCUPnet, the data source, using the wording AHRQ requires (see README.md).
+title: "Endometriosis in the US emergency department, 2016-2023: an open reanalysis from HCUPnet"
+type: dataset
+authors:
+  - family-names: Black
+    given-names: Trisha
+version: 1.0.0
+date-released: "2026-12-19"
+repository-code: "https://github.com/trishab/endo-evidence-ed-hcup"
+url: "https://github.com/trishab/endo-evidence-ed-hcup"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  An open reanalysis of US emergency department visits by women aged 18-44 with an
+  endometriosis diagnosis on the record, 2016-2023, built from the free public HCUPnet tool
+  (HCUP Nationwide Emergency Department Sample, AHRQ). Includes the raw exports, the analysis
+  script, a script that checks every quoted figure against the data, and a record of two
+  findings that were withdrawn after further testing.
+keywords:
+  - endometriosis
+  - emergency department
+  - HCUP
+  - NEDS
+  - health services research
+  - reproducible research
+references:
+  - type: data
+    title: HCUPnet, Healthcare Cost and Utilization Project
+    authors:
+      - name: Agency for Healthcare Research and Quality
+    url: "https://datatools.ahrq.gov/hcupnet"
+    notes: >-
+      Weighted national estimates from the HCUP Nationwide Emergency Department Sample (NEDS),
+      based on data collected by individual State Partners and provided to AHRQ.
