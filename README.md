@@ -138,6 +138,7 @@ screenshot cannot shed them.
 
 ```
 README.md                     you are here
+CITATION.cff                  how to cite this repository
 hcup-ed-query-spec.md         METHOD OF RECORD — query design, traps, decisions, limitations
 final-analysis.md             RESULTS OF RECORD — what holds and what was withdrawn
 
@@ -163,6 +164,15 @@ notes are kept rather than deleted so the reasoning, including the reasoning tha
 out to be wrong, stays auditable.
 
 ---
+
+## How to cite this repository
+
+> Black T. _Endometriosis in the US emergency department, 2016–2023: an open reanalysis from
+> HCUPnet._ Version 1.0.0, 2026. https://github.com/trishab/endo-evidence-ed-hcup
+
+Machine-readable details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this
+repository" button reads it. Cite the tagged version you used, and cite HCUPnet as well, as
+set out below.
 
 ## Data source and required citation
 
