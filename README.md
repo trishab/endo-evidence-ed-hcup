@@ -71,18 +71,29 @@ The decision rule for this was written into the spec (§12) *before* the age dat
 Everything needed is here. No account, no purchase.
 
 ```bash
-python3 -c "import openpyxl" || pip3 install openpyxl
+python3 analysis/check.py
 ```
+
+That one command rebuilds the merged table from the raw exports, recomputes every figure
+quoted in this README and in `final-analysis.md`, and fails if any of them disagree. It needs
+`openpyxl` to read the raw exports (`pip3 install openpyxl`); everything else is standard
+library.
 
 - `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
 - `data/processed/age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
 - `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `data/reference/census-denominators-women.csv`. Standard library only.
+- `analysis/check.py` — checks the repository against itself: raw exports against the merged table, derived files against the merged table, and the quoted numbers against the data.
 - `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
 
-The merge is validated three ways, all of which you can re-run: percent shares sum to 100
-within every year × visit-type × category group; 2023 band sums reconcile to published
-totals with gaps equal to the suppressed cells; and an independently downloaded export
-reproduces every cell.
+`check.py` re-runs two validations of the merge: every cell of the merged table equals its
+cell in the raw exports, and percent shares sum to 100 within every year × visit-type ×
+category group. Two further checks were done by hand on 16 Dec 2026 and cannot be re-run from
+this repo, because the files they used are not in it: 2023 band sums reconciled to HCUPnet's
+published totals with gaps equal to the suppressed cells, and a separately downloaded export
+reproduced every endometriosis cell (spec §8.2).
+
+`check.py` checks numbers, not sentences. It cannot tell whether the words around a figure
+describe it correctly.
 
 ```bash
 python3 analysis/trends.py            # print
@@ -131,6 +142,7 @@ hcup-ed-query-spec.md         METHOD OF RECORD — query design, traps, decision
 final-analysis.md             RESULTS OF RECORD — what holds and what was withdrawn
 
 analysis/trends.py            recomputes every trend statistic (standard library only)
+analysis/check.py             checks raw exports, derived files and quoted numbers against each other
 charts/                       three self-contained HTML charts
 
 data/processed/               analysis-ready tables
@@ -172,7 +184,8 @@ Population denominators are from the US Census Bureau Population Estimates Progr
 - **2020–21 is not trend.** ED volumes collapsed across all causes.
 - **Two coding breaks matter.** ICD-9 → ICD-10 (Oct 2015, before this window — pre-2016 counts use `617.x` and must never be spliced on) and the FY2023 N80 expansion (Oct 2022).
 - **`GEN023` is excluded.** The menopausal-disorders series is defective: 97,268 → 360,753 → 490,541 → 31,240 across 2018–2021.
-- **`SYM006` covers both sexes** (~65% female) and cannot go on a per-100,000-women axis.
+- **`SYM006` covers both sexes** (~65% female among treat-and-release visits, from sex exports not kept in this repo) and cannot go on a per-100,000-women axis.
+- **Age cells are not split by sex.** The 18–44 counts are by age only. The three gynecologic categories are 100% female in the 2023 admitted-visit sex cut, the only sex export kept here.
 - **This is not medical advice**, and nothing here describes any individual patient.
 
 ## Contributing

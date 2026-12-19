@@ -1,7 +1,8 @@
 # Endometriosis ED utilization, women 18–44, 2016–2023 — final
 
-Thirty HCUPnet cross-sectional exports, fully age- and sex-resolved, both dispositions,
-all eight years. Rates use Census PEP women 18–44.
+Sixteen HCUPnet cross-sectional exports by patient age group (`sources/hcupnet-exports/`),
+both dispositions, all eight years. Rates use Census PEP women 18–44. The exports are not
+split by sex; see "Scope and limits".
 Data: `data/processed/endo-women-18-44-full-series.csv`, `data/processed/tr-women-18-44-series.csv`.
 Trend statistics: `analysis/trends.py`, output in `data/processed/trend-results.csv`.
 
@@ -52,8 +53,9 @@ Ages 18–44, 2016–2023, weighted trends:
 | Other female genital | −12.7% | not significant (_p_ = 0.37) | 5.0% → 6.3% (_p_ = 0.0001) |
 | Abdominal pain* | −16.5% | borderline fall (_p_ = 0.044; 0.056†) | 3.2% → 3.7%, not established (_p_ = 0.002; 0.065†) |
 
-\* both sexes; 64.7–66.6% female across all years. Its treat-and-release change is per
-100,000 women; its trends use HCUPnet's both-sex rates.
+\* both sexes; 64.7–66.6% female across all years, all ages, treat-and-release. That range
+comes from sex exports that are not in this repository, so it cannot be re-checked here. Its
+treat-and-release change is per 100,000 women; its trends use HCUPnet's both-sex rates.
 
 † Under the alternative, residual-scaled test. Shown where the two tests disagree at 0.05,
 except for the endometriosis admitted rate (0.044 under the alternative), which is covered in
@@ -80,7 +82,8 @@ significant (_p_ = 0.16). Treat it as a lead, not a result.
 > the share admitted rose from 18.7% to 22.6%. The admitted share also rose for other
 > gynecologic conditions; for abdominal pain, the evidence of a rise was weaker.
 
-Every endometriosis number is age-restricted, sex-correct and denominator-matched.
+Every endometriosis number is age-restricted and denominator-matched, and the category is
+100% female in the one sex cut available (2023, admitted visits).
 
 **Not defensible:** that the admitted rate rose ~15%; that it is proven unchanged (the 95%
 interval runs from −0.06 to +0.60 per 100,000 per year); that endometriosis is worsening;
@@ -122,7 +125,11 @@ the only full year after the expansion, and 2022 already contains one quarter of
 - **2015 excluded** by AHRQ (ICD-9→ICD-10 transition); series begins 2016.
 - **`GEN023` excluded** — classification artifact, see `notes/findings-2026-11-18.md` §4.
 - **Weighted estimates.** Standard errors are in the source CSVs; relative SE on the
-  treat-and-release series runs ~6–7%. Report intervals, not point estimates alone.
+  treat-and-release series runs 5–7%. Report intervals, not point estimates alone.
+- **Age cells are not split by sex.** HCUPnet allows one characteristic per query, so the
+  18–44 counts include any male records. For the three gynecologic categories that is
+  negligible: each is 100% female in the 2023 admitted-visit sex cut
+  (`data/cross-sections-2023/ed-admitted-by-sex-2023.csv`), the only sex export kept here.
 - **The insurance gradient is unresolved.** Treat-and-release payer data was pulled later
   (`notes/tr-payer-2023.md`), but the gradient is confounded by age and is not a finding here
   (spec §8.2).

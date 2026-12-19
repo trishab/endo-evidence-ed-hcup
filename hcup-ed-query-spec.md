@@ -645,9 +645,9 @@ to the mechanism either.
 
 ### Note on the source files
 
-The sixteen exports live in `~/Downloads` as part of the 18 Nov archive. They are kept,
-not deleted — they are the provenance for the merged workbook, and nothing else in the
-project reproduces them.
+The sixteen exports are in `sources/hcupnet-exports/`. They are the provenance for the
+merged workbook, and `analysis/check.py` compares the two cell by cell. The 14 Dec standalone
+`GEN019` export used in the third check above is not in the repository.
 
 ---
 
@@ -886,7 +886,7 @@ them.
 | | Trend findings (§6–§7, Charts 1–2) | Access gradient (§7.1, Chart 3) |
 |---|---|---|
 | Age-restricted | **Yes**, 18–44 | No — all ages |
-| Sex-correct | **Yes** | No — both sexes |
+| Sex-correct | **Yes for the gynecologic categories** (100% female in the 2023 sex cut; age cells are not split by sex) | No — both sexes |
 | Denominator-matched | **Yes**, Census PEP | No — within-category shares |
 | Controlled | **Yes**, three comparison categories | Yes, same three |
 | Standardized | n/a | **No, and HCUPnet cannot** (§8) |
