@@ -7,8 +7,9 @@ type: dataset
 authors:
   - family-names: Black
     given-names: Trisha
-version: 1.0.0
-date-released: "2026-12-19"
+    orcid: "https://orcid.org/0009-0005-4438-0804"
+version: 1.1.0
+date-released: "2026-12-23"
 repository-code: "https://github.com/trishab/endo-evidence-ed-hcup"
 url: "https://github.com/trishab/endo-evidence-ed-hcup"
 license:
@@ -18,8 +19,9 @@ abstract: >-
   An open reanalysis of US emergency department visits by women aged 18-44 with an
   endometriosis diagnosis on the record, 2016-2023, built from the free public HCUPnet tool
   (HCUP Nationwide Emergency Department Sample, AHRQ). Includes the raw exports, the analysis
-  script, a script that checks every quoted figure against the data, and a record of two
-  findings that were withdrawn after further testing.
+  script, a script that checks every quoted figure against the data, a sensitivity check using
+  principal diagnosis only, and a record of two findings that were withdrawn after further
+  testing.
 keywords:
   - endometriosis
   - emergency department
