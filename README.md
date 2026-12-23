@@ -182,7 +182,7 @@ out to be wrong, stays auditable.
 ## How to cite this repository
 
 > Black T. _Endometriosis in the US emergency department, 2016–2023: an open reanalysis from
-> HCUPnet._ Version 1.1.0, 2026. https://github.com/trishab/endo-evidence-ed-hcup
+> HCUPnet._ Version 1.1.3, 2026. https://github.com/trishab/endo-evidence-ed-hcup
 
 Machine-readable details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this
 repository" button reads it. Cite the tagged version you used, and cite HCUPnet as well, as
