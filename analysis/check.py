@@ -30,7 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
-import trends as T  # noqa: E402
+import trends as T
+import principal_sensitivity as PS  # noqa: E402
 
 FAILS = []
 COUNT = 0
@@ -256,6 +257,32 @@ def quoted_numbers():
         t, a = T.count("GEN019", y, "treat_release")[0], T.count("GEN019", y, "admitted")[0]
         row = f"| {y} | {t:,.0f} | {a:,.0f} | {t + a:,.0f} |"
         quoted("final-analysis.md", row, f"series row {y}")
+
+    # principal-diagnosis check (all ages)
+    P, A = PS.series("Principal/First-listed"), PS.series("All-Listed")
+    PA, AA = PS.series("Principal/First-listed", "ED visits"), PS.series("All-Listed", "ED visits")
+    SH = {y: PS.share(PA[y], P[y]) for y in T.YEARS}
+    for y in T.YEARS:
+        row = (f"| {y} | {P[y][0]:,.0f} | {PA[y][0]:,.0f} | {SH[y][0]:.1f}% |"
+               f" {100 * PA[y][0] / AA[y][0]:.1f}% |")
+        quoted("final-analysis.md", row, f"principal-diagnosis row {y}")
+    for S, nd, what in ((SH, 1, "principal admitted share"), (PA, 0, "principal admitted count"),
+                        (P, 0, "principal treat-and-release")):
+        pre, post = T.pooled([S[y] for y in T.PRE]), T.pooled([S[y] for y in T.POST])
+        d = T.difference(pre, post)
+        lo, hi = d["est"] - 1.96 * d["se"], d["est"] + 1.96 * d["se"]
+        quoted(both if nd else "final-analysis.md", f"{pre[0]:,.{nd}f}", f"{what} mean 2016-19")
+        quoted(both if nd else "final-analysis.md", f"{post[0]:,.{nd}f}", f"{what} mean 2020-23")
+        if S is P:
+            quoted(both, f"{MINUS}{-100 * d['est'] / pre[0]:.1f}%", f"{what} change")
+        else:
+            iv = f"{MINUS}{-d['est']:,.{nd}f}{' points' if nd else ''} (95% CI {MINUS}{-lo:,.{nd}f} to +{hi:,.{nd}f}), _p_ = {d['p_known']:.2f}"
+            quoted(both if nd else "final-analysis.md", iv, f"{what} step")
+    d = T.difference(P[2022], P[2023])
+    quoted(both, f"+{d['est']:,.0f} (95% CI +{d['est'] - 1.96 * d['se']:,.0f} to +{d['est'] + 1.96 * d['se']:,.0f}), _p_ = {d['p_known']:.3f}",
+           "principal treat-and-release 2022 to 2023")
+    quoted("README.md", f"{100 * PA[2016][0] / AA[2016][0]:.1f}% of the admitted visits that carried it in 2016, and {100 * PA[2023][0] / AA[2023][0]:.1f}% in 2023",
+           "principal as share of all-listed admitted")
 
     # counts, population, ratio
     a16, a23 = T.count("GEN019", 2016, "admitted"), T.count("GEN019", 2023, "admitted")
