@@ -22,6 +22,8 @@ Women aged 18–44, all-listed diagnoses, CCSR v2027.1, weighted national estima
 | **The share of visits ending in hospital admission rose with it** | Mean **18.7% → 22.6%**: +3.9 points (95% CI 2.1 to 5.6), _p_ < 0.0001. No trend detected within either period (_p_ = 0.58, 0.65) |
 | **No significant change was detected in the admitted rate** | +0.27 per 100,000 per year (95% CI −0.06 to +0.60), _p_ = 0.11. The interval does not rule out a modest rise, and the result depends on the test ([below](#statistical-method)) |
 | **Expanding the endometriosis code set produced no detectable change in how often it is recorded** | On 1 Oct 2022 ICD-10-CM N80 went from **9 billable codes to 138**. Menstrual-disorder visits per endometriosis visit: 4.87× (2016) → 4.52× (2023). 2022 to 2023, across the boundary: −0.00 (95% CI −0.73 to +0.73). That rules out a large shift, not one of up to about 16%, and 2023 is the only full year after the change |
+| **The rise in admitted share is not seen when endometriosis is the principal diagnosis** | All ages, principal diagnosis only: admitted share **13.8% in 2016–19, 13.7% in 2020–23**: −0.1 points (95% CI −1.7 to +1.5), _p_ = 0.87. Endometriosis was the principal diagnosis in 13.2% of the admitted visits that carried it in 2016, and 9.3% in 2023 |
+| **Visits with endometriosis as the principal diagnosis fell after 2019, then returned to their 2016 level in 2023** | All ages, treat-and-release: mean 12,080 a year in 2016–19, 10,819 in 2020–23 (−10.4%). Then 10,491 (2022) → 12,465 (2023): +1,974 (95% CI +559 to +3,389), _p_ = 0.006. 2023 is the first full year of the expanded code set, so an effect on which diagnosis is listed first cannot be ruled out |
 | **The rising admitted share is _not_ specific to endometriosis, and has not been shown to be specific to gynecology** | It rose in all three gynecologic categories, whichever test is used. For abdominal pain (3.2% → 3.7%) the evidence is weaker and [depends on the test](#statistical-method) (_p_ = 0.002 or 0.065), but its trend does not differ significantly from endometriosis's (_p_ = 0.16). The admitted _rate_ shows no significant rise in any gynecologic category. Endometriosis and abdominal pain do differ on the admitted-rate trend (_p_ = 0.013), but abdominal pain covers both sexes |
 
 Read together: treat-and-release visits dropped around 2020, admissions did not drop with
@@ -30,6 +32,16 @@ milder cases leaving the ED, but these data cannot show it directly. The admitte
 rise, 11,078 → 13,370 (+21%, _p_ = 0.011), while the population of women 18–44 grew 5%. And
 fifteen times more vocabulary for the disease produced no detectable change in how often it
 is recorded.
+
+**These are visits by women who have endometriosis on the record, not only visits made for
+it.** A check added on 23 Dec 2026 counted visits with endometriosis as the principal
+diagnosis. On that definition the admitted share is flat at about 14%, and treat-and-release
+visits were back at their 2016 level in 2023. So the rising admitted share comes from visits
+where endometriosis is a secondary diagnosis: admissions for other conditions in women who
+have it recorded, or more complete recording in admitted patients. It is not evidence that
+visits made for endometriosis became more likely to end in admission. The principal-diagnosis
+figures cover all ages and are counts, so their level is not comparable with the rows above;
+see [`analysis/principal_sensitivity.py`](analysis/principal_sensitivity.py).
 
 The 2016–19 / 2020–23 split was chosen after seeing the data, so read it as a description of
 the shape, not a pre-specified test. A straight line through all eight years also gives a
@@ -82,6 +94,7 @@ library.
 - `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
 - `data/processed/age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
 - `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `data/reference/census-denominators-women.csv`. Standard library only.
+- `analysis/principal_sensitivity.py` — the principal-diagnosis check, from `sources/hcupnet-query-a-results.csv` and `sources/hcupnet-principal-admitted-2016-2023.csv`. The second file was read from HCUPnet's Trends view on 22 Dec 2026 and typed in, not downloaded.
 - `analysis/check.py` — checks the repository against itself: raw exports against the merged table, derived files against the merged table, and the quoted numbers against the data.
 - `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
 
@@ -143,6 +156,7 @@ hcup-ed-query-spec.md         METHOD OF RECORD — query design, traps, decision
 final-analysis.md             RESULTS OF RECORD — what holds and what was withdrawn
 
 analysis/trends.py            recomputes every trend statistic (standard library only)
+analysis/principal_sensitivity.py   principal-diagnosis check (all ages)
 analysis/check.py             checks raw exports, derived files and quoted numbers against each other
 charts/                       three self-contained HTML charts
 
@@ -189,6 +203,7 @@ Population denominators are from the US Census Bureau Population Estimates Progr
 ## Limitations — read before quoting anything
 
 - **These are visits, not people.** NEDS has no patient linkage. A woman with six visits is six visits.
+- **All-listed, not principal.** A visit counts if endometriosis appears in any diagnosis field. Most of these visits, and about nine in ten of the admitted ones, were not coded as being for endometriosis.
 - **Every count is a floor.** Only women already carrying the diagnosis are counted. The undiagnosed are, by construction, invisible.
 - **Nothing is age-standardised.** HCUPnet allows one characteristic per query. This is a structural limit of the free tool, not an oversight.
 - **2020–21 is not trend.** ED volumes collapsed across all causes.

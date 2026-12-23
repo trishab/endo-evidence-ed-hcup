@@ -76,18 +76,21 @@ significant (_p_ = 0.16). Treat it as a lead, not a result.
 
 **Defensible:**
 
-> Among women aged 18–44, treat-and-release emergency department visits for endometriosis
+> Among women aged 18–44, treat-and-release emergency department visits with an endometriosis
+> diagnosis
 > averaged 86.9 per 100,000 in 2016–19 and 72.2 in 2020–23, with no recovery by 2023. No
 > significant change was detected in the rate of visits ending in hospital admission, so
 > the share admitted rose from 18.7% to 22.6%. The admitted share also rose for other
-> gynecologic conditions; for abdominal pain, the evidence of a rise was weaker.
+> gynecologic conditions; for abdominal pain, the evidence of a rise was weaker. When
+> endometriosis is the principal diagnosis, the admitted share did not rise.
 
 Every endometriosis number is age-restricted and denominator-matched, and the category is
 100% female in the one sex cut available (2023, admitted visits).
 
 **Not defensible:** that the admitted rate rose ~15%; that it is proven unchanged (the 95%
 interval runs from −0.06 to +0.60 per 100,000 per year); that endometriosis is worsening;
-that this is unique to endometriosis or to gynecology; that the abdominal pain share is
+that visits made for endometriosis became more likely to end in admission (see
+[the principal-diagnosis check](#sensitivity-principal-diagnosis)); that this is unique to endometriosis or to gynecology; that the abdominal pain share is
 established to have risen; that it demonstrates failures of outpatient endometriosis care
 specifically.
 
@@ -116,6 +119,51 @@ no detectable change in how often endometriosis is recorded relative to menstrua
 That is not proof of no effect. The 2022 → 2023 change is −0.00 with a 95% interval of −0.73
 to +0.73, so a shift of up to about 16% in either direction could go undetected. 2023 is also
 the only full year after the expansion, and 2022 already contains one quarter of it.
+
+## Sensitivity: principal diagnosis
+
+Added 23 Dec 2026. Everything above counts a visit if endometriosis appears in any diagnosis
+field. This section counts only visits with endometriosis as the principal (first-listed)
+diagnosis. HCUPnet's trend tables are not age-restricted, so these are **all ages, counts not
+rates**, and their level is not comparable with the series above.
+
+| Year | Principal, treat-and-release | Principal, admitted | Principal admitted share | Principal as % of all-listed admitted |
+|---|---|---|---|---|
+| 2016 | 12,624 | 2,039 | 13.9% | 13.2% |
+| 2017 | 11,720 | 2,060 | 14.9% | 12.7% |
+| 2018 | 12,116 | 1,901 | 13.6% | 11.5% |
+| 2019 | 11,880 | 1,815 | 13.3% | 10.6% |
+| 2020 | 10,631 | 1,813 | 14.6% | 10.2% |
+| 2021 | 10,367 | 1,635 | 13.6% | 9.4% |
+| 2022 | 10,491 | 1,779 | 14.5% | 10.2% |
+| 2023 | 12,465 | 1,755 | 12.3% | 9.3% |
+
+**The admitted share did not rise.** It averaged 13.8% in 2016–19 and 13.7% in 2020–23:
+−0.1 points (95% CI −1.7 to +1.5), _p_ = 0.87. Admitted visits averaged 1,940 and 1,738:
+−201 (95% CI −426 to +24), _p_ = 0.08.
+
+**Treat-and-release visits fell by a similar proportion, then recovered.** Mean 12,080 in
+2016–19 and 10,819 in 2020–23 (−10.4%; all-listed, all ages: −11.3%). Then 10,491 in 2022
+to 12,465 in 2023: +1,974 (95% CI +559 to +3,389), _p_ = 0.006, which is not distinguishable
+from 2016 (−159; 95% CI −1,694 to +1,376).
+
+What this changes:
+
+- The rising admitted share is confined to visits where endometriosis is a secondary
+  diagnosis. It reflects admissions for other conditions in women who have endometriosis
+  recorded, or more complete recording in admitted patients. This strengthens explanation 3
+  above without excluding 1 or 2.
+- "No recovery by 2023" holds for all-listed visits at ages 18–44. It does not hold for
+  principal-diagnosis visits.
+- The 2023 rise in principal-diagnosis visits came in the first full year of the expanded
+  `N80` code set. It may be a real recovery, or the new site-specific codes may be listed
+  first more often. The ratio in the section above measures how often endometriosis is
+  recorded at all and would not detect a change in diagnosis order.
+
+Limits: one year is not a trend; the series is all ages; the comparison was added after the
+main analysis; the admitted figures were read from HCUPnet's Trends view on 22 Dec 2026 and
+typed into `sources/hcupnet-principal-admitted-2016-2023.csv`, not downloaded. Recomputed by
+`analysis/principal_sensitivity.py`.
 
 ## Scope and limits
 
