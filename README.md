@@ -14,7 +14,7 @@ the spec, with the evidence that killed them. If you only want the headline, ski
 
 ## What holds
 
-Women aged 18–44, all-listed diagnoses, CCSR v2027.1, weighted national estimates.
+Women aged 18–44, all-listed diagnoses, CCSR category `GEN019` as applied by HCUPnet, weighted national estimates.
 
 | Finding | Evidence |
 |---|---|
@@ -212,6 +212,7 @@ Population denominators are from the US Census Bureau Population Estimates Progr
 - **Nothing is age-standardised.** HCUPnet allows one characteristic per query. This is a structural limit of the free tool, not an oversight.
 - **2020–21 is not trend.** ED volumes collapsed across all causes.
 - **Two coding breaks matter.** ICD-9 → ICD-10 (Oct 2015, before this window — pre-2016 counts use `617.x` and must never be spliced on) and the FY2023 N80 expansion (Oct 2022).
+- **The CCSR version varies by year.** HCUPnet built 2016–2019 with CCSR v2021.2, 2020 with v2022.1 and 2021 with v2023.1, and does not state the version for 2022–2023. `GEN019` holds every N80 code valid at the time, and nothing else, in each of those versions ([`notes/ccsr-version-check.md`](notes/ccsr-version-check.md)).
 - **`GEN023` is excluded.** The menopausal-disorders series is defective: 97,268 → 360,753 → 490,541 → 31,240 across 2018–2021.
 - **`SYM006` covers both sexes** (~65% female among treat-and-release visits, from sex exports not kept in this repo) and cannot go on a per-100,000-women axis.
 - **Age cells are not split by sex.** The 18–44 counts are by age only. The three gynecologic categories are 100% female in the 2023 admitted-visit sex cut, the only sex export kept here.

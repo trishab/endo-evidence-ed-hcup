@@ -85,8 +85,8 @@ footer p { margin:0 0 6px; }
     (datatools.ahrq.gov/hcupnet → Emergency Department Setting → Diagnoses, Cross-Sectional). Sixteen cross-sectional
     exports by patient age group, both dispositions. Raw values in <code>data/processed/endo-women-18-44-full-series.csv</code>.</p>
     <p><b>Diagnosis-field logic:</b> <b>all-listed</b> — a visit counts if endometriosis appears in <i>any</i> diagnosis
-    field, not the principal field only. <b>Code version:</b> CCSR v2027.1 category GEN019 Endometriosis
-    (144 ICD-10-CM N80 codes; the category is clean — every code in it is an N80 code).</p>
+    field, not the principal field only. <b>Code version:</b> CCSR as applied by HCUPnet (v2021.2 for 2016–19, v2022.1 for 2020, v2023.1 for 2021; not stated for 2022–23), category GEN019 Endometriosis
+    (every N80 code valid at the time, 144 since October 2022, and no other code, in each version checked).</p>
     <p><b>Denominator:</b> US Census Population Estimates Program, women aged 18–44, matched to each visit year
     (Vintage 2020 for 2016–2019, Vintage 2025 for 2020–2023 — the vintage change is noted in
     <code>data/reference/census-denominators-women.csv</code> and is small relative to the trend).</p>

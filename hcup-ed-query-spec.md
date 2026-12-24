@@ -319,7 +319,13 @@ after seeing results is not.
 ### 5.3 CCSR — *verified, and it splits the project in two*
 
 Checked against **CCSR for ICD-10-CM Diagnoses v2027.1** (FY2027, released Nov 2026),
-downloaded from HCUP. Per-code mapping saved as `data/reference/ccsr-categories-of-interest.csv`.
+downloaded from HCUP. Per-code mapping saved as `data/reference/ccsr-categories-of-interest.csv`
+(default assignments only, so cross-listed codes are not in it).
+
+**v2027.1 is the file this list was checked against, not the version HCUPnet applied.**
+HCUPnet built 2016–2019 with v2021.2, 2020 with v2022.1 and 2021 with v2023.1, and does
+not state the version for 2022–2023. `GEN019` and `GEN021` hold the same codes in each;
+see [`notes/ccsr-version-check.md`](notes/ccsr-version-check.md).
 
 | CCSR | Category | Codes in it | How many are ours | Usable? |
 |---|---|---|---|---|
