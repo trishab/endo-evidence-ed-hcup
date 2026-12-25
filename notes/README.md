@@ -7,6 +7,7 @@ record is [`hcup-ed-query-spec.md`](../hcup-ed-query-spec.md); the results of re
 
 | Note | What it is | Status |
 |---|---|---|
+| [`ccsr-version-check.md`](ccsr-version-check.md) | CCSR version check — does the endometriosis category mean the same thing in every year? | current. A method check, not a finding. |
 | [`denominators-and-rates.md`](denominators-and-rates.md) | Census denominators and provisional rates | The denominators are current; the rates below are superseded. |
 | [`findings-2026-11-18.md`](findings-2026-11-18.md) | Findings from the second HCUPnet round | Dated working notes, kept as a record. Do not quote §1. |
 | [`headline-2023.md`](headline-2023.md) | 2023 cross-section — complete | current as a 2023 cross-section. Not a trend source. |
