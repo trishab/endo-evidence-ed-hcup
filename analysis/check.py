@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
 import trends as T
 import principal_sensitivity as PS  # noqa: E402
+import cyst_comparison as CC  # noqa: E402
 
 FAILS = []
 COUNT = 0
@@ -182,7 +183,7 @@ def code_lists():
 def quoted_numbers():
     section("5. Numbers quoted in README.md and final-analysis.md")
     n0 = COUNT
-    text = {f: (ROOT / f).read_text() for f in ("README.md", "final-analysis.md")}
+    text = {f: (ROOT / f).read_text() for f in ("README.md", "final-analysis.md", "notes/ovarian-cyst-comparison.md")}
 
     def quoted(files, string, what):
         for f in files.split():
@@ -283,6 +284,31 @@ def quoted_numbers():
            "principal treat-and-release 2022 to 2023")
     quoted("README.md", f"{100 * PA[2016][0] / AA[2016][0]:.1f}% of the admitted visits that carried it in 2016, and {100 * PA[2023][0] / AA[2023][0]:.1f}% in 2023",
            "principal as share of all-listed admitted")
+
+    # ovarian-cyst comparison (all ages)
+    CP, CA = CC.cyst(CC.PRIN), CC.cyst(CC.ALL)
+    CPA, CAA = CC.cyst(CC.PRIN, "ED visits"), CC.cyst(CC.ALL, "ED visits")
+    d = T.difference(CP[2022], CP[2023])
+    quoted(both, f"{CP[2022][0]:,.0f} (2022) \u2192 {CP[2023][0]:,.0f} (2023): +{d['est']:,.0f} (95% CI +{d['est'] - 1.96 * d['se']:,.0f} to +{d['est'] + 1.96 * d['se']:,.0f}), _p_ = {d['p_known']:.3f}",
+           "ovarian cyst principal 2022 to 2023")
+    r22, r23 = CC.ratio(P[2022], CP[2022]), CC.ratio(P[2023], CP[2023])
+    d = T.difference(r22, r23)
+    quoted(both, f"{r22[0]:.2f} (2022) \u2192 {r23[0]:.2f} (2023): +{d['est']:.2f} (95% CI {MINUS}{-(d['est'] - 1.96 * d['se']):.2f} to +{d['est'] + 1.96 * d['se']:.2f})",
+           "endometriosis per 100 ovarian-cyst visits")
+    for S, fmt, what in (({y: PS.share(CAA[y], CA[y]) for y in T.YEARS}, "{:.1f}% \u2192 {:.1f}%", "cyst all-listed share"),
+                         ({y: PS.share(CPA[y], CP[y]) for y in T.YEARS}, "{:.1f}% \u2192 {:.1f}%", "cyst principal share"),
+                         ({y: PS.share(AA[y], A[y]) for y in T.YEARS}, "{:.1f}% \u2192 {:.1f}%", "endometriosis all-listed share, all ages")):
+        pre, post = T.pooled([S[y] for y in T.PRE]), T.pooled([S[y] for y in T.POST])
+        quoted("final-analysis.md" if "endometriosis" in what else both, fmt.format(pre[0], post[0]), what)
+        if "principal" not in what:
+            d = T.difference(pre, post)
+            quoted("final-analysis.md", f"+{d['est']:.1f} points (95% CI\n  +{d['est'] - 1.96 * d['se']:.1f} to +{d['est'] + 1.96 * d['se']:.1f})" if "cyst" in what
+                   else f"+{d['est']:.1f} points (95% CI +{d['est'] - 1.96 * d['se']:.1f} to +{d['est'] + 1.96 * d['se']:.1f})", what + " step")
+    for name, S in (("endometriosis", P), ("ovarian cyst", CP)):
+        pre = T.pooled([S[y] for y in T.PRE])
+        quoted("final-analysis.md", f"{name} {signed(100 * (S[2023][0] / pre[0] - 1), 1)}%", f"{name} 2023 against 2016-19 mean")
+    for y in T.YEARS:
+        quoted("notes/ovarian-cyst-comparison.md", f"| {y} | {CP[y][0]:,.0f} | {CPA[y][0]:,.0f} | {CA[y][0]:,.0f} | {CAA[y][0]:,.0f} |", f"ovarian cyst row {y}")
 
     # counts, population, ratio
     a16, a23 = T.count("GEN019", 2016, "admitted"), T.count("GEN019", 2023, "admitted")

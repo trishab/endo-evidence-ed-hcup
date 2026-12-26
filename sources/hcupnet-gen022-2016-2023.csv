@@ -1,0 +1,33 @@
+year,ccsr,dx_position,ed_visit_type,outcome,level,estimate,std_error
+2016,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,663842,23959
+2017,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,661620,23934
+2018,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,664387,21979
+2019,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,675899,21405
+2020,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,611307,20790
+2021,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,591284,16982
+2022,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,613230,19105
+2023,GEN022,All-Listed,Treat-and-release ED visits,Number of ED Visits,Overall,668875,19475
+2016,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,331556,11143
+2017,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,322717,11165
+2018,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,318797,10242
+2019,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,316417,9570
+2020,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,274716,8218
+2021,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,268631,7163
+2022,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,280624,8337
+2023,GEN022,Principal/First-listed,Treat-and-release ED visits,Number of ED Visits,Overall,313263,9108
+2016,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,7921,446
+2017,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,7666,473
+2018,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,7153,420
+2019,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,6843,420
+2020,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,6365,382
+2021,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,5733,333
+2022,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,6108,353
+2023,GEN022,Principal/First-listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,6397,366
+2016,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,57207,2475
+2017,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,61165,2701
+2018,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,60299,2447
+2019,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,62896,2737
+2020,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,61902,2610
+2021,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,60253,2295
+2022,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,60699,2297
+2023,GEN022,All-Listed,ED visits resulting in hospital admission,Number of ED Visits,Overall,65404,2758
