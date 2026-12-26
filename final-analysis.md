@@ -158,12 +158,40 @@ What this changes:
 - The 2023 rise in principal-diagnosis visits came in the first full year of the expanded
   `N80` code set. It may be a real recovery, or the new site-specific codes may be listed
   first more often. The ratio in the section above measures how often endometriosis is
-  recorded at all and would not detect a change in diagnosis order.
+  recorded at all and would not detect a change in diagnosis order. The comparison below
+  favours a real recovery without excluding the other.
 
 Limits: one year is not a trend; the series is all ages; the comparison was added after the
 main analysis; the admitted figures were read from HCUPnet's Trends view on 22 Dec 2026 and
 typed into `sources/hcupnet-principal-admitted-2016-2023.csv`, not downloaded. Recomputed by
 `analysis/principal_sensitivity.py`.
+
+## Comparison condition: benign ovarian cyst
+
+Added 26 Dec 2026. Benign ovarian cyst (`GEN022`) holds the same codes in every CCSR
+version HCUPnet names, so it shows a gynecologic series across October 2022 with no coding
+change. All ages, counts not rates.
+
+- **It rose in 2023 as well.** Principal diagnosis, treat-and-release:
+  280,624 (2022) → 313,263 (2023): +32,639 (95% CI +8,438 to +56,840), _p_ = 0.008.
+  Endometriosis visits per 100 ovarian-cyst visits: 3.74 (2022) → 3.98 (2023): +0.24 (95% CI −0.33 to +0.81).
+- **Both are back within their 2016–19 range.** 2023 against the 2016–19 mean:
+  endometriosis +3.2%, ovarian cyst −2.6%, neither distinguishable from zero.
+- **Its admitted share shows the same shape.** All-listed 8.3% → 9.1%: +0.8 points (95% CI
+  +0.2 to +1.4). Principal 2.2% → 2.1%. For endometriosis at all ages the all-listed share
+  went 21.5% → 25.3%: +3.7 points (95% CI +1.8 to +5.7).
+
+What this changes: the 2023 rise in visits made for endometriosis reads as a return to the
+pre-2020 level shared with another gynecologic condition, and does not need a coding
+explanation. The rise in admitted share among secondary-diagnosis visits is larger for
+endometriosis but is not confined to it, which fits more complete recording in admitted
+patients or a sicker mix, and this data cannot separate those.
+
+Limits: one comparison condition, chosen after the endometriosis result was known; one
+year; figures read from HCUPnet's Trends view and typed into
+`sources/hcupnet-gen022-2016-2023.csv`. Recomputed by `analysis/cyst_comparison.py`. The
+reasoning for a reader who prices or plans care is in
+[`notes/ovarian-cyst-comparison.md`](notes/ovarian-cyst-comparison.md).
 
 ## Scope and limits
 

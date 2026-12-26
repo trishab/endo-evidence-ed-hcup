@@ -23,7 +23,8 @@ Women aged 18–44, all-listed diagnoses, CCSR category `GEN019` as applied by H
 | **No significant change was detected in the admitted rate** | +0.27 per 100,000 per year (95% CI −0.06 to +0.60), _p_ = 0.11. The interval does not rule out a modest rise, and the result depends on the test ([below](#statistical-method)) |
 | **Expanding the endometriosis code set produced no detectable change in how often it is recorded** | On 1 Oct 2022 ICD-10-CM N80 went from **9 billable codes to 138**. Menstrual-disorder visits per endometriosis visit: 4.87× (2016) → 4.52× (2023). 2022 to 2023, across the boundary: −0.00 (95% CI −0.73 to +0.73). That rules out a large shift, not one of up to about 16%, and 2023 is the only full year after the change |
 | **The rise in admitted share is not seen when endometriosis is the principal diagnosis** | All ages, principal diagnosis only: admitted share **13.8% in 2016–19, 13.7% in 2020–23**: −0.1 points (95% CI −1.7 to +1.5), _p_ = 0.87. Endometriosis was the principal diagnosis in 13.2% of the admitted visits that carried it in 2016, and 9.3% in 2023 |
-| **Visits with endometriosis as the principal diagnosis fell after 2019, then returned to their 2016 level in 2023** | All ages, treat-and-release: mean 12,080 a year in 2016–19, 10,819 in 2020–23 (−10.4%). Then 10,491 (2022) → 12,465 (2023): +1,974 (95% CI +559 to +3,389), _p_ = 0.006. 2023 is the first full year of the expanded code set, so an effect on which diagnosis is listed first cannot be ruled out |
+| **Visits with endometriosis as the principal diagnosis fell after 2019, then returned to their 2016 level in 2023** | All ages, treat-and-release: mean 12,080 a year in 2016–19, 10,819 in 2020–23 (−10.4%). Then 10,491 (2022) → 12,465 (2023): +1,974 (95% CI +559 to +3,389), _p_ = 0.006. 2023 is the first full year of the expanded code set, so an effect on which diagnosis is listed first cannot be ruled out, but the comparison below makes one unnecessary |
+| **A condition with no coding change rose in 2023 too** | Benign ovarian cyst, all ages, principal diagnosis, treat-and-release: 280,624 (2022) → 313,263 (2023): +32,639 (95% CI +8,438 to +56,840), _p_ = 0.008. Endometriosis visits per 100 ovarian-cyst visits: 3.74 (2022) → 3.98 (2023): +0.24 (95% CI −0.33 to +0.81). Its admitted share also rose only where it is a secondary diagnosis: all-listed 8.3% → 9.1%, principal 2.2% → 2.1%. One comparison condition, chosen after the fact ([`notes/ovarian-cyst-comparison.md`](notes/ovarian-cyst-comparison.md)) |
 | **The rising admitted share is _not_ specific to endometriosis, and has not been shown to be specific to gynecology** | It rose in all three gynecologic categories, whichever test is used. For abdominal pain (3.2% → 3.7%) the evidence is weaker and [depends on the test](#statistical-method) (_p_ = 0.002 or 0.065), but its trend does not differ significantly from endometriosis's (_p_ = 0.16). The admitted _rate_ shows no significant rise in any gynecologic category. Endometriosis and abdominal pain do differ on the admitted-rate trend (_p_ = 0.013), but abdominal pain covers both sexes |
 
 Read together: treat-and-release visits dropped around 2020, admissions did not drop with
@@ -94,6 +95,7 @@ library.
 - `sources/hcupnet-exports/` — the 16 raw HCUPnet Excel exports, named `age-<year>-<visit_type>.xlsx`. Each carries all four CCSR categories crossed with Patient Age Group, with standard errors.
 - `data/processed/age-composition-2016-2023.{xlsx,csv}` — those 16 files merged into one tidy table, 357 rows.
 - `analysis/trends.py` — recomputes every trend statistic quoted here, from that CSV and `data/reference/census-denominators-women.csv`. Standard library only.
+- `analysis/cyst_comparison.py` — the ovarian-cyst comparison, from `sources/hcupnet-gen022-2016-2023.csv`, read from HCUPnet's Trends view on 26 Dec 2026 and typed in, not downloaded.
 - `analysis/principal_sensitivity.py` — the principal-diagnosis check, from `sources/hcupnet-query-a-results.csv` and `sources/hcupnet-principal-admitted-2016-2023.csv`. The second file was read from HCUPnet's Trends view on 22 Dec 2026 and typed in, not downloaded.
 - `analysis/check.py` — checks the repository against itself: raw exports against the merged table, derived files against the merged table, and the quoted numbers against the data.
 - `hcup-ed-query-spec.md` — the full method: query design, code lists, every trap and how it was avoided.
@@ -157,6 +159,7 @@ final-analysis.md             RESULTS OF RECORD — what holds and what was with
 
 analysis/trends.py            recomputes every trend statistic (standard library only)
 analysis/principal_sensitivity.py   principal-diagnosis check (all ages)
+analysis/cyst_comparison.py         benign ovarian cyst as a comparison condition (all ages)
 analysis/check.py             checks raw exports, derived files and quoted numbers against each other
 charts/                       three self-contained HTML charts
 
