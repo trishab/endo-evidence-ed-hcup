@@ -4,9 +4,17 @@
 and adenomyosis, and the trend over time, for EndEndo market sizing, payer ROI
 arguments, and the diagnostic-delay narrative.
 
-**Status:** Method **plus results**, last updated **2026-12-16**. Code lists are verified
+**Status:** Method **plus results**, last updated **2026-12-28**. Results added after
+16 Dec 2026 (the principal-diagnosis check of 22–23 Dec and the ovarian-cyst comparison of
+26 Dec) are in `final-analysis.md`, which wins on results; §11 and §12 were corrected on
+28 Dec to agree with them. Code lists are verified
 against CMS primary sources (§5.1, §5.2) — the three named draft errors are fixed.
 Query A is complete. Query B is permanently blocked on purchased NEDS (§5.3).
+
+**"Endometriosis" in every result includes adenomyosis.** `GEN019` holds all of `N80`,
+including `N80.0-` (endometriosis of the uterus; `N80.03` adenomyosis of the uterus since
+Oct 2022). HCUPnet cannot query below the CCSR category, so there is no separate adenomyosis
+finding anywhere in this project.
 
 **Results now live in this document and may be cited**, with the §8 limitations attached:
 §10.1 holds the trend results. **§7.1, the 2023 access gradient, is unresolved and is not to
@@ -124,8 +132,10 @@ The original draft assumed HCUPnet could query raw ICD-10-CM codes. It cannot, a
 tool says so on the page (§5.3). Query B at the code level requires purchased NEDS.
 
 **A CCSR-level approximation is free and has been run**, but it is a different and much
-weaker thing: `GEN021` is only 19% dysmenorrhea and `SYM006` only 18% pelvic pain (§5.3),
-so the "pain series" is heavily diluted by unrelated conditions. Results are in
+weaker thing: only 3 of the 16 codes in `GEN021` (19%) are dysmenorrhea and only 14 of the 76
+in `SYM006` (18%) are pelvic pain (§5.3). Those are shares of *codes*, not of visits: the
+share of visits is unknown, because HCUPnet cannot count below the category. The "pain
+series" is diluted by unrelated conditions to an extent that cannot be measured here. Results are in
 `data/processed/tr-women-18-44-series.csv` and `notes/trend-women-18-44.md`. Treat those ratios as an
 order-of-magnitude bound, not as the diagnostic-delay measure.
 
@@ -209,11 +219,14 @@ existed before FY2023. Use that file to build the query, not a hand-typed list.
 
 Note the letter branches sit **between** `N80.6` and `N80.8` in the tabular, and the
 uterosacral codes use letters *inside* `N80.3` (`N80.3A1`, `N80.3B2`, …). A naive
-`N80.0`–`N80.9` numeric range or a `LIKE 'N80[0-9]%'` pattern **silently drops all 32
-extrapelvic billable codes plus the 12 uterosacral ones**. Match on the `N80` prefix, or
-join to the CSV.
+`N80.0`–`N80.9` numeric range or a `LIKE 'N80[0-9]%'` pattern **silently drops all 39
+billable codes in the four letter branches** (15 + 8 + 8 + 8; the CSV flags 31 of them as
+extrapelvic, and the 8 pelvic-nerve codes are not). Neither pattern drops the 12 uterosacral
+codes, which begin `N80.3`; a stricter digits-only pattern such as `^N80\.[0-9]+$` drops
+those as well. Match on the `N80` prefix, or join to the CSV.
+*(Corrected 28 Dec 2026: this previously said 32 codes and included the uterosacral ones.)*
 
-**The extrapelvic branches are the ED story.** `N80.A-`, `N80.B-`, `N80.C-` and `N80.D-`
+**The letter branches are the ED story.** `N80.A-`, `N80.B-`, `N80.C-` and `N80.D-`
 are exactly the disease that presents to an emergency department as something else:
 diaphragmatic and pleural endo as chest pain or recurrent pneumothorax, bowel endo as
 obstruction, ureteral endo as flank pain or hydronephrosis, bladder endo as hematuria or
@@ -330,8 +343,8 @@ see [`notes/ccsr-version-check.md`](notes/ccsr-version-check.md).
 | CCSR | Category | Codes in it | How many are ours | Usable? |
 |---|---|---|---|---|
 | **`GEN019`** | **Endometriosis** | 144 | **144 — all of N80, nothing else** | **Yes. Clean.** |
-| `GEN021` | Menstrual disorders | 16 | 3 (`N94.4`/`.5`/`.6`) | **No — 19% signal** |
-| `SYM006` | Abdominal pain and other digestive/abdomen signs and symptoms | 76 | 14 | **No — 18% signal** |
+| `GEN021` | Menstrual disorders | 16 | 3 (`N94.4`/`.5`/`.6`) | **No — 19% of codes** |
+| `SYM006` | Abdominal pain and other digestive/abdomen signs and symptoms | 76 | 14 | **No — 18% of codes** |
 | `SYM019` | Flank pain and tenderness | 7 | 4 | Marginal; FY2026+ anyway |
 | `GEN025` | Other specified female genital disorders | 109 | dyspareunia sits here | No |
 
@@ -766,15 +779,16 @@ One table and two charts:
 
 - **Table:** year × series (endo-coded / pain-coded) × age band → visits, rate per 100k, CI
 - **Chart 1 (from §6, §7) — built:** `charts/chart1-ed-rate-trend.html`. Two panels on a
-  shared year axis: a stacked area of the treat-and-release and admitted rates per 100,000
-  women 18–44, and the same two series indexed to 2016 = 100, where the divergence is
-  legible. The Oct 2022 N80 expansion is marked at three-quarters through calendar 2022,
+  shared year axis: the treat-and-release and admitted rates per 100,000 women 18–44 as two
+  lines, each with a 95% confidence ribbon, and below them the admitted share. *(Rewritten
+  28 Dec 2026. This paragraph still described the stacked-area and indexed panels that
+  §10.1 replaced on 16 Dec.)* The Oct 2022 N80 expansion is marked at three-quarters through calendar 2022,
   2020–21 is shaded as COVID-affected with *do not fit a trend through these points* on
   the chart, and the left edge carries a break marker stating that the series starts in
   2016 because AHRQ excludes 2015 and `617.x` is never spliced on.
 
-  Why a stacked area and not three lines: the two dispositions are parts of one entity, so
-  they take two steps of one blue ramp rather than three categorical hues. That keeps blue
+  The two dispositions are parts of one entity, so they take two steps of one blue ramp
+  rather than separate categorical hues. That keeps blue
   meaning *endometriosis* across all three charts — in Chart 3 a second hue would have
   meant *menstrual disorders*, and reusing it here for *admitted* would have been a trap.
 
@@ -870,9 +884,17 @@ They come from the same sample and are positively correlated, so the ribbon is c
 
 ## 11. Where this feeds EndEndo
 
-- **Problem sizing** — investor deck, grant applications, press
+- **Problem sizing** — investor deck, grant applications, press. Size it on the
+  principal-diagnosis count, not the all-listed one. In 2023 (all ages) about 14,200 ED visits
+  had endometriosis as the principal diagnosis (12,465 treat-and-release + 1,755 admitted),
+  against about 73,900 that listed it anywhere (54,986 + 18,916): roughly one in five.
+  Principal coding misses visits coded as pain, so 14,200 is a conservative figure, and the
+  all-listed count is women who have endometriosis on the record, not visits made for it.
+  *(Added 28 Dec 2026.)*
 - **Payer ROI** — "faster specialist matching reduces avoidable ED utilization" is the
-  argument an insurer will actually evaluate. The SAS Episode Analytics framing
+  argument an insurer will actually evaluate. **It is a hypothesis. Nothing in this project
+  tests it**: these data describe ED use and cannot show that matching, or earlier care of
+  any kind, reduces visits. Present it as a question to test, never as a finding. The SAS Episode Analytics framing
   (episodes of care, potentially avoidable complications, cost variation) is the
   vocabulary to use when presenting it.
 - **Advocacy / content** — the diagnostic-delay gap is a citable, original stat
@@ -931,13 +953,18 @@ Targets, ordered by fit rather than prestige:
 | *AJOG Global Reports* / *F&S Reports* | Original article | Open access, attainable, fast |
 
 **4. Lead with the 2020 step, not the gradient.** *(Rewritten 16 Dec 2026; the earlier text
-led with the withdrawn ~15% rise.)* The headline that survives scrutiny: among women 18–44,
-treat-and-release ED visits for endometriosis averaged 86.9 per 100,000 in 2016–19 and 72.2
-in 2020–23, with no recovery by 2023, while no significant change was detected in the admitted
+led with the withdrawn ~15% rise. Corrected 28 Dec 2026 for the principal-diagnosis check.)*
+The headline that survives scrutiny: among women 18–44, treat-and-release ED visits with
+endometriosis on the record averaged 86.9 per 100,000 in 2016–19 and 72.2 in 2020–23, with
+no recovery by 2023 on that all-listed definition, while no significant change was detected in the admitted
 rate, so the share admitted rose from 18.7% to 22.6%. Present the comparison categories as
 evidence that this is **not** specific to endometriosis: the admitted share rose in all
 three gynecologic categories. Do not claim an established rise for abdominal pain, where the
-result depends on the test (§10.1).
+result depends on the test (§10.1). **Say in the same breath what the principal-diagnosis
+check found** (`final-analysis.md`, all ages): visits made *for* endometriosis were back at
+their 2016 level in 2023, and their admitted share stayed near 14%, so the rising share is
+in visits where endometriosis is a secondary diagnosis. Never write "visits for
+endometriosis" about the all-listed series.
 
 **5. The code-expansion null is the second strongest thing here and is undersold.** A
 pre-specified comparison, a predicted effect, and a null: the FY2023 expansion from
@@ -986,19 +1013,18 @@ different evidentiary bar and need not wait for peer review. But impose language
 discipline now, because a public claim that later has to be softened costs more than it
 earned:
 
-- Say *distributed toward* higher-income communities and private coverage. Never *caused
-  by*, never *because of*.
-- Never quote an effect size from §7.1, and never the form *"N women are misdiagnosed"*.
-- Any slide using §7.1 carries *unstandardized for age and sex* on the slide — Chart 3
-  already does this inside the image so a crop cannot shed it.
-- Keep the trend findings and the gradient visually separate, for the same reason the
-  paper does.
+- **Do not use §7.1 in any of these materials.** *(Corrected 28 Dec 2026. This list
+  previously supplied wording for the gradient, written on 14 Dec before the age data; §8.2
+  and §11 have barred it since 16 Dec, and they win.)* It comes back only if Track B shows it
+  survives age standardisation.
+- Never the form *"N women are misdiagnosed"*, and never a causal claim.
+- Do not present the payer-ROI argument (§11) as supported by this data.
 
 ### What a Track B purchase actually buys (§9.2)
 
 Worth stating plainly, since it is the only thing that unblocks the rest: purchased NEDS
 year-files give `PAY1` × `AGE` cross-tabulation (killing the §7.1 confounder outright),
 true `ZIPINC_QRTL` quartiles instead of HCUPnet's three collapsed levels, Query B at
-ICD-code level (§4 — the actual diagnostic-delay measure rather than the 19%-dysmenorrhea
+ICD-code level (§4 — the actual diagnostic-delay measure rather than the menstrual-disorders
 proxy), design-correct confidence intervals, and `PAY2`. It does **not** buy
 dependent-versus-policyholder status, which is not in NEDS at any tier (§8.1).
