@@ -143,7 +143,10 @@ rates**, and their level is not comparable with the series above.
 −201 (95% CI −426 to +24), _p_ = 0.08.
 
 **Treat-and-release visits fell by a similar proportion, then recovered.** Mean 12,080 in
-2016–19 and 10,819 in 2020–23 (−10.4%; all-listed, all ages: −11.3%). Then 10,491 in 2022
+2016–19 and 10,819 in 2020–23 (−10.4%; all-listed, all ages: −11.3%). These are
+inverse-variance weighted means, like every period mean here; the simple averages are 12,085
+and 10,988 (−9.1%), because 2023, the highest year of the second period, also has the
+largest standard error. Then 10,491 in 2022
 to 12,465 in 2023: +1,974 (95% CI +559 to +3,389), _p_ = 0.006, which is not distinguishable
 from 2016 (−159; 95% CI −1,694 to +1,376).
 

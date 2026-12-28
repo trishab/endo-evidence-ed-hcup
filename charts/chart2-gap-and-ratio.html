@@ -85,7 +85,7 @@ footer p { margin:0 0 6px; }
     measure.</b> The intended comparison (spec §4) is endometriosis-coded visits against <i>pelvic pain and
     dysmenorrhea</i> visits at the ICD-10-CM code level. HCUPnet cannot query individual ICD codes — it says so
     on the page — so that analysis requires purchased NEDS year-files. The nearest free substitute is CCSR
-    category GEN021 Menstrual disorders, which is only about <b>19% dysmenorrhea</b>; the rest is menorrhagia,
+    category GEN021 Menstrual disorders, in which only <b>3 of 16 codes are dysmenorrhea</b> (a share of codes, not of visits); the rest is menorrhagia,
     amenorrhea and other cycle disorders. The series is therefore heavily diluted and the ratio is an
     <b>order-of-magnitude bound, not an estimate of undiagnosed endometriosis</b>.</p>
     <p><b>Source:</b> HCUP Nationwide Emergency Department Sample (NEDS) 2016–2023, AHRQ, via HCUPnet
@@ -153,7 +153,7 @@ const ribbon=(v,c,yf,col)=>`<path d="M`+YEARS.map((_,i)=>`${X(i)},${yf(v[i]+c[i]
 
 // proxy warning, inside the plot
 p.push(txt(PL, 22, 'PROXY SERIES — NOT THE DIAGNOSTIC-DELAY MEASURE', {w:600, f:'var(--annot)'}));
-p.push(txt(PL, 36, 'GEN021 is ~19% dysmenorrhea; the true comparison needs ICD-code-level data HCUPnet cannot serve', {f:'var(--annot)', i:true}));
+p.push(txt(PL, 36, 'Only 3 of 16 GEN021 codes are dysmenorrhea; the true comparison needs ICD-code-level data HCUPnet cannot serve', {f:'var(--annot)', i:true}));
 
 // panel A
 p.push(txt(PL, A.top-26, 'Treat-and-release ED visits per 100,000 women aged 18–44', {f:'var(--text-primary)', w:600}));

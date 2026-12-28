@@ -127,6 +127,10 @@ instead rescales by the residual scatter by default, which here gives:
 | Admitted rate | **0.11** | **0.044** |
 | Admitted share | < 0.0001 | 0.0011 |
 
+Period means (2016–19 and 2020–23) are inverse-variance weighted in the same way, not simple
+averages. It matters most for principal-diagnosis treat-and-release visits: 12,080 and 10,819
+weighted (−10.4%), 12,085 and 10,988 unweighted (−9.1%).
+
 Of these three, only the admitted rate changes conclusion. The known-SE test is preferred because
 the yearly points scatter _less_ than their own survey errors (χ²/df = 0.40), so rescaling
 shrinks the standard error below what the survey supports. Both are reported so a reader can
@@ -211,6 +215,7 @@ Population denominators are from the US Census Bureau Population Estimates Progr
 
 - **These are visits, not people.** NEDS has no patient linkage. A woman with six visits is six visits.
 - **All-listed, not principal.** A visit counts if endometriosis appears in any diagnosis field. Most of these visits, and about nine in ten of the admitted ones, were not coded as being for endometriosis.
+- **"Endometriosis" here includes adenomyosis.** `GEN019` holds every N80 code, including `N80.0-` (endometriosis of the uterus; `N80.03` adenomyosis of the uterus since October 2022). HCUPnet cannot query below the category, so nothing here is a finding about adenomyosis on its own.
 - **Every count is a floor.** Only women already carrying the diagnosis are counted. The undiagnosed are, by construction, invisible.
 - **Nothing is age-standardised.** HCUPnet allows one characteristic per query. This is a structural limit of the free tool, not an oversight.
 - **2020–21 is not trend.** ED volumes collapsed across all causes.
